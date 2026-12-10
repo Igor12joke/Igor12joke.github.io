@@ -211,15 +211,88 @@
               </div>
             </div>
 
-            <div class="mx-auto w-full max-w-[330px] rounded-2xl border-2 border-[#2a303c] bg-[#07090c] p-2">
-              <div class="mb-1.5 flex items-center justify-between px-2 font-mono text-[10px] text-zinc-500">
-                <span>19:45</span>
-                <span>YuriUI 4.1.2</span>
-                <span>100%</span>
-              </div>
-              <iframe id="preview-frame" title="YuriApp Preview" sandbox="allow-scripts" class="h-[430px] w-full rounded-lg border border-[#1d222b] bg-[#0b0d10]"></iframe>
-              <div class="mt-2 flex justify-center">
-                <div class="h-1 w-20 rounded-full bg-zinc-700"></div>
+            <div class="flex items-center justify-center gap-2 text-[11px] font-mono">
+              <button type="button" id="proto-lock-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Lock</button>
+              <button type="button" id="proto-juggle-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Juggle Anims</button>
+              <button type="button" id="proto-home-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Home</button>
+            </div>
+
+            <div class="mx-auto w-full max-w-[320px] rounded-[26px] border-2 border-[#2a303c] bg-[#07090c] p-2 shadow-2xl">
+              <div id="proto-screen" class="relative h-[470px] w-full overflow-hidden rounded-[18px] border border-[#1d222b] bg-[#0b0d10] select-none">
+                <!-- Wallpaper subtle mesh -->
+                <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 25% 20%, rgba(56,189,248,0.16), transparent 55%), radial-gradient(circle at 80% 80%, rgba(99,102,241,0.16), transparent 55%), #090b10;"></div>
+
+                <!-- Status Bar -->
+                <div class="relative z-30 flex items-center justify-between px-3.5 py-2 font-mono text-[10px] text-zinc-300">
+                  <span id="proto-clock">20:49</span>
+                  <span>YuriUI __PROTO</span>
+                  <span>100%</span>
+                </div>
+
+                <!-- Home View (trimmed: 2 icons) -->
+                <div id="proto-home" class="relative z-10 flex h-[calc(100%-64px)] flex-col justify-between p-4 transition-all duration-300">
+                  <div class="grid grid-cols-3 gap-3 pt-2">
+                    <button type="button" id="icon-settings" class="group flex flex-col items-center gap-1.5 text-center">
+                      <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                        <svg class="h-6 w-6 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <circle cx="12" cy="12" r="3"></circle>
+                          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                      </div>
+                      <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-set">Settings</span>
+                    </button>
+
+                    <button type="button" id="icon-app" class="group flex flex-col items-center gap-1.5 text-center">
+                      <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                        <svg class="h-6 w-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+                        </svg>
+                      </div>
+                      <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-app">My App</span>
+                    </button>
+                  </div>
+
+                  <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center font-mono text-[10px] text-zinc-400">
+                    Tap icon or pill to juggle
+                  </div>
+                </div>
+
+                <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI __PROTO) -->
+                <div id="proto-settings" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 20% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                  <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
+                    <span class="text-sm font-bold text-white" id="proto-set-title">Settings</span>
+                    <span class="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300" id="proto-set-tab">About System</span>
+                  </div>
+                  <div class="flex-1 p-4 flex flex-col justify-center">
+                    <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#141923] p-5 text-center space-y-2">
+                      <div class="pointer-events-none absolute inset-0 opacity-40" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.28), transparent 60%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.22), transparent 60%);"></div>
+                      <div class="relative z-10 text-xl font-bold tracking-tight text-white">YuriUI</div>
+                      <div class="relative z-10 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-0.5 font-mono text-xs text-sky-300">__PROTO</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- User App Window (runs #app-code inside #preview-frame) -->
+                <div id="proto-app" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0b0d10] pt-8 pb-7 opacity-0" style="transform: scale(0.25); transform-origin: 50% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                  <iframe id="preview-frame" title="YuriApp Preview" sandbox="allow-scripts" class="h-full w-full border-0 bg-[#0b0d10]"></iframe>
+                </div>
+
+                <!-- Trimmed Lockscreen Overlay -->
+                <button type="button" id="proto-lock" class="absolute inset-0 z-40 flex flex-col items-center justify-between bg-[#090c12]/90 backdrop-blur-md px-4 pt-12 pb-6 text-center transition-transform duration-300" style="transform: translateY(0%);">
+                  <div class="space-y-1">
+                    <div id="proto-lock-time" class="text-4xl font-bold tracking-tight text-white">20:49</div>
+                    <div class="font-mono text-[11px] text-zinc-400">YuriOS __PROTO</div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] text-zinc-300" id="proto-unlock-hint">Tap to unlock</div>
+                    <div class="mx-auto h-1 w-20 rounded-full bg-white/50"></div>
+                  </div>
+                </button>
+
+                <!-- Bottom Gesture Pill -->
+                <button type="button" id="proto-pill" aria-label="Gesture pill" class="absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2 px-6 py-2">
+                  <span class="block h-1 w-20 rounded-full bg-white/60 transition-all hover:w-24 hover:bg-white"></span>
+                </button>
               </div>
             </div>
 
@@ -774,9 +847,70 @@ class YuriApp(QWidget):
         return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
       }
 
-      function runPreview() {
+      let protoView = "home";
+      let protoLocked = true;
+      let juggleTimer = null;
+
+      function updateProtoClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const hm = `${hh}:${mm}`;
+        if ($("proto-clock")) $("proto-clock").textContent = hm;
+        if ($("proto-lock-time")) $("proto-lock-time").textContent = hm;
+      }
+
+      function protoUnlock() {
+        protoLocked = false;
+        $("proto-lock").style.transform = "translateY(-105%)";
+      }
+
+      function protoLock() {
+        protoLocked = true;
+        $("proto-lock").style.transform = "translateY(0%)";
+      }
+
+      function protoSetWindow(el, open) {
+        if (!el) return;
+        if (open) {
+          el.classList.remove("pointer-events-none");
+          el.style.opacity = "1";
+          el.style.transform = "scale(1)";
+        } else {
+          el.classList.add("pointer-events-none");
+          el.style.opacity = "0";
+          el.style.transform = "scale(0.25)";
+        }
+      }
+
+      function protoOpen(view) {
+        if (protoLocked) protoUnlock();
+        protoView = view;
+        $("proto-home").style.transform = view === "home" ? "scale(1)" : "scale(0.92)";
+        $("proto-home").style.opacity = view === "home" ? "1" : "0.4";
+        protoSetWindow($("proto-settings"), view === "settings");
+        protoSetWindow($("proto-app"), view === "app");
+      }
+
+      function protoJuggle() {
+        clearTimeout(juggleTimer);
+        if (protoLocked) protoUnlock();
+        protoOpen("settings");
+        juggleTimer = setTimeout(() => {
+          protoOpen("app");
+          juggleTimer = setTimeout(() => {
+            protoOpen("home");
+            juggleTimer = setTimeout(() => protoOpen("settings"), 280);
+          }, 260);
+        }, 260);
+      }
+
+      function runPreview(openNow) {
         const type = $("app-type").value;
         const frame = $("preview-frame");
+        if ($("lbl-proto-app")) {
+          $("lbl-proto-app").textContent = $("app-name").value.trim() || "My App";
+        }
         if (type === "html") {
           frame.srcdoc = $("app-code").value;
           $("yp-log").textContent = "bridge: html5 sandbox active";
@@ -784,6 +918,7 @@ class YuriApp(QWidget):
           frame.srcdoc = `<html><body style="margin:0;background:#0b0d10;color:#9ca3af;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px;"><div><div style="color:#fff;font-weight:700;margin-bottom:6px;">PyQt6 Package</div><div style="font-size:12px;">Runs natively in YuriUI. Use Download .ypkg to export main.py.</div></div></body></html>`;
           $("yp-log").textContent = "bridge: pyqt6 export mode";
         }
+        if (openNow) protoOpen("app");
       }
 
       function renderOverview() {
@@ -873,6 +1008,10 @@ class YuriApp(QWidget):
         $("lbl-preview-sub").textContent = t.lblPrevSub;
 
         document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+        if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
+        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
+        if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : (state.lang === "ru" ? "О системе" : "About System");
+        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = state.lang === "uk" ? "Натисніть щоб розблокувати" : (state.lang === "ru" ? "Нажмите для разблокировки" : "Tap to unlock");
         renderOverview();
         renderStore();
         renderGuides();
@@ -923,7 +1062,16 @@ class YuriApp(QWidget):
       });
       $("app-color").addEventListener("input", renderIconPreview);
       $("app-icon-preset").addEventListener("change", renderIconPreview);
-      $("btn-run-preview").addEventListener("click", runPreview);
+      $("btn-run-preview").addEventListener("click", () => runPreview(true));
+      $("proto-lock").addEventListener("click", protoUnlock);
+      $("proto-lock-btn").addEventListener("click", protoLock);
+      $("proto-home-btn").addEventListener("click", () => protoOpen("home"));
+      $("proto-juggle-btn").addEventListener("click", protoJuggle);
+      $("icon-settings").addEventListener("click", () => protoOpen("settings"));
+      $("icon-app").addEventListener("click", () => runPreview(true));
+      $("proto-pill").addEventListener("click", () => protoOpen("home"));
+      updateProtoClock();
+      setInterval(updateProtoClock, 15000);
 
       $("btn-download-ypkg").addEventListener("click", () => {
         const name = $("app-name").value.trim() || "YuriApp";
