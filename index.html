@@ -583,17 +583,77 @@
           uk: ["PDF Рідер", "Перегляд PDF-документів із YFS"],
           ru: ["PDF Ридер", "Просмотр PDF-документов из YFS"],
           en: ["PDF Reader", "View PDF documents from YFS"]
+        },
+        converter: {
+          uk: ["Конвертер", "Конвертер довжини, ваги, температури, даних і швидкості"],
+          ru: ["Конвертер", "Конвертер длины, веса, температуры, данных и скорости"],
+          en: ["Converter", "Length, weight, temperature, data, and speed converter"]
+        },
+        tasks: {
+          uk: ["Завдання", "Список справ із прогресом і бонусом +2 YP за завдання"],
+          ru: ["Задачи", "Список дел с прогрессом и бонусом +2 YP за задачу"],
+          en: ["Tasks", "To-do list with progress tracking and +2 YP per task"]
+        },
+        snake: {
+          uk: ["Змійка YP", "Класична змійка з рекордами та бонусом +5 YP"],
+          ru: ["Змейка YP", "Классическая змейка с рекордами и бонусом +5 YP"],
+          en: ["Snake YP", "Classic snake game with high scores and +5 YP reward"]
+        },
+        passwords: {
+          uk: ["Паролі", "Генератор надійних паролів із налаштуванням довжини"],
+          ru: ["Пароли", "Генератор надежных паролей с настройкой длины"],
+          en: ["Passwords", "Strong password generator with custom length"]
+        },
+        yandere3d: {
+          uk: ["Yandere 3D", "2-поверхова школа в 3D (поворот 90°), кабінети, сходи, ліхтарик і +15 YP"],
+          ru: ["Yandere 3D", "2-этажная школа в 3D (поворот 90°), кабинеты, лестница, фонарик и +15 YP"],
+          en: ["Yandere 3D", "2-floor 3D school (90-deg turns), classrooms, stairs, flashlight, and +15 YP"]
+        },
+        qemu: {
+          uk: ["QEMU", "Headless QEMU віртуальна машина (x86_64 / ARM64) з VNC-екраном, тачпадом і клавіатурою"],
+          ru: ["QEMU", "Headless QEMU виртуальная машина (x86_64 / ARM64) с VNC-экраном, тачпадом и клавиатурой"],
+          en: ["QEMU", "Headless QEMU virtual machine (x86_64 / ARM64) with VNC display, touchpad, and keyboard"]
         }
+      };
+
+      const STORE_NAME_ALIASES = {
+        "конвертер": "converter",
+        "converter": "converter",
+        "задачи": "tasks",
+        "завдання": "tasks",
+        "tasks": "tasks",
+        "змейка yp": "snake",
+        "змійка yp": "snake",
+        "snake yp": "snake",
+        "пароли": "passwords",
+        "паролі": "passwords",
+        "passwords": "passwords",
+        "yandere 3d": "yandere3d",
+        "qemu": "qemu"
+      };
+
+      const STORE_SLUG_ALIASES = {
+        unit_converter: "converter",
+        todo: "tasks",
+        tasks_yp: "tasks",
+        snake_yp: "snake",
+        password_gen: "passwords",
+        passwords_gen: "passwords",
+        yandere_3d: "yandere3d",
+        yandere3d_pkg: "yandere3d"
       };
 
       function getAppSlug(app) {
         const m = String(app.ypkg_url || "").match(/\/([^/]+)\.ypkg(?:\?.*)?$/i);
-        return m ? m[1].toLowerCase() : "";
+        const raw = m ? m[1].toLowerCase() : "";
+        return STORE_SLUG_ALIASES[raw] || raw;
       }
 
       function localizeApp(app) {
         const slug = getAppSlug(app);
-        const tr = STORE_I18N[slug] && STORE_I18N[slug][state.lang];
+        const nameKey = STORE_NAME_ALIASES[String(app.name || "").trim().toLowerCase()];
+        const key = (STORE_I18N[slug] ? slug : nameKey) || "";
+        const tr = STORE_I18N[key] && STORE_I18N[key][state.lang];
         return {
           name: tr ? tr[0] : (app.name || ""),
           desc: tr ? tr[1] : (app.desc || ""),
