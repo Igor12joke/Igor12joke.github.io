@@ -79,8 +79,9 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-5 self-stretch" aria-label="Main navigation">
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-5 self-stretch" aria-label="Main navigation">
         <button type="button" data-tab="overview" class="tab-btn active py-3.5 text-xs sm:text-sm font-medium transition" id="nav-overview">Overview</button>
+        <button type="button" data-tab="preview" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-preview">Visual Preview</button>
         <button type="button" data-tab="maker" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-maker">App Maker</button>
         <button type="button" data-tab="store" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-store">Programs</button>
         <button type="button" data-tab="guides" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-guides">Guides</button>
@@ -109,7 +110,10 @@
             Завантажується безпосередньо в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-2">
-            <button type="button" id="cta-maker" class="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+            <button type="button" id="cta-preview" class="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+              Visual Preview
+            </button>
+            <button type="button" id="cta-maker" class="rounded-md border border-[#2d3340] bg-[#161a22] px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-200 transition hover:bg-[#1e232e]">
               App Maker
             </button>
             <button type="button" id="cta-guides" class="rounded-md border border-[#2d3340] bg-[#161a22] px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition hover:bg-[#1e232e]">
@@ -129,6 +133,230 @@
       </div>
 
       <div id="features-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- TAB 1.5: VISUAL PREVIEW (YuriUI & YuriOS) -->
+    <section id="tab-preview" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#222732] pb-4">
+        <div>
+          <h2 id="vp-title" class="text-xl sm:text-2xl font-bold text-white">Visual Preview</h2>
+          <p id="vp-sub" class="text-xs sm:text-sm text-zinc-400">Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.</p>
+        </div>
+        <div class="flex items-center gap-1 rounded-md border border-[#222732] bg-[#12151b] p-1">
+          <button type="button" data-vp-os="yuriui" class="subtab-btn active rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriUI __PROTO</button>
+          <button type="button" data-vp-os="yurios" class="subtab-btn rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriOS ARM64</button>
+        </div>
+      </div>
+
+      <!-- YURIUI TRIMMED SIMULATOR -->
+      <div id="vp-panel-yuriui" class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 panel rounded-xl p-5 space-y-4">
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-sky-400">YuriUI __PROTO</div>
+            <h3 id="vp-ui-h" class="text-base font-semibold text-white">Mobile Shell Preview</h3>
+            <p id="vp-ui-d" class="text-xs text-zinc-400 leading-relaxed">
+              Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <button type="button" id="proto-lock-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Lock</button>
+            <button type="button" id="proto-juggle-btn" class="rounded-md bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200">Juggle Anims</button>
+            <button type="button" id="proto-cc-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Control Center</button>
+            <button type="button" id="proto-home-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Home</button>
+          </div>
+
+          <div id="proto-state-log" class="panel-inset rounded-md px-3 py-2 font-mono text-xs text-zinc-400">
+            state: lockscreen
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="w-full max-w-[320px] rounded-[28px] border-2 border-[#2a303c] bg-[#07090c] p-2.5 shadow-2xl">
+            <div id="proto-screen" class="relative h-[500px] w-full overflow-hidden rounded-[20px] border border-[#1d222b] bg-[#0b0d10] select-none transition-[filter] duration-200">
+              <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 25% 20%, rgba(56,189,248,0.18), transparent 55%), radial-gradient(circle at 80% 80%, rgba(99,102,241,0.18), transparent 55%), #090b10;"></div>
+
+              <!-- Status Bar -->
+              <div class="relative z-30 flex items-center justify-between px-3.5 py-2 font-mono text-[10px] text-zinc-300">
+                <span id="proto-clock">20:49</span>
+                <span>YuriUI __PROTO</span>
+                <span>100%</span>
+              </div>
+
+              <!-- Home View (trimmed: 2 icons) -->
+              <div id="proto-home" class="relative z-10 flex h-[calc(100%-64px)] flex-col justify-between p-4 transition-all duration-300">
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                  <button type="button" id="icon-settings" class="group flex flex-col items-center gap-1.5 text-center">
+                    <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                      <svg class="h-6 w-6 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-set">Settings</span>
+                  </button>
+
+                  <button type="button" id="icon-notes" class="group flex flex-col items-center gap-1.5 text-center">
+                    <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                      <svg class="h-6 w-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                        <path d="M8 9h8M8 13h6"></path>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-notes">Notes</span>
+                  </button>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center font-mono text-[10px] text-zinc-400" id="proto-home-hint">
+                  Tap icon or pill to juggle
+                </div>
+              </div>
+
+              <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI __PROTO) -->
+              <div id="proto-settings" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 20% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
+                  <span class="text-sm font-bold text-white" id="proto-set-title">Settings</span>
+                  <span class="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300" id="proto-set-tab">About System</span>
+                </div>
+                <div class="flex-1 p-4 flex flex-col justify-center">
+                  <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#141923] p-5 text-center space-y-2">
+                    <div class="pointer-events-none absolute inset-0 opacity-40" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.28), transparent 60%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.22), transparent 60%);"></div>
+                    <div class="relative z-10 text-xl font-bold tracking-tight text-white">YuriUI</div>
+                    <div class="relative z-10 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-0.5 font-mono text-xs text-sky-300">__PROTO</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trimmed Mini Notes Window (for multi-app animation juggling) -->
+              <div id="proto-notes" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 50% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
+                  <span class="text-sm font-bold text-white" id="proto-notes-title">Notes</span>
+                  <span class="font-mono text-[10px] text-zinc-400">YFS</span>
+                </div>
+                <div class="flex-1 p-3">
+                  <textarea id="proto-notes-input" class="h-full w-full resize-none rounded-xl border border-white/10 bg-[#12161f] p-3 text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none">YuriUI __PROTO scratchpad&#10;- Interruptible open/close&#10;- Gesture pill home</textarea>
+                </div>
+              </div>
+
+              <!-- Trimmed Control Center Overlay -->
+              <div id="proto-cc" class="pointer-events-none absolute inset-x-0 top-0 z-30 rounded-b-2xl border-b border-white/15 bg-[#12161f]/95 backdrop-blur-md p-4 pt-9 space-y-3 opacity-0 transition-all duration-250" style="transform: translateY(-100%);">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <button type="button" id="cc-wifi" class="rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-2 text-left font-medium text-white">Wi-Fi: ON</button>
+                  <button type="button" id="cc-ts" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300">Tailscale: OFF</button>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-mono text-[10px] text-zinc-400">
+                    <span>Brightness</span>
+                    <span id="cc-bright-val">100%</span>
+                  </div>
+                  <input id="cc-bright" type="range" min="40" max="100" value="100" class="w-full accent-sky-400" />
+                </div>
+              </div>
+
+              <!-- Trimmed Lockscreen Overlay -->
+              <button type="button" id="proto-lock" class="absolute inset-0 z-40 flex flex-col items-center justify-between bg-[#090c12]/90 backdrop-blur-md px-4 pt-12 pb-6 text-center transition-transform duration-300" style="transform: translateY(0%);">
+                <div class="space-y-1">
+                  <div id="proto-lock-time" class="text-4xl font-bold tracking-tight text-white">20:49</div>
+                  <div class="font-mono text-[11px] text-zinc-400">YuriOS __PROTO</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-[11px] text-zinc-300" id="proto-unlock-hint">Tap to unlock</div>
+                  <div class="mx-auto h-1 w-20 rounded-full bg-white/50"></div>
+                </div>
+              </button>
+
+              <!-- Bottom Gesture Pill -->
+              <button type="button" id="proto-pill" aria-label="Gesture pill" class="absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2 px-6 py-2">
+                <span class="block h-1 w-20 rounded-full bg-white/60 transition-all hover:w-24 hover:bg-white"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YURIOS ARM64 TRIMMED PREVIEW -->
+      <div id="vp-panel-yurios" class="hidden space-y-4">
+        <div class="panel rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-xs text-sky-400">YuriOS ARM64 (Arch Linux aarch64)</div>
+              <h3 id="vp-os-h" class="text-base font-semibold text-white">Boot Sequence &amp; Xorg Shell</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <button type="button" id="yos-reboot-btn" class="rounded-md bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200">Reboot</button>
+              <button type="button" id="yos-term-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Toggle Terminal</button>
+            </div>
+          </div>
+
+          <!-- Simulated 16:9 Display -->
+          <div class="mx-auto w-full max-w-[780px] rounded-2xl border-2 border-[#2a303c] bg-[#05070a] p-2.5 shadow-2xl">
+            <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[#1d222b] bg-[#07090d]">
+              <!-- Stage 1: GRUB / Kernel -->
+              <div id="yos-stage-grub" class="absolute inset-0 z-30 hidden flex-col justify-between bg-black p-5 font-mono text-xs text-zinc-300">
+                <div class="space-y-1">
+                  <div class="text-white font-semibold">GNU GRUB version 2.12 (hidden timeout=0)</div>
+                  <div class="text-zinc-500">Booting YuriOS ARM64 (/etc/yurios-release)...</div>
+                  <div class="text-emerald-400 pt-2">[    0.412] virtio_gpu: GL enabled (virgl)</div>
+                  <div class="text-zinc-400">[    0.890] systemd[1]: Starting Plymouth Boot Screen...</div>
+                </div>
+                <div class="text-[11px] text-zinc-600">quiet splash loglevel=3 vt.global_cursor_default=0</div>
+              </div>
+
+              <!-- Stage 2: Plymouth Splash -->
+              <div id="yos-stage-plymouth" class="absolute inset-0 z-20 hidden flex-col items-center justify-center gap-4 bg-[#07090d]">
+                <div class="h-14 w-14 rounded-2xl border border-sky-400/40 bg-[#101622] flex items-center justify-center shadow-lg">
+                  <span class="font-mono text-lg font-bold text-white">Y</span>
+                </div>
+                <div class="font-mono text-xs tracking-widest text-zinc-300">YURIOS ARM64</div>
+                <div class="h-1 w-40 overflow-hidden rounded-full bg-zinc-800">
+                  <div id="yos-plymouth-bar" class="h-full w-0 bg-sky-400 transition-all duration-700"></div>
+                </div>
+              </div>
+
+              <!-- Stage 3: Xorg + Openbox + Fullscreen YuriUI + Mini Terminal -->
+              <div id="yos-stage-desktop" class="relative h-full w-full flex flex-col justify-between p-4" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.16), transparent 50%), radial-gradient(circle at 85% 75%, rgba(99,102,241,0.14), transparent 55%), #090c12;">
+                <!-- Openbox Top Bar -->
+                <div class="flex items-center justify-between rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-[11px] text-zinc-300">
+                  <span>YuriOS aarch64 | Xorg + Openbox</span>
+                  <span>YURIOS=1 (--yurios)</span>
+                </div>
+
+                <!-- Center Workspace: Fullscreen YuriUI card + optional Terminal -->
+                <div class="my-auto grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                  <div class="rounded-xl border border-white/15 bg-[#101520]/90 p-4 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                      <span>/opt/yuriui/main.py</span>
+                      <span class="text-emerald-400">fullscreen</span>
+                    </div>
+                    <div class="my-auto text-center space-y-1 py-2">
+                      <div class="text-lg font-bold text-white">YuriUI __PROTO</div>
+                      <div class="font-mono text-[11px] text-sky-300">FramelessWindowHint active</div>
+                    </div>
+                    <div class="font-mono text-[10px] text-zinc-500 text-center">xsetroot -cursor_name left_ptr</div>
+                  </div>
+
+                  <div id="yos-terminal" class="rounded-xl border border-white/15 bg-[#090b10]/95 p-3 flex flex-col justify-between font-mono text-[11px]">
+                    <div id="yos-term-out" class="h-28 overflow-y-auto space-y-1 text-zinc-300 leading-snug">
+                      <div class="text-sky-400">yuri@yurios:~$ uname -a</div>
+                      <div>Linux yurios 6.12.0-arch1-1 aarch64 GNU/Linux</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+                      <button type="button" data-yos-cmd="neofetch" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">neofetch</button>
+                      <button type="button" data-yos-cmd="cat /etc/yurios-release" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">/etc/yurios-release</button>
+                      <button type="button" data-yos-cmd="ls /opt/yuriui" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">ls /opt/yuriui</button>
+                      <button type="button" data-yos-cmd="clear" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-400 hover:text-white">clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center font-mono text-[10px] text-zinc-500">
+                  user: yuri | autologin tty1 | startx
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: APP MAKER -->
@@ -211,88 +439,9 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-center gap-2 text-[11px] font-mono">
-              <button type="button" id="proto-lock-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Lock</button>
-              <button type="button" id="proto-juggle-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Juggle Anims</button>
-              <button type="button" id="proto-home-btn" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 text-zinc-300 hover:text-white">Home</button>
-            </div>
-
             <div class="mx-auto w-full max-w-[320px] rounded-[26px] border-2 border-[#2a303c] bg-[#07090c] p-2 shadow-2xl">
-              <div id="proto-screen" class="relative h-[470px] w-full overflow-hidden rounded-[18px] border border-[#1d222b] bg-[#0b0d10] select-none">
-                <!-- Wallpaper subtle mesh -->
-                <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 25% 20%, rgba(56,189,248,0.16), transparent 55%), radial-gradient(circle at 80% 80%, rgba(99,102,241,0.16), transparent 55%), #090b10;"></div>
-
-                <!-- Status Bar -->
-                <div class="relative z-30 flex items-center justify-between px-3.5 py-2 font-mono text-[10px] text-zinc-300">
-                  <span id="proto-clock">20:49</span>
-                  <span>YuriUI __PROTO</span>
-                  <span>100%</span>
-                </div>
-
-                <!-- Home View (trimmed: 2 icons) -->
-                <div id="proto-home" class="relative z-10 flex h-[calc(100%-64px)] flex-col justify-between p-4 transition-all duration-300">
-                  <div class="grid grid-cols-3 gap-3 pt-2">
-                    <button type="button" id="icon-settings" class="group flex flex-col items-center gap-1.5 text-center">
-                      <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
-                        <svg class="h-6 w-6 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                          <circle cx="12" cy="12" r="3"></circle>
-                          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                      </div>
-                      <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-set">Settings</span>
-                    </button>
-
-                    <button type="button" id="icon-app" class="group flex flex-col items-center gap-1.5 text-center">
-                      <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
-                        <svg class="h-6 w-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
-                        </svg>
-                      </div>
-                      <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-app">My App</span>
-                    </button>
-                  </div>
-
-                  <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center font-mono text-[10px] text-zinc-400">
-                    Tap icon or pill to juggle
-                  </div>
-                </div>
-
-                <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI __PROTO) -->
-                <div id="proto-settings" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 20% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
-                  <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
-                    <span class="text-sm font-bold text-white" id="proto-set-title">Settings</span>
-                    <span class="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300" id="proto-set-tab">About System</span>
-                  </div>
-                  <div class="flex-1 p-4 flex flex-col justify-center">
-                    <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#141923] p-5 text-center space-y-2">
-                      <div class="pointer-events-none absolute inset-0 opacity-40" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.28), transparent 60%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.22), transparent 60%);"></div>
-                      <div class="relative z-10 text-xl font-bold tracking-tight text-white">YuriUI</div>
-                      <div class="relative z-10 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-0.5 font-mono text-xs text-sky-300">__PROTO</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- User App Window (runs #app-code inside #preview-frame) -->
-                <div id="proto-app" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0b0d10] pt-8 pb-7 opacity-0" style="transform: scale(0.25); transform-origin: 50% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
-                  <iframe id="preview-frame" title="YuriApp Preview" sandbox="allow-scripts" class="h-full w-full border-0 bg-[#0b0d10]"></iframe>
-                </div>
-
-                <!-- Trimmed Lockscreen Overlay -->
-                <button type="button" id="proto-lock" class="absolute inset-0 z-40 flex flex-col items-center justify-between bg-[#090c12]/90 backdrop-blur-md px-4 pt-12 pb-6 text-center transition-transform duration-300" style="transform: translateY(0%);">
-                  <div class="space-y-1">
-                    <div id="proto-lock-time" class="text-4xl font-bold tracking-tight text-white">20:49</div>
-                    <div class="font-mono text-[11px] text-zinc-400">YuriOS __PROTO</div>
-                  </div>
-                  <div class="space-y-1.5">
-                    <div class="text-[11px] text-zinc-300" id="proto-unlock-hint">Tap to unlock</div>
-                    <div class="mx-auto h-1 w-20 rounded-full bg-white/50"></div>
-                  </div>
-                </button>
-
-                <!-- Bottom Gesture Pill -->
-                <button type="button" id="proto-pill" aria-label="Gesture pill" class="absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2 px-6 py-2">
-                  <span class="block h-1 w-20 rounded-full bg-white/60 transition-all hover:w-24 hover:bg-white"></span>
-                </button>
+              <div class="relative h-[470px] w-full overflow-hidden rounded-[18px] border border-[#1d222b] bg-[#0b0d10]">
+                <iframe id="preview-frame" title="YuriApp Preview" sandbox="allow-scripts" class="h-full w-full border-0 bg-[#0b0d10]"></iframe>
               </div>
             </div>
 
@@ -477,7 +626,7 @@
       const I18N = {
         uk: {
           hdrSub: "Arch Linux ARM64 + YuriUI",
-          nav: { overview: "Огляд", maker: "App Maker", store: "Програми", guides: "Гайди" },
+          nav: { overview: "Огляд", preview: "Visual Preview", maker: "App Maker", store: "Програми", guides: "Гайди" },
           heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
           heroTitle: "YuriOS & YuriUI — мінімальна ARM64 система з оболонкою на PyQt6",
           heroDesc: "Завантажується напряму в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.",
@@ -517,7 +666,7 @@
         },
         ru: {
           hdrSub: "Arch Linux ARM64 + YuriUI",
-          nav: { overview: "Обзор", maker: "App Maker", store: "Программы", guides: "Гайды" },
+          nav: { overview: "Обзор", preview: "Visual Preview", maker: "App Maker", store: "Программы", guides: "Гайды" },
           heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
           heroTitle: "YuriOS & YuriUI — минимальная ARM64 система с оболочкой на PyQt6",
           heroDesc: "Загружается напрямую в полноэкранный YuriUI поверх Xorg и Openbox. Включает пакетный менеджер .ypkg (YuriStore), изолированную ФС YFS, локальный кошелёк YP, OTA-обновления и облачный стриминг BytesFree.",
@@ -557,7 +706,7 @@
         },
         en: {
           hdrSub: "Arch Linux ARM64 + YuriUI",
-          nav: { overview: "Overview", maker: "App Maker", store: "Programs", guides: "Guides" },
+          nav: { overview: "Overview", preview: "Visual Preview", maker: "App Maker", store: "Programs", guides: "Guides" },
           heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
           heroTitle: "YuriOS & YuriUI — minimal ARM64 OS with a PyQt6 shell",
           heroDesc: "Boots straight into fullscreen YuriUI over Xorg and Openbox. Includes the .ypkg package manager (YuriStore), isolated YFS storage, local YP wallet, OTA updates, and BytesFree cloud streaming.",
@@ -847,70 +996,155 @@ class YuriApp(QWidget):
         return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
       }
 
-      let protoView = "home";
-      let protoLocked = true;
+      let protoUnlocked = false;
+      let protoCcOpen = false;
       let juggleTimer = null;
+      let yosBootTimers = [];
 
       function updateProtoClock() {
         const now = new Date();
-        const hh = String(now.getHours()).padStart(2, "0");
-        const mm = String(now.getMinutes()).padStart(2, "0");
-        const hm = `${hh}:${mm}`;
-        if ($("proto-clock")) $("proto-clock").textContent = hm;
-        if ($("proto-lock-time")) $("proto-lock-time").textContent = hm;
+        const t = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        if ($("proto-clock")) $("proto-clock").textContent = t;
+        if ($("proto-lock-time")) $("proto-lock-time").textContent = t;
+      }
+
+      function setProtoLog(msg) {
+        if ($("proto-state-log")) $("proto-state-log").textContent = "state: " + msg;
+      }
+
+      function toggleControlCenter(force) {
+        protoCcOpen = typeof force === "boolean" ? force : !protoCcOpen;
+        const cc = $("proto-cc");
+        if (!cc) return;
+        cc.style.pointerEvents = protoCcOpen ? "auto" : "none";
+        cc.style.opacity = protoCcOpen ? "1" : "0";
+        cc.style.transform = protoCcOpen ? "translateY(0%)" : "translateY(-100%)";
+        if (protoCcOpen) setProtoLog("control center");
       }
 
       function protoUnlock() {
-        protoLocked = false;
-        $("proto-lock").style.transform = "translateY(-105%)";
+        protoUnlocked = true;
+        const lock = $("proto-lock");
+        if (lock) lock.style.transform = "translateY(-100%)";
+        setProtoLog("home");
       }
 
       function protoLock() {
-        protoLocked = true;
-        $("proto-lock").style.transform = "translateY(0%)";
+        protoUnlocked = false;
+        toggleControlCenter(false);
+        protoOpen("home");
+        const lock = $("proto-lock");
+        if (lock) lock.style.transform = "translateY(0%)";
+        setProtoLog("lockscreen");
       }
 
-      function protoSetWindow(el, open) {
-        if (!el) return;
-        if (open) {
-          el.classList.remove("pointer-events-none");
-          el.style.opacity = "1";
-          el.style.transform = "scale(1)";
-        } else {
-          el.classList.add("pointer-events-none");
+      function protoOpen(target) {
+        if (!protoUnlocked && target !== "home") protoUnlock();
+        toggleControlCenter(false);
+        const setWin = $("proto-settings");
+        const notesWin = $("proto-notes");
+        const home = $("proto-home");
+        if (!setWin || !notesWin || !home) return;
+
+        const hideWin = (el) => {
+          el.style.pointerEvents = "none";
           el.style.opacity = "0";
           el.style.transform = "scale(0.25)";
-        }
-      }
+        };
+        const showWin = (el) => {
+          el.style.pointerEvents = "auto";
+          el.style.opacity = "1";
+          el.style.transform = "scale(1)";
+        };
 
-      function protoOpen(view) {
-        if (protoLocked) protoUnlock();
-        protoView = view;
-        $("proto-home").style.transform = view === "home" ? "scale(1)" : "scale(0.92)";
-        $("proto-home").style.opacity = view === "home" ? "1" : "0.4";
-        protoSetWindow($("proto-settings"), view === "settings");
-        protoSetWindow($("proto-app"), view === "app");
+        if (target === "settings") {
+          showWin(setWin);
+          hideWin(notesWin);
+          home.style.transform = "scale(0.92)";
+          home.style.opacity = "0.4";
+          setProtoLog("settings -> about system (YuriUI __PROTO)");
+        } else if (target === "notes") {
+          showWin(notesWin);
+          hideWin(setWin);
+          home.style.transform = "scale(0.92)";
+          home.style.opacity = "0.4";
+          setProtoLog("notes (YFS)");
+        } else {
+          hideWin(setWin);
+          hideWin(notesWin);
+          home.style.transform = "scale(1)";
+          home.style.opacity = "1";
+          if (protoUnlocked) setProtoLog("home");
+        }
       }
 
       function protoJuggle() {
-        clearTimeout(juggleTimer);
-        if (protoLocked) protoUnlock();
+        if (juggleTimer) clearTimeout(juggleTimer);
+        protoUnlock();
         protoOpen("settings");
         juggleTimer = setTimeout(() => {
-          protoOpen("app");
+          protoOpen("notes");
           juggleTimer = setTimeout(() => {
             protoOpen("home");
-            juggleTimer = setTimeout(() => protoOpen("settings"), 280);
-          }, 260);
-        }, 260);
+            juggleTimer = setTimeout(() => protoOpen("settings"), 260);
+          }, 250);
+        }, 250);
       }
 
-      function runPreview(openNow) {
+      function switchVpOs(osName) {
+        document.querySelectorAll("[data-vp-os]").forEach(b => b.classList.toggle("active", b.dataset.vpOs === osName));
+        if ($("vp-panel-yuriui")) $("vp-panel-yuriui").classList.toggle("hidden", osName !== "yuriui");
+        if ($("vp-panel-yurios")) $("vp-panel-yurios").classList.toggle("hidden", osName !== "yurios");
+      }
+
+      function runYosReboot() {
+        yosBootTimers.forEach(clearTimeout);
+        yosBootTimers = [];
+        const grub = $("yos-stage-grub");
+        const ply = $("yos-stage-plymouth");
+        const bar = $("yos-plymouth-bar");
+        if (!grub || !ply || !bar) return;
+        grub.classList.remove("hidden");
+        grub.classList.add("flex");
+        ply.classList.add("hidden");
+        ply.classList.remove("flex");
+        bar.style.width = "0%";
+
+        yosBootTimers.push(setTimeout(() => {
+          grub.classList.add("hidden");
+          grub.classList.remove("flex");
+          ply.classList.remove("hidden");
+          ply.classList.add("flex");
+          yosBootTimers.push(setTimeout(() => { bar.style.width = "100%"; }, 60));
+          yosBootTimers.push(setTimeout(() => {
+            ply.classList.add("hidden");
+            ply.classList.remove("flex");
+          }, 1150));
+        }, 900));
+      }
+
+      function runYosCmd(cmd) {
+        const out = $("yos-term-out");
+        if (!out) return;
+        if (cmd === "clear") {
+          out.innerHTML = "";
+          return;
+        }
+        let resp = "";
+        if (cmd === "neofetch") {
+          resp = "OS: YuriOS ARM64 (Arch Linux aarch64) | WM: Openbox + YuriUI 4.1.2 | GPU: virtio-gpu-gl";
+        } else if (cmd === "cat /etc/yurios-release") {
+          resp = "YURIOS_NAME=YuriOS | ARCH=aarch64 | SHELL=YuriUI";
+        } else if (cmd === "ls /opt/yuriui") {
+          resp = "main.py  ota.json  store_apps/  assets/  yfs/";
+        }
+        out.innerHTML += `<div class="text-sky-400">yuri@yurios:~$ ${cmd}</div><div>${resp}</div>`;
+        out.scrollTop = out.scrollHeight;
+      }
+
+      function runPreview() {
         const type = $("app-type").value;
         const frame = $("preview-frame");
-        if ($("lbl-proto-app")) {
-          $("lbl-proto-app").textContent = $("app-name").value.trim() || "My App";
-        }
         if (type === "html") {
           frame.srcdoc = $("app-code").value;
           $("yp-log").textContent = "bridge: html5 sandbox active";
@@ -918,7 +1152,6 @@ class YuriApp(QWidget):
           frame.srcdoc = `<html><body style="margin:0;background:#0b0d10;color:#9ca3af;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px;"><div><div style="color:#fff;font-weight:700;margin-bottom:6px;">PyQt6 Package</div><div style="font-size:12px;">Runs natively in YuriUI. Use Download .ypkg to export main.py.</div></div></body></html>`;
           $("yp-log").textContent = "bridge: pyqt6 export mode";
         }
-        if (openNow) protoOpen("app");
       }
 
       function renderOverview() {
@@ -988,6 +1221,7 @@ class YuriApp(QWidget):
         const t = I18N[state.lang];
         $("hdr-sub").textContent = t.hdrSub;
         $("nav-overview").textContent = t.nav.overview;
+        $("nav-preview").textContent = t.nav.preview;
         $("nav-maker").textContent = t.nav.maker;
         $("nav-store").textContent = t.nav.store;
         $("nav-guides").textContent = t.nav.guides;
@@ -1008,6 +1242,21 @@ class YuriApp(QWidget):
         $("lbl-preview-sub").textContent = t.lblPrevSub;
 
         document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+        if ($("vp-title")) $("vp-title").textContent = "Visual Preview";
+        if ($("vp-sub")) $("vp-sub").textContent = state.lang === "uk"
+          ? "Урізані інтерактивні прев'ю YuriUI та YuriOS, які можна поклацати прямо в браузері."
+          : (state.lang === "ru"
+            ? "Урезанные интерактивные превью YuriUI и YuriOS, которые можно потыкать прямо в браузере."
+            : "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.");
+        if ($("vp-ui-h")) $("vp-ui-h").textContent = state.lang === "uk" ? "Мобільна оболонка YuriUI" : (state.lang === "ru" ? "Мобильная оболочка YuriUI" : "Mobile Shell Preview");
+        if ($("vp-ui-d")) $("vp-ui-d").textContent = state.lang === "uk"
+          ? "Урізано до базових жестів: локскрін, 2 іконки, Налаштування (Про систему) з плашкою YuriUI __PROTO, Центр керування та жонглювання анімаціями."
+          : (state.lang === "ru"
+            ? "Урезано до базовых жестов: локскрин, 2 иконки, Настройки (О системе) с плашкой YuriUI __PROTO, Центр управления и жонглирование анимациями."
+            : "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.");
+        if ($("vp-os-h")) $("vp-os-h").textContent = state.lang === "uk" ? "Завантаження та Xorg-оболонка" : (state.lang === "ru" ? "Загрузка и Xorg-оболочка" : "Boot Sequence & Xorg Shell");
+        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
+        if ($("proto-notes-title")) $("proto-notes-title").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
         if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
         if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
         if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : (state.lang === "ru" ? "О системе" : "About System");
@@ -1039,6 +1288,7 @@ class YuriApp(QWidget):
       }
 
       document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      $("cta-preview").addEventListener("click", () => switchTab("preview"));
       $("cta-maker").addEventListener("click", () => switchTab("maker"));
       $("cta-guides").addEventListener("click", () => switchTab("guides"));
       document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
@@ -1062,14 +1312,40 @@ class YuriApp(QWidget):
       });
       $("app-color").addEventListener("input", renderIconPreview);
       $("app-icon-preset").addEventListener("change", renderIconPreview);
-      $("btn-run-preview").addEventListener("click", () => runPreview(true));
+      $("btn-run-preview").addEventListener("click", () => runPreview());
       $("proto-lock").addEventListener("click", protoUnlock);
       $("proto-lock-btn").addEventListener("click", protoLock);
       $("proto-home-btn").addEventListener("click", () => protoOpen("home"));
       $("proto-juggle-btn").addEventListener("click", protoJuggle);
+      $("proto-cc-btn").addEventListener("click", () => toggleControlCenter());
       $("icon-settings").addEventListener("click", () => protoOpen("settings"));
-      $("icon-app").addEventListener("click", () => runPreview(true));
+      $("icon-notes").addEventListener("click", () => protoOpen("notes"));
       $("proto-pill").addEventListener("click", () => protoOpen("home"));
+      $("cc-wifi").addEventListener("click", () => {
+        const el = $("cc-wifi");
+        const on = el.textContent.includes("ON");
+        el.textContent = on ? "Wi-Fi: OFF" : "Wi-Fi: ON";
+        el.className = on
+          ? "rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300"
+          : "rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-2 text-left font-medium text-white";
+      });
+      $("cc-ts").addEventListener("click", () => {
+        const el = $("cc-ts");
+        const on = el.textContent.includes("ON");
+        el.textContent = on ? "Tailscale: OFF" : "Tailscale: ON";
+        el.className = on
+          ? "rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300"
+          : "rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-3 py-2 text-left font-medium text-white";
+      });
+      $("cc-bright").addEventListener("input", () => {
+        const v = $("cc-bright").value;
+        $("cc-bright-val").textContent = v + "%";
+        $("proto-screen").style.filter = `brightness(${v}%)`;
+      });
+      document.querySelectorAll("[data-vp-os]").forEach(b => b.addEventListener("click", () => switchVpOs(b.dataset.vpOs)));
+      $("yos-reboot-btn").addEventListener("click", runYosReboot);
+      $("yos-term-btn").addEventListener("click", () => $("yos-terminal").classList.toggle("hidden"));
+      document.querySelectorAll("[data-yos-cmd]").forEach(b => b.addEventListener("click", () => runYosCmd(b.dataset.yosCmd)));
       updateProtoClock();
       setInterval(updateProtoClock, 15000);
 
