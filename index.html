@@ -76,6 +76,12 @@
             <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">v4.1.2</span>
           </div>
           <p id="hdr-sub" class="text-[11px] text-zinc-500">Arch Linux ARM64 + YuriUI</p>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            <a id="yuriui-live-badge" href="https://github.com/Igor12joke/YuriUI-Repo/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-300 transition hover:border-sky-400/60 hover:text-sky-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+              <span id="yuriui-live-text">YuriUI v26.2 (checking...)</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -466,6 +472,30 @@
         </div>
       </div>
 
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#222732] bg-[#12161f] px-3 py-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="store-os-filter" class="font-mono text-[11px] text-zinc-400">OS Version:</label>
+          <select id="store-os-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
+            <option value="all">All YuriUI versions</option>
+            <option value="26.2">YuriUI 26.2 (Latest)</option>
+            <option value="26.1">YuriUI 26.1</option>
+            <option value="26.0">YuriUI 26.0</option>
+            <option value="legacy">Legacy (&lt; 26.0)</option>
+          </select>
+          <label for="store-device-filter" class="ml-1 font-mono text-[11px] text-zinc-400">Device:</label>
+          <select id="store-device-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
+            <option value="all">All devices</option>
+            <option value="pc">pc</option>
+            <option value="mobile">mobile</option>
+            <option value="tablet">tablet</option>
+            <option value="handheld">handheld</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="store-compat-hint" class="font-mono text-[11px] text-zinc-500"></span>
+          <button type="button" id="btn-scan-manifests" class="rounded-md border border-[#2d3340] bg-[#161a22] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:bg-[#1f2430] hover:text-white">Scan .ypkg</button>
+        </div>
+      </div>
       <div id="store-status" class="font-mono text-xs text-zinc-500"></div>
       <div id="store-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
@@ -663,6 +693,7 @@
       }
 
       const DEFAULT_STORE_APPS = [
+        { name: "Saiko no Sutoka Lite", desc: "2.5D хоррор-выживание на PyQt6 с текстурами и звуком", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/saiko_no_sutoka_lite.ypkg", version: "1.0.0", supported_yuriui: "26.0 ~ 26.2", min_yuriui: "26.0", max_yuriui: "26.2", supported_devices: ["pc", "tablet", "mobile", "handheld"] },
         { name: "YP Catcher", desc: "Неоновая аркада с заработком YP", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
         { name: "BytesFree", desc: "Облачный гейминг клиент с встроенным Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
         { name: "Telegram", desc: "Нативный клиент Telegram на PyQt6 (фото, видео, голос)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
@@ -1229,27 +1260,105 @@ class YuriApp(QWidget):
         `).join("");
       }
 
+      function parseVerParts(v) {
+        const m = String(v || "").match(/(\d+(?:\.\d+)*)/);
+        return m ? m[1].split(".").map(Number) : null;
+      }
+
+      function cmpVer(a, b) {
+        const pa = parseVerParts(a), pb = parseVerParts(b);
+        if (!pa || !pb) return 0;
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          const da = pa[i] || 0, db = pb[i] || 0;
+          if (da !== db) return da - db;
+        }
+        return 0;
+      }
+
+      function normalizeCompat(app) {
+        let minV = app.min_yuriui || "";
+        let maxV = app.max_yuriui || "";
+        let rangeStr = app.supported_yuriui || app.supported_yuriui_versioms || "";
+        if (!minV && !maxV && rangeStr) {
+          if (rangeStr.includes("~")) {
+            const parts = rangeStr.split("~").map(s => s.trim());
+            minV = parts[0] || "";
+            maxV = parts[1] || "";
+          } else {
+            minV = rangeStr.trim();
+            maxV = rangeStr.trim();
+          }
+        }
+        if (!rangeStr && (minV || maxV)) {
+          rangeStr = (minV && maxV && minV !== maxV) ? `${minV} ~ ${maxV}` : (minV || maxV);
+        }
+        const devs = Array.isArray(app.supported_devices)
+          ? app.supported_devices.map(d => String(d).trim().toLowerCase()).filter(Boolean)
+          : String(app.supported_devices || "").split(",").map(d => d.trim().toLowerCase()).filter(Boolean);
+        return { minV, maxV, rangeStr, devs };
+      }
+
+      function isCompatibleWithOS(app, osFilter) {
+        if (!osFilter || osFilter === "all") return true;
+        const { minV, maxV } = normalizeCompat(app);
+        if (!minV && !maxV) return true;
+        if (osFilter === "legacy") {
+          return !minV || cmpVer(minV, "26.0") < 0;
+        }
+        if (minV && cmpVer(osFilter, minV) < 0) return false;
+        if (maxV && cmpVer(osFilter, maxV) > 0) return false;
+        return true;
+      }
+
       function renderStore() {
         const t = I18N[state.lang];
         $("store-title").textContent = t.storeTitle;
         $("store-sub").textContent = t.storeSub;
         $("store-search").placeholder = t.searchPh;
         const q = $("store-search").value.trim().toLowerCase();
-        const localized = state.apps.map(localizeApp);
-        const filtered = localized.filter(a => !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
-        $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages`;
-        $("store-grid").innerHTML = filtered.map(a => `
+        const osSel = $("store-os-filter") ? $("store-os-filter").value : "all";
+        const devSel = $("store-device-filter") ? $("store-device-filter").value : "all";
+        const latestVer = state.latestYuriUI || "26.2";
+
+        const localized = state.apps.map(a => ({ ...a, ...localizeApp(a) }));
+        const filtered = localized.filter(a => {
+          const textOk = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+          if (!textOk) return false;
+          if (!isCompatibleWithOS(a, osSel)) return false;
+          const { devs } = normalizeCompat(a);
+          if (devSel !== "all" && devs.length && !devs.includes(devSel)) return false;
+          return true;
+        });
+
+        $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages` + (osSel !== "all" ? ` · YuriUI ${osSel}` : "");
+        $("store-grid").innerHTML = filtered.map(a => {
+          const { rangeStr, devs } = normalizeCompat(a);
+          const checkVer = osSel === "all" ? latestVer : (osSel === "legacy" ? "25.0" : osSel);
+          const compatOk = isCompatibleWithOS(a, checkVer);
+          const compatBadge = rangeStr
+            ? `<span class="rounded border ${compatOk ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-amber-500/30 bg-amber-500/10 text-amber-300"} px-1.5 py-0.5 font-mono text-[10px]">OS ${rangeStr}</span>`
+            : `<span class="rounded border border-zinc-700 bg-zinc-800/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">OS unverified</span>`;
+          const devBadges = devs.length
+            ? `<div class="flex flex-wrap gap-1 pt-1">${devs.map(d => `<span class="rounded bg-[#161a22] border border-[#242a36] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">${d}</span>`).join("")}</div>`
+            : "";
+          return `
           <div class="panel rounded-lg p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
                 <h3 class="text-sm font-semibold text-white">${a.name}</h3>
-                <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
+                <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
+                  ${compatBadge}
+                  <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
+                </div>
               </div>
               <p class="text-xs text-zinc-400">${a.desc}</p>
+              ${devBadges}
             </div>
             <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white hover:text-zinc-950">${t.downloadBtn}</a>
           </div>
-        `).join("");
+        `;
+        }).join("");
       }
 
       function renderGuides() {
@@ -1332,6 +1441,159 @@ class YuriApp(QWidget):
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
       }
 
+      function parseManifestIni(text) {
+        const out = {};
+        for (const rawLine of String(text || "").split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+          const idx = line.indexOf(":");
+          const eqIdx = line.indexOf("=");
+          const sep = (idx !== -1 && (eqIdx === -1 || idx < eqIdx)) ? idx : eqIdx;
+          if (sep === -1) continue;
+          const k = line.slice(0, sep).trim().toLowerCase();
+          const v = line.slice(sep + 1).trim().replace(/^["']|["']$/g, "");
+          out[k] = v;
+        }
+        const rangeRaw = out.supported_yuriui_versioms || out.supported_yuriui_versions || "";
+        let minV = "", maxV = "";
+        if (rangeRaw.includes("~")) {
+          const parts = rangeRaw.split("~").map(s => s.trim());
+          minV = parts[0] || "";
+          maxV = parts[1] || "";
+        } else if (rangeRaw) {
+          minV = rangeRaw;
+          maxV = rangeRaw;
+        }
+        const devs = (out.supported_devices || "")
+          .split(",")
+          .map(s => s.trim().toLowerCase())
+          .filter(Boolean);
+        return {
+          version: out.ver_of_app || "",
+          supported_yuriui: rangeRaw,
+          min_yuriui: minV,
+          max_yuriui: maxV,
+          supported_devices: devs
+        };
+      }
+
+      async function extractManifestFromYpkg(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const buf = await res.arrayBuffer();
+        const view = new DataView(buf);
+        const bytes = new Uint8Array(buf);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd === -1) return null;
+        const cdOffset = view.getUint32(eocd + 16, true);
+        const totalEntries = view.getUint16(eocd + 10, true);
+        const dec = new TextDecoder("utf-8");
+        let ptr = cdOffset;
+        for (let i = 0; i < totalEntries; i++) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const method = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nameLen = view.getUint16(ptr + 28, true);
+          const extraLen = view.getUint16(ptr + 30, true);
+          const commentLen = view.getUint16(ptr + 32, true);
+          const lfhOffset = view.getUint32(ptr + 42, true);
+          const fname = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+          if (fname === "manifest.ini" || fname.endsWith("/manifest.ini")) {
+            const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+            const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+            const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+            const compData = bytes.subarray(dataStart, dataStart + compSize);
+            if (method === 0) {
+              return parseManifestIni(dec.decode(compData));
+            } else if (method === 8 && typeof DecompressionStream !== "undefined") {
+              const ds = new DecompressionStream("deflate-raw");
+              const stream = new Blob([compData]).stream().pipeThrough(ds);
+              const text = await new Response(stream).text();
+              return parseManifestIni(text);
+            }
+          }
+          ptr += 46 + nameLen + extraLen + commentLen;
+        }
+        return null;
+      }
+
+      async function fetchLatestYuriUIVersion() {
+        const badgeText = $("yuriui-live-text");
+        try {
+          const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/main.py?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          const m = text.match(/YURIUI_VERSION\s*=\s*["']([^"']+)["']/);
+          if (m && m[1]) {
+            state.latestYuriUI = m[1].trim();
+            if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
+            const sel = $("store-os-filter");
+            if (sel && !Array.from(sel.options).some(o => o.value === state.latestYuriUI)) {
+              const opt = document.createElement("option");
+              opt.value = state.latestYuriUI;
+              opt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
+              sel.insertBefore(opt, sel.options[1] || null);
+            } else if (sel) {
+              const matchOpt = Array.from(sel.options).find(o => o.value === state.latestYuriUI);
+              if (matchOpt) matchOpt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
+            }
+            renderStore();
+            return;
+          }
+        } catch (e) {}
+        try {
+          const r2 = await fetch("https://api.github.com/repos/Igor12joke/YuriUI-Repo/tags?per_page=1");
+          if (r2.ok) {
+            const tags = await r2.json();
+            if (Array.isArray(tags) && tags[0] && tags[0].name) {
+              state.latestYuriUI = tags[0].name.replace(/^v/i, "");
+              if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
+              renderStore();
+              return;
+            }
+          }
+        } catch (e) {}
+        if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI || "26.2"}`;
+      }
+
+      async function scanAllPackageManifests() {
+        const hint = $("store-compat-hint");
+        if (hint) hint.textContent = "scanning .ypkg...";
+        let updated = 0;
+        const cache = (() => {
+          try { return JSON.parse(localStorage.getItem("yurios_manifest_cache") || "{}"); } catch (e) { return {}; }
+        })();
+        for (let i = 0; i < state.apps.length; i++) {
+          const app = state.apps[i];
+          if (!app.ypkg_url || app.ypkg_url === "#") continue;
+          const cacheKey = app.ypkg_url + "@" + (app.version || "");
+          try {
+            let meta = cache[cacheKey];
+            if (!meta) {
+              meta = await extractManifestFromYpkg(app.ypkg_url);
+              if (meta) cache[cacheKey] = meta;
+            }
+            if (meta && (meta.supported_yuriui || meta.supported_devices.length)) {
+              state.apps[i] = {
+                ...app,
+                version: meta.version || app.version,
+                supported_yuriui: meta.supported_yuriui || app.supported_yuriui,
+                min_yuriui: meta.min_yuriui || app.min_yuriui,
+                max_yuriui: meta.max_yuriui || app.max_yuriui,
+                supported_devices: meta.supported_devices.length ? meta.supported_devices : app.supported_devices
+              };
+              updated++;
+            }
+          } catch (e) {}
+        }
+        try { localStorage.setItem("yurios_manifest_cache", JSON.stringify(cache)); } catch (e) {}
+        if (hint) hint.textContent = `manifests: ${updated}/${state.apps.length}`;
+        renderStore();
+      }
+
       async function syncStoreFromGitHub() {
         try {
           const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store.json?t=" + Date.now());
@@ -1341,7 +1603,13 @@ class YuriApp(QWidget):
             state.apps = data;
             renderStore();
             showToast("synced (" + data.length + ")");
+            const needsScan = data.some(a => !a.supported_yuriui && !a.min_yuriui);
+            if (needsScan) scanAllPackageManifests();
           }
+        } catch (e) {
+          showToast("offline catalog");
+        }
+      }
         } catch (e) {
           showToast("offline catalog");
         }
@@ -1351,6 +1619,10 @@ class YuriApp(QWidget):
       $("cta-preview").addEventListener("click", () => switchTab("preview"));
       $("cta-maker").addEventListener("click", () => switchTab("maker"));
       $("cta-guides").addEventListener("click", () => switchTab("guides"));
+      if ($("store-os-filter")) $("store-os-filter").addEventListener("change", renderStore);
+      if ($("store-device-filter")) $("store-device-filter").addEventListener("change", renderStore);
+      if ($("btn-scan-manifests")) $("btn-scan-manifests").addEventListener("click", scanAllPackageManifests);
+      fetchLatestYuriUIVersion();
       document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
         state.lang = b.dataset.lang;
         try { localStorage.setItem("yurios_site_lang", state.lang); } catch (e) {}
