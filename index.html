@@ -1610,10 +1610,6 @@ class YuriApp(QWidget):
           showToast("offline catalog");
         }
       }
-        } catch (e) {
-          showToast("offline catalog");
-        }
-      }
 
       document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
       $("cta-preview").addEventListener("click", () => switchTab("preview"));
