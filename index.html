@@ -79,7 +79,7 @@
           <div class="mt-1 flex flex-wrap items-center gap-2">
             <a id="yuriui-live-badge" href="https://github.com/Igor12joke/YuriUI-Repo/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-300 transition hover:border-sky-400/60 hover:text-sky-200">
               <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-              <span id="yuriui-live-text">YuriUI v26.2 (checking...)</span>
+              <span id="yuriui-live-text">YuriUI v26.3 (checking...)</span>
             </a>
           </div>
         </div>
@@ -477,7 +477,7 @@
           <label for="store-os-filter" class="font-mono text-[11px] text-zinc-400">OS Version:</label>
           <select id="store-os-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
             <option value="all">All YuriUI versions</option>
-            <option value="26.2">YuriUI 26.2 (Latest)</option>
+            <option value="26.3">YuriUI 26.2 (Latest)</option>
             <option value="26.1">YuriUI 26.1</option>
             <option value="26.0">YuriUI 26.0</option>
             <option value="legacy">Legacy (&lt; 26.0)</option>
@@ -693,7 +693,7 @@
       }
 
       const DEFAULT_STORE_APPS = [
-        { name: "Saiko no Sutoka Lite", desc: "2.5D хоррор-выживание на PyQt6 с текстурами и звуком", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/saiko_no_sutoka_lite.ypkg", version: "1.0.0", supported_yuriui: "26.0 ~ 26.2", min_yuriui: "26.0", max_yuriui: "26.2", supported_devices: ["pc", "tablet", "mobile", "handheld"] },
+        { name: "Saiko no Sutoka Lite", desc: "2.5D хоррор-выживание на PyQt6 с текстурами и звуком", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/saiko_no_sutoka_lite.ypkg", version: "1.0.0", supported_yuriui: "26.0 ~ 26.2", min_yuriui: "26.0", max_yuriui: "26.3", supported_devices: ["pc", "tablet", "mobile", "handheld"] },
         { name: "YP Catcher", desc: "Неоновая аркада с заработком YP", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
         { name: "BytesFree", desc: "Облачный гейминг клиент с встроенным Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
         { name: "Telegram", desc: "Нативный клиент Telegram на PyQt6 (фото, видео, голос)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
@@ -1319,7 +1319,7 @@ class YuriApp(QWidget):
         const q = $("store-search").value.trim().toLowerCase();
         const osSel = $("store-os-filter") ? $("store-os-filter").value : "all";
         const devSel = $("store-device-filter") ? $("store-device-filter").value : "all";
-        const latestVer = state.latestYuriUI || "26.2";
+        const latestVer = state.latestYuriUI || "26.3";
 
         const localized = state.apps.map(a => ({ ...a, ...localizeApp(a) }));
         const filtered = localized.filter(a => {
@@ -1556,7 +1556,7 @@ class YuriApp(QWidget):
             }
           }
         } catch (e) {}
-        if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI || "26.2"}`;
+        if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI || "26.3"}`;
       }
 
       async function scanAllPackageManifests() {
@@ -1742,6 +1742,33 @@ class YuriApp(QWidget):
       runPreview();
       syncStoreFromGitHub();
     })();
-  </script>
+  
+      /* === YURI_ANIM_CONFIG_26_3_START === */
+      window.YURI_ANIMATION_CONFIG = {
+        "time_allTmp": 0.31,
+        "valScaleApp": 90,
+        "valScaleWallpaper": 128,
+        "cubic_ratioParam": "cubic-bezier(0.00,0.75,1.00,1.00)",
+        "cubic_allParam": "cubic-bezier(0.00,0.48,1.00,1.00)",
+        "timeHidingIconAppTmp": 0.3,
+        "delayHidingIconAppTmp": 0,
+        "positionIconOpening": "top",
+        "sizeIconOpening": "100%",
+        "valTimeTransform": 0.4,
+        "valDampingTransform": 0,
+        "timeScale": 0.4,
+        "valDampingScale": 0,
+        "valEasing": 0,
+        "timeShowingIconAppTmp": 0.31,
+        "delayShowingIconAppTmp": 0.17,
+        "sensitivityNavBarValue": 0.11,
+        "maxDragNavValue": 100.0,
+        "easingForUnlockAnimation": 0.25,
+        "speedForUnlockAnimation": 0.6,
+        "animationGroupForUnlockAnimation": 1,
+        "animationForUnlockAnimation": 1
+};
+      /* === YURI_ANIM_CONFIG_26_3_END === */
+</script>
 </body>
 </html>

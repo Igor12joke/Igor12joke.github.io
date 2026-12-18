@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YuriOS — ARM64 OS, YuriUI &amp; BytesFree</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b0d10;
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+    .panel {
+      background-color: #11141a;
+      border: 1px solid #222732;
+    }
+    .panel-inset {
+      background-color: #090b0e;
+      border: 1px solid #1d222b;
+    }
+    .tab-btn {
+      color: #9ca3af;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn:hover {
+      color: #f3f4f6;
+    }
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #e5e7eb;
+    }
+    .subtab-btn {
+      color: #9ca3af;
+      background-color: transparent;
+      border: 1px solid #222732;
+    }
+    .subtab-btn:hover {
+      color: #f3f4f6;
+      border-color: #374151;
+    }
+    .subtab-btn.active {
+      color: #0b0d10;
+      background-color: #e5e7eb;
+      border-color: #e5e7eb;
+    }
+    .lang-btn {
+      color: #9ca3af;
+    }
+    .lang-btn.active {
+      background-color: #222732;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    pre, code, textarea {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-zinc-700 selection:text-white">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#222732] bg-[#0b0d10]/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+      <div class="flex items-center gap-3 py-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] text-xs font-bold tracking-tight text-white">
+          YU
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold tracking-tight text-white">YuriOS</span>
+            <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">v4.1.2</span>
+          </div>
+          <p id="hdr-sub" class="text-[11px] text-zinc-500">Arch Linux ARM64 + YuriUI</p>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            <a id="yuriui-live-badge" href="https://github.com/Igor12joke/YuriUI-Repo/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-300 transition hover:border-sky-400/60 hover:text-sky-200">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+              <span id="yuriui-live-text">YuriUI v26.2 (checking...)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-5 self-stretch" aria-label="Main navigation">
+        <button type="button" data-tab="overview" class="tab-btn active py-3.5 text-xs sm:text-sm font-medium transition" id="nav-overview">Overview</button>
+        <button type="button" data-tab="preview" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-preview">Visual Preview</button>
+        <button type="button" data-tab="maker" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-maker">App Maker</button>
+        <button type="button" data-tab="store" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-store">Programs</button>
+        <button type="button" data-tab="guides" class="tab-btn py-3.5 text-xs sm:text-sm font-medium transition" id="nav-guides">Guides</button>
+      </nav>
+
+      <div class="flex items-center rounded-md border border-[#222732] bg-[#11141a] p-0.5">
+        <button type="button" data-lang="uk" class="lang-btn active rounded px-2 py-1 text-[11px] transition">UK</button>
+        <button type="button" data-lang="ru" class="lang-btn rounded px-2 py-1 text-[11px] transition">RU</button>
+        <button type="button" data-lang="en" class="lang-btn rounded px-2 py-1 text-[11px] transition">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-8">
+      <div class="panel rounded-xl p-6 sm:p-8">
+        <div class="max-w-3xl space-y-4">
+          <div id="hero-badge" class="inline-block rounded border border-[#2a303c] bg-[#161a22] px-2.5 py-1 font-mono text-xs text-zinc-400">
+            aarch64 · Arch Linux ARM · PyQt6
+          </div>
+          <h1 id="hero-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
+            YuriOS &amp; YuriUI — мінімальна ARM64 система з оболонкою на PyQt6
+          </h1>
+          <p id="hero-desc" class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Завантажується безпосередньо в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button type="button" id="cta-preview" class="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+              Visual Preview
+            </button>
+            <button type="button" id="cta-maker" class="rounded-md border border-[#2d3340] bg-[#161a22] px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-200 transition hover:bg-[#1e232e]">
+              App Maker
+            </button>
+            <button type="button" id="cta-guides" class="rounded-md border border-[#2d3340] bg-[#161a22] px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition hover:bg-[#1e232e]">
+              Guides &amp; CLI
+            </button>
+            <a href="https://github.com/Igor12joke/YuriOS" target="_blank" rel="noopener noreferrer" class="rounded-md border border-[#222732] px-3.5 py-2 font-mono text-xs text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+              github/YuriOS
+            </a>
+            <a href="https://github.com/Igor12joke/YuriUI-Repo" target="_blank" rel="noopener noreferrer" class="rounded-md border border-[#222732] px-3.5 py-2 font-mono text-xs text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+              github/YuriUI-Repo
+            </a>
+            <a href="https://github.com/Igor12joke/bytesfree-go" target="_blank" rel="noopener noreferrer" class="rounded-md border border-[#222732] px-3.5 py-2 font-mono text-xs text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+              github/bytesfree-go
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="features-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- TAB 1.5: VISUAL PREVIEW (YuriUI & YuriOS) -->
+    <section id="tab-preview" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#222732] pb-4">
+        <div>
+          <h2 id="vp-title" class="text-xl sm:text-2xl font-bold text-white">Visual Preview</h2>
+          <p id="vp-sub" class="text-xs sm:text-sm text-zinc-400">Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.</p>
+        </div>
+        <div class="flex items-center gap-1 rounded-md border border-[#222732] bg-[#12151b] p-1">
+          <button type="button" data-vp-os="yuriui" class="subtab-btn active rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriUI __PROTO</button>
+          <button type="button" data-vp-os="yurios" class="subtab-btn rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriOS ARM64</button>
+        </div>
+      </div>
+
+      <!-- YURIUI TRIMMED SIMULATOR -->
+      <div id="vp-panel-yuriui" class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 panel rounded-xl p-5 space-y-4">
+          <div class="space-y-1">
+            <div class="font-mono text-xs text-sky-400">YuriUI __PROTO</div>
+            <h3 id="vp-ui-h" class="text-base font-semibold text-white">Mobile Shell Preview</h3>
+            <p id="vp-ui-d" class="text-xs text-zinc-400 leading-relaxed">
+              Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <button type="button" id="proto-lock-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Lock</button>
+            <button type="button" id="proto-juggle-btn" class="rounded-md bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200">Juggle Anims</button>
+            <button type="button" id="proto-cc-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Control Center</button>
+            <button type="button" id="proto-home-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Home</button>
+          </div>
+
+          <div id="proto-state-log" class="panel-inset rounded-md px-3 py-2 font-mono text-xs text-zinc-400">
+            state: lockscreen
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="w-full max-w-[320px] rounded-[28px] border-2 border-[#2a303c] bg-[#07090c] p-2.5 shadow-2xl">
+            <div id="proto-screen" class="relative h-[500px] w-full overflow-hidden rounded-[20px] border border-[#1d222b] bg-[#0b0d10] select-none transition-[filter] duration-200">
+              <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 25% 20%, rgba(56,189,248,0.18), transparent 55%), radial-gradient(circle at 80% 80%, rgba(99,102,241,0.18), transparent 55%), #090b10;"></div>
+
+              <!-- Status Bar -->
+              <div class="relative z-30 flex items-center justify-between px-3.5 py-2 font-mono text-[10px] text-zinc-300">
+                <span id="proto-clock">20:49</span>
+                <span>YuriUI __PROTO</span>
+                <span>100%</span>
+              </div>
+
+              <!-- Home View (trimmed: 2 icons) -->
+              <div id="proto-home" class="relative z-10 flex h-[calc(100%-64px)] flex-col justify-between p-4 transition-all duration-300">
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                  <button type="button" id="icon-settings" class="group flex flex-col items-center gap-1.5 text-center">
+                    <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                      <svg class="h-6 w-6 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-set">Settings</span>
+                  </button>
+
+                  <button type="button" id="icon-notes" class="group flex flex-col items-center gap-1.5 text-center">
+                    <div class="flex h-13 w-13 items-center justify-center rounded-2xl border border-white/15 bg-[#161a22] p-3 transition-transform duration-150 group-active:scale-90">
+                      <svg class="h-6 w-6 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                        <path d="M8 9h8M8 13h6"></path>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300" id="lbl-proto-notes">Notes</span>
+                  </button>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center font-mono text-[10px] text-zinc-400" id="proto-home-hint">
+                  Tap icon or pill to juggle
+                </div>
+              </div>
+
+              <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI __PROTO) -->
+              <div id="proto-settings" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 20% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
+                  <span class="text-sm font-bold text-white" id="proto-set-title">Settings</span>
+                  <span class="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300" id="proto-set-tab">About System</span>
+                </div>
+                <div class="flex-1 p-4 flex flex-col justify-center">
+                  <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#141923] p-5 text-center space-y-2">
+                    <div class="pointer-events-none absolute inset-0 opacity-40" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.28), transparent 60%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.22), transparent 60%);"></div>
+                    <div class="relative z-10 text-xl font-bold tracking-tight text-white">YuriUI</div>
+                    <div class="relative z-10 inline-block rounded-full border border-white/15 bg-black/30 px-3 py-0.5 font-mono text-xs text-sky-300">__PROTO</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trimmed Mini Notes Window (for multi-app animation juggling) -->
+              <div id="proto-notes" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 50% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
+                <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
+                  <span class="text-sm font-bold text-white" id="proto-notes-title">Notes</span>
+                  <span class="font-mono text-[10px] text-zinc-400">YFS</span>
+                </div>
+                <div class="flex-1 p-3">
+                  <textarea id="proto-notes-input" class="h-full w-full resize-none rounded-xl border border-white/10 bg-[#12161f] p-3 text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none">YuriUI __PROTO scratchpad&#10;- Interruptible open/close&#10;- Gesture pill home</textarea>
+                </div>
+              </div>
+
+              <!-- Trimmed Control Center Overlay -->
+              <div id="proto-cc" class="pointer-events-none absolute inset-x-0 top-0 z-30 rounded-b-2xl border-b border-white/15 bg-[#12161f]/95 backdrop-blur-md p-4 pt-9 space-y-3 opacity-0 transition-all duration-250" style="transform: translateY(-100%);">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <button type="button" id="cc-wifi" class="rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-2 text-left font-medium text-white">Wi-Fi: ON</button>
+                  <button type="button" id="cc-ts" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300">Tailscale: OFF</button>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-mono text-[10px] text-zinc-400">
+                    <span>Brightness</span>
+                    <span id="cc-bright-val">100%</span>
+                  </div>
+                  <input id="cc-bright" type="range" min="40" max="100" value="100" class="w-full accent-sky-400" />
+                </div>
+              </div>
+
+              <!-- Trimmed Lockscreen Overlay -->
+              <button type="button" id="proto-lock" class="absolute inset-0 z-40 flex flex-col items-center justify-between bg-[#090c12]/90 backdrop-blur-md px-4 pt-12 pb-6 text-center transition-transform duration-300" style="transform: translateY(0%);">
+                <div class="space-y-1">
+                  <div id="proto-lock-time" class="text-4xl font-bold tracking-tight text-white">20:49</div>
+                  <div class="font-mono text-[11px] text-zinc-400">YuriOS __PROTO</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="text-[11px] text-zinc-300" id="proto-unlock-hint">Tap to unlock</div>
+                  <div class="mx-auto h-1 w-20 rounded-full bg-white/50"></div>
+                </div>
+              </button>
+
+              <!-- Bottom Gesture Pill -->
+              <button type="button" id="proto-pill" aria-label="Gesture pill" class="absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2 px-6 py-2">
+                <span class="block h-1 w-20 rounded-full bg-white/60 transition-all hover:w-24 hover:bg-white"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YURIOS ARM64 TRIMMED PREVIEW -->
+      <div id="vp-panel-yurios" class="hidden space-y-4">
+        <div class="panel rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-xs text-sky-400">YuriOS ARM64 (Arch Linux aarch64)</div>
+              <h3 id="vp-os-h" class="text-base font-semibold text-white">Boot Sequence &amp; Xorg Shell</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <button type="button" id="yos-reboot-btn" class="rounded-md bg-white px-3 py-1.5 font-semibold text-zinc-950 hover:bg-zinc-200">Reboot</button>
+              <button type="button" id="yos-term-btn" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-zinc-200 hover:text-white">Toggle Terminal</button>
+            </div>
+          </div>
+
+          <!-- Simulated 16:9 Display -->
+          <div class="mx-auto w-full max-w-[780px] rounded-2xl border-2 border-[#2a303c] bg-[#05070a] p-2.5 shadow-2xl">
+            <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[#1d222b] bg-[#07090d]">
+              <!-- Stage 1: GRUB / Kernel -->
+              <div id="yos-stage-grub" class="absolute inset-0 z-30 hidden flex-col justify-between bg-black p-5 font-mono text-xs text-zinc-300">
+                <div class="space-y-1">
+                  <div class="text-white font-semibold">GNU GRUB version 2.12 (hidden timeout=0)</div>
+                  <div class="text-zinc-500">Booting YuriOS ARM64 (/etc/yurios-release)...</div>
+                  <div class="text-emerald-400 pt-2">[    0.412] virtio_gpu: GL enabled (virgl)</div>
+                  <div class="text-zinc-400">[    0.890] systemd[1]: Starting Plymouth Boot Screen...</div>
+                </div>
+                <div class="text-[11px] text-zinc-600">quiet splash loglevel=3 vt.global_cursor_default=0</div>
+              </div>
+
+              <!-- Stage 2: Plymouth Splash -->
+              <div id="yos-stage-plymouth" class="absolute inset-0 z-20 hidden flex-col items-center justify-center gap-4 bg-[#07090d]">
+                <div class="h-14 w-14 rounded-2xl border border-sky-400/40 bg-[#101622] flex items-center justify-center shadow-lg">
+                  <span class="font-mono text-lg font-bold text-white">Y</span>
+                </div>
+                <div class="font-mono text-xs tracking-widest text-zinc-300">YURIOS ARM64</div>
+                <div class="h-1 w-40 overflow-hidden rounded-full bg-zinc-800">
+                  <div id="yos-plymouth-bar" class="h-full w-0 bg-sky-400 transition-all duration-700"></div>
+                </div>
+              </div>
+
+              <!-- Stage 3: Xorg + Openbox + Fullscreen YuriUI + Mini Terminal -->
+              <div id="yos-stage-desktop" class="relative h-full w-full flex flex-col justify-between p-4" style="background: radial-gradient(circle at 20% 20%, rgba(56,189,248,0.16), transparent 50%), radial-gradient(circle at 85% 75%, rgba(99,102,241,0.14), transparent 55%), #090c12;">
+                <!-- Openbox Top Bar -->
+                <div class="flex items-center justify-between rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-[11px] text-zinc-300">
+                  <span>YuriOS aarch64 | Xorg + Openbox</span>
+                  <span>YURIOS=1 (--yurios)</span>
+                </div>
+
+                <!-- Center Workspace: Fullscreen YuriUI card + optional Terminal -->
+                <div class="my-auto grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                  <div class="rounded-xl border border-white/15 bg-[#101520]/90 p-4 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                      <span>/opt/yuriui/main.py</span>
+                      <span class="text-emerald-400">fullscreen</span>
+                    </div>
+                    <div class="my-auto text-center space-y-1 py-2">
+                      <div class="text-lg font-bold text-white">YuriUI __PROTO</div>
+                      <div class="font-mono text-[11px] text-sky-300">FramelessWindowHint active</div>
+                    </div>
+                    <div class="font-mono text-[10px] text-zinc-500 text-center">xsetroot -cursor_name left_ptr</div>
+                  </div>
+
+                  <div id="yos-terminal" class="rounded-xl border border-white/15 bg-[#090b10]/95 p-3 flex flex-col justify-between font-mono text-[11px]">
+                    <div id="yos-term-out" class="h-28 overflow-y-auto space-y-1 text-zinc-300 leading-snug">
+                      <div class="text-sky-400">yuri@yurios:~$ uname -a</div>
+                      <div>Linux yurios 6.12.0-arch1-1 aarch64 GNU/Linux</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+                      <button type="button" data-yos-cmd="neofetch" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">neofetch</button>
+                      <button type="button" data-yos-cmd="cat /etc/yurios-release" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">/etc/yurios-release</button>
+                      <button type="button" data-yos-cmd="ls /opt/yuriui" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-200 hover:bg-white/20">ls /opt/yuriui</button>
+                      <button type="button" data-yos-cmd="clear" class="rounded bg-white/10 px-2 py-0.5 text-[10px] text-zinc-400 hover:text-white">clear</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center font-mono text-[10px] text-zinc-500">
+                  user: yuri | autologin tty1 | startx
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: APP MAKER -->
+    <section id="tab-maker" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#222732] pb-4">
+        <div>
+          <h2 id="maker-title" class="text-xl sm:text-2xl font-bold text-white">App Maker (.ypkg)</h2>
+          <p id="maker-sub" class="text-xs sm:text-sm text-zinc-400">Build HTML5 or PyQt6 packages, test YP postMessage API, and export .ypkg.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-run-preview" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1f2430]">Run Preview</button>
+          <button type="button" id="btn-download-ypkg" class="rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">Download .ypkg</button>
+          <button type="button" id="btn-copy-store" class="rounded-md border border-[#222732] px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">Copy store.json</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-name">App Name</label>
+                <input id="app-name" type="text" value="YP Clicker" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-key">Package ID</label>
+                <input id="app-key" type="text" value="yp_clicker" class="panel-inset w-full rounded-md px-3 py-2 font-mono text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-ver">Version</label>
+                <input id="app-ver" type="text" value="1.0.0" class="panel-inset w-full rounded-md px-3 py-2 font-mono text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-type">Runtime</label>
+                <select id="app-type" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none">
+                  <option value="html">HTML5 (index.html)</option>
+                  <option value="python">Python PyQt6 (main.py)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-desc">Description</label>
+              <input id="app-desc" type="text" value="Minimal YuriUI app with YP wallet bridge" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none" />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-zinc-400" id="lbl-icon-color">Icon Accent:</span>
+                <input id="app-color" type="color" value="#38bdf8" class="h-7 w-9 cursor-pointer rounded border border-[#222732] bg-transparent" />
+                <select id="app-icon-preset" class="panel-inset rounded-md px-2.5 py-1.5 text-xs text-white">
+                  <option value="bolt">Bolt</option>
+                  <option value="gamepad">Gamepad</option>
+                  <option value="terminal">Terminal</option>
+                  <option value="music">Audio</option>
+                </select>
+              </div>
+              <div id="icon-preview-box" class="flex items-center gap-2"></div>
+            </div>
+          </div>
+
+          <div class="panel rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-zinc-400" id="lbl-code-editor">Source Code</span>
+              <button type="button" id="btn-reset-tpl" class="text-xs text-zinc-400 hover:text-white underline">Reset Template</button>
+            </div>
+            <textarea id="app-code" rows="16" spellcheck="false" class="panel-inset w-full rounded-md p-3 text-xs leading-relaxed text-zinc-200 focus:border-zinc-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="panel rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-white" id="lbl-preview-title">Sandbox Preview</h3>
+                <p class="text-xs text-zinc-500" id="lbl-preview-sub">YP postMessage simulator</p>
+              </div>
+              <div class="rounded border border-[#2a303c] bg-[#161a22] px-2.5 py-1 font-mono text-xs text-zinc-200">
+                YP: <span id="sim-yp-balance">100</span>
+              </div>
+            </div>
+
+            <div class="mx-auto w-full max-w-[320px] rounded-[26px] border-2 border-[#2a303c] bg-[#07090c] p-2 shadow-2xl">
+              <div class="relative h-[470px] w-full overflow-hidden rounded-[18px] border border-[#1d222b] bg-[#0b0d10]">
+                <iframe id="preview-frame" title="YuriApp Preview" sandbox="allow-scripts" class="h-full w-full border-0 bg-[#0b0d10]"></iframe>
+              </div>
+            </div>
+
+            <div id="yp-log" class="panel-inset rounded-md px-3 py-2 font-mono text-xs text-zinc-400">
+              bridge: ready
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROGRAMS (YURISTORE) -->
+    <section id="tab-store" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#222732] pb-4">
+        <div>
+          <h2 id="store-title" class="text-xl sm:text-2xl font-bold text-white">Programs (YuriStore)</h2>
+          <p id="store-sub" class="text-xs sm:text-sm text-zinc-400">Packages from Igor12joke/YuriUI-Repo/store.json</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input id="store-search" type="search" placeholder="Search..." class="panel-inset w-full sm:w-64 rounded-md px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+          <button type="button" id="btn-sync-store" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-[#1f2430]">Sync</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#222732] bg-[#12161f] px-3 py-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="store-os-filter" class="font-mono text-[11px] text-zinc-400">OS Version:</label>
+          <select id="store-os-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
+            <option value="all">All YuriUI versions</option>
+            <option value="26.2">YuriUI 26.2 (Latest)</option>
+            <option value="26.1">YuriUI 26.1</option>
+            <option value="26.0">YuriUI 26.0</option>
+            <option value="legacy">Legacy (&lt; 26.0)</option>
+          </select>
+          <label for="store-device-filter" class="ml-1 font-mono text-[11px] text-zinc-400">Device:</label>
+          <select id="store-device-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
+            <option value="all">All devices</option>
+            <option value="pc">pc</option>
+            <option value="mobile">mobile</option>
+            <option value="tablet">tablet</option>
+            <option value="handheld">handheld</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="store-compat-hint" class="font-mono text-[11px] text-zinc-500"></span>
+          <button type="button" id="btn-scan-manifests" class="rounded-md border border-[#2d3340] bg-[#161a22] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:bg-[#1f2430] hover:text-white">Scan .ypkg</button>
+        </div>
+      </div>
+      <div id="store-status" class="font-mono text-xs text-zinc-500"></div>
+      <div id="store-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- TAB 4: GUIDES -->
+    <section id="tab-guides" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#222732] pb-4">
+        <div>
+          <h2 id="guides-title" class="text-xl sm:text-2xl font-bold text-white">Guides &amp; CLI</h2>
+          <p id="guides-sub" class="text-xs sm:text-sm text-zinc-400">YuriOS Builder, QEMU, YuriUI OTA, BytesFree-Go, and YP API.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-guide="os" class="subtab-btn active rounded-md px-3 py-1.5 text-xs font-medium transition">OS Builder</button>
+          <button type="button" data-guide="qemu" class="subtab-btn rounded-md px-3 py-1.5 text-xs font-medium transition">QEMU &amp; GL</button>
+          <button type="button" data-guide="yuriui" class="subtab-btn rounded-md px-3 py-1.5 text-xs font-medium transition">YuriUI &amp; OTA</button>
+          <button type="button" data-guide="dev" class="subtab-btn rounded-md px-3 py-1.5 text-xs font-medium transition">Dev &amp; BytesFree</button>
+        </div>
+      </div>
+
+      <div id="guides-content" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 rounded-md border border-[#2d3340] bg-[#161a22] px-3.5 py-2 font-mono text-xs text-zinc-200 shadow-lg transition-all duration-200"></div>
+
+  <script>
+    (function () {
+      const STORE_I18N = {
+        yp_catcher: {
+          uk: ["YP Catcher", "Неонова аркада із заробітком YP"],
+          ru: ["YP Catcher", "Неоновая аркада с заработком YP"],
+          en: ["YP Catcher", "Neon arcade game with YP rewards"]
+        },
+        bytesfree: {
+          uk: ["BytesFree", "Клієнт хмарного геймінгу з вбудованим Tailscale"],
+          ru: ["BytesFree", "Облачный гейминг клиент с встроенным Tailscale"],
+          en: ["BytesFree", "Cloud gaming client with built-in Tailscale"]
+        },
+        telegram: {
+          uk: ["Telegram", "Нативний клієнт Telegram на PyQt6 (фото, відео, голос)"],
+          ru: ["Telegram", "Нативный клиент Telegram на PyQt6 (фото, видео, голос)"],
+          en: ["Telegram", "Native PyQt6 Telegram client (photo, video, voice)"]
+        },
+        music: {
+          uk: ["Музика", "Аудіоплеєр із YFS/Music з фоновим відтворенням"],
+          ru: ["Музыка", "Аудиоплеер из YFS/Music с фоновым воспроизведением"],
+          en: ["Music", "Audio player for YFS/Music with background playback"]
+        },
+        weather: {
+          uk: ["Погода", "Живий прогноз погоди на 3 дні з пошуком міста"],
+          ru: ["Погода", "Живой прогноз погоды на 3 дня с поиском по городу"],
+          en: ["Weather", "Live 3-day weather forecast with city search"]
+        },
+        terminal: {
+          uk: ["Термінал", "Консоль YuriOS в ізольованій файловій системі YFS"],
+          ru: ["Терминал", "Консоль YuriOS в изолированной файловой системе YFS"],
+          en: ["Terminal", "YuriOS console inside isolated YFS storage"]
+        },
+        paint: {
+          uk: ["Малювалка", "Полотно для малювання з пензлями та збереженням у PNG"],
+          ru: ["Рисовалка", "Скетч-холст с кистями, палитрой и сохранением в PNG"],
+          en: ["Paint", "Sketch canvas with brushes, palette, and PNG export"]
+        },
+        sysmon: {
+          uk: ["Монітор", "Живі графіки CPU, RAM, диска та аптайму"],
+          ru: ["Монитор", "Живые графики CPU, RAM, диска и аптайма"],
+          en: ["System Monitor", "Live CPU, RAM, disk, and uptime charts"]
+        },
+        game2048: {
+          uk: ["2048 YP", "Аркада 2048 зі свайпами та нагородами YP"],
+          ru: ["2048 YP", "Аркада 2048 со свайпами и наградами YP в кошелёк"],
+          en: ["2048 YP", "2048 swipe puzzle with YP wallet rewards"]
+        },
+        camera: {
+          uk: ["Камера", "Фотозйомка зі збереженням у YFS/Pictures"],
+          ru: ["Камера", "Фотосъёмка с сохранением в YFS/Pictures"],
+          en: ["Camera", "Photo capture saved directly to YFS/Pictures"]
+        },
+        recorder: {
+          uk: ["Диктофон", "Запис голосу з мікрофона та прослуховування"],
+          ru: ["Диктофон", "Запись голоса с микрофона и прослушивание"],
+          en: ["Recorder", "Voice recording and playback from microphone"]
+        },
+        calendar: {
+          uk: ["Календар", "Місячний календар із локальними нотатками та подіями"],
+          ru: ["Календарь", "Месячный календарь с локальными заметками и событиями"],
+          en: ["Calendar", "Monthly calendar with local notes and events"]
+        },
+        gallery: {
+          uk: ["Галерея", "Переглядач фотографій із YFS/Pictures"],
+          ru: ["Галерея", "Просмотрщик фотографий из YFS/Pictures"],
+          en: ["Gallery", "Photo viewer for YFS/Pictures"]
+        },
+        algebra: {
+          uk: ["Алгебра", "Формули, прогресії та розв'язувач квадратних рівнянь"],
+          ru: ["Алгебра", "Формулы, прогрессии и решатель квадратных уравнений"],
+          en: ["Algebra", "Formulas, progressions, and quadratic equation solver"]
+        },
+        geometry: {
+          uk: ["Геометрія", "Довідник площ, об'ємів та тригонометрії"],
+          ru: ["Геометрия", "Справочник площадей, объёмов и тригонометрии"],
+          en: ["Geometry", "Areas, volumes, and trigonometry reference"]
+        },
+        physics: {
+          uk: ["Фізика", "Механіка, оптика та електрика з калькулятором"],
+          ru: ["Физика", "Механика, оптика и электричество с калькулятором"],
+          en: ["Physics", "Mechanics, optics, and electricity calculator"]
+        },
+        finlit: {
+          uk: ["Фін. Грамотність", "Бюджет, складний відсоток та фінансові цілі"],
+          ru: ["Фин. Грамотность", "Бюджет, сложный процент и финансовые цели"],
+          en: ["Fin. Literacy", "Budgeting, compound interest, and savings goals"]
+        },
+        pdf_reader: {
+          uk: ["PDF Рідер", "Перегляд PDF-документів із YFS"],
+          ru: ["PDF Ридер", "Просмотр PDF-документов из YFS"],
+          en: ["PDF Reader", "View PDF documents from YFS"]
+        },
+        converter: {
+          uk: ["Конвертер", "Конвертер довжини, ваги, температури, даних і швидкості"],
+          ru: ["Конвертер", "Конвертер длины, веса, температуры, данных и скорости"],
+          en: ["Converter", "Length, weight, temperature, data, and speed converter"]
+        },
+        tasks: {
+          uk: ["Завдання", "Список справ із прогресом і бонусом +2 YP за завдання"],
+          ru: ["Задачи", "Список дел с прогрессом и бонусом +2 YP за задачу"],
+          en: ["Tasks", "To-do list with progress tracking and +2 YP per task"]
+        },
+        snake: {
+          uk: ["Змійка YP", "Класична змійка з рекордами та бонусом +5 YP"],
+          ru: ["Змейка YP", "Классическая змейка с рекордами и бонусом +5 YP"],
+          en: ["Snake YP", "Classic snake game with high scores and +5 YP reward"]
+        },
+        passwords: {
+          uk: ["Паролі", "Генератор надійних паролів із налаштуванням довжини"],
+          ru: ["Пароли", "Генератор надежных паролей с настройкой длины"],
+          en: ["Passwords", "Strong password generator with custom length"]
+        },
+        yandere3d: {
+          uk: ["Yandere 3D", "2-поверхова школа в 3D (поворот 90°), кабінети, сходи, ліхтарик і +15 YP"],
+          ru: ["Yandere 3D", "2-этажная школа в 3D (поворот 90°), кабинеты, лестница, фонарик и +15 YP"],
+          en: ["Yandere 3D", "2-floor 3D school (90-deg turns), classrooms, stairs, flashlight, and +15 YP"]
+        },
+        qemu: {
+          uk: ["QEMU", "Headless QEMU віртуальна машина (x86_64 / ARM64) з VNC-екраном, тачпадом і клавіатурою"],
+          ru: ["QEMU", "Headless QEMU виртуальная машина (x86_64 / ARM64) с VNC-экраном, тачпадом и клавиатурой"],
+          en: ["QEMU", "Headless QEMU virtual machine (x86_64 / ARM64) with VNC display, touchpad, and keyboard"]
+        }
+      };
+
+      const STORE_NAME_ALIASES = {
+        "конвертер": "converter",
+        "converter": "converter",
+        "задачи": "tasks",
+        "завдання": "tasks",
+        "tasks": "tasks",
+        "змейка yp": "snake",
+        "змійка yp": "snake",
+        "snake yp": "snake",
+        "пароли": "passwords",
+        "паролі": "passwords",
+        "passwords": "passwords",
+        "yandere 3d": "yandere3d",
+        "qemu": "qemu"
+      };
+
+      const STORE_SLUG_ALIASES = {
+        unit_converter: "converter",
+        todo: "tasks",
+        tasks_yp: "tasks",
+        snake_yp: "snake",
+        password_gen: "passwords",
+        passwords_gen: "passwords",
+        yandere_3d: "yandere3d",
+        yandere3d_pkg: "yandere3d"
+      };
+
+      function getAppSlug(app) {
+        const m = String(app.ypkg_url || "").match(/\/([^/]+)\.ypkg(?:\?.*)?$/i);
+        const raw = m ? m[1].toLowerCase() : "";
+        return STORE_SLUG_ALIASES[raw] || raw;
+      }
+
+      function localizeApp(app) {
+        const slug = getAppSlug(app);
+        const nameKey = STORE_NAME_ALIASES[String(app.name || "").trim().toLowerCase()];
+        const key = (STORE_I18N[slug] ? slug : nameKey) || "";
+        const tr = STORE_I18N[key] && STORE_I18N[key][state.lang];
+        return {
+          name: tr ? tr[0] : (app.name || ""),
+          desc: tr ? tr[1] : (app.desc || ""),
+          version: app.version || "1.0.0",
+          ypkg_url: app.ypkg_url || "#"
+        };
+      }
+
+      const DEFAULT_STORE_APPS = [
+        { name: "Saiko no Sutoka Lite", desc: "2.5D хоррор-выживание на PyQt6 с текстурами и звуком", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/saiko_no_sutoka_lite.ypkg", version: "1.0.0", supported_yuriui: "26.0 ~ 26.2", min_yuriui: "26.0", max_yuriui: "26.2", supported_devices: ["pc", "tablet", "mobile", "handheld"] },
+        { name: "YP Catcher", desc: "Неоновая аркада с заработком YP", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
+        { name: "BytesFree", desc: "Облачный гейминг клиент с встроенным Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
+        { name: "Telegram", desc: "Нативный клиент Telegram на PyQt6 (фото, видео, голос)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
+        { name: "Музыка", desc: "Аудиоплеер из YFS/Music с фоновым воспроизведением", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/music.ypkg", version: "1.1.0" },
+        { name: "Погода", desc: "Живой прогноз погоды на 3 дня с поиском по городу", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/weather.ypkg", version: "1.0.0" },
+        { name: "Терминал", desc: "Консоль YuriOS в изолированной файловой системе YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/terminal.ypkg", version: "1.1.0" },
+        { name: "Рисовалка", desc: "Скетч-холст с кистями, палитрой и сохранением в PNG", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/paint.ypkg", version: "1.0.0" },
+        { name: "Монитор", desc: "Живые графики CPU, RAM, диска и аптайма", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/sysmon.ypkg", version: "1.0.0" },
+        { name: "2048 YP", desc: "Аркада 2048 со свайпами и наградами YP в кошелёк", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/game2048.ypkg", version: "1.0.0" },
+        { name: "Камера", desc: "Фотосъёмка с сохранением в YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/camera.ypkg", version: "1.2.0" },
+        { name: "Диктофон", desc: "Запись голоса с микрофона и прослушивание", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/recorder.ypkg", version: "1.0.0" },
+        { name: "Календарь", desc: "Месячный календарь с локальными заметками и событиями", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/calendar.ypkg", version: "1.0.0" },
+        { name: "Галерея", desc: "Просмотрщик фотографий из YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/gallery.ypkg", version: "1.0.0" },
+        { name: "Алгебра", desc: "Формулы, прогрессии и решатель квадратных уравнений", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/algebra.ypkg", version: "1.0.0" },
+        { name: "Геометрия", desc: "Справочник площадей, объёмов и тригонометрии", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/geometry.ypkg", version: "1.0.0" },
+        { name: "Физика", desc: "Механика, оптика и электричество с калькулятором", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/physics.ypkg", version: "1.0.0" },
+        { name: "Фин. Грамотность", desc: "Бюджет, сложный процент и финансовые цели", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/finlit.ypkg", version: "1.0.0" },
+        { name: "PDF Ридер", desc: "Просмотр PDF-документов из YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/pdf_reader.ypkg", version: "1.0.0" }
+      ];
+
+      const I18N = {
+        uk: {
+          hdrSub: "Arch Linux ARM64 + YuriUI",
+          nav: { overview: "Огляд", preview: "Visual Preview", maker: "App Maker", store: "Програми", guides: "Гайди" },
+          heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
+          heroTitle: "YuriOS & YuriUI — мінімальна ARM64 система з оболонкою на PyQt6",
+          heroDesc: "Завантажується напряму в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.",
+          ctaMaker: "App Maker",
+          ctaGuides: "Гайди та CLI",
+          features: [
+            ["Прямий старт без GRUB", "Приховане меню завантажувача (timeout=0) та тихий запуск у систему."],
+            ["Plymouth Splash", "Конвертує будь-який *.png або *.jpg із кореня чи assets/ у заставку initramfs."],
+            ["Повноекранний YuriUI v4.1.2", "Визначає /etc/yurios-release, YURIOS=1 або --yurios і займає весь екран."],
+            ["QEMU virgl 3D", "Підтримка virtio-gpu-gl-pci та SDL2 GL для плавної роботи під Wayland / Hyprland."],
+            ["BytesFree-Go сервер", "Відкритий Go-бекенд для хмарного геймінгу (:8080 API, :1488 Hyprland стрім)."],
+            ["App Maker у браузері", "Редактор HTML5/PyQt6 програм із тестом YP API та експортом готового .ypkg."]
+          ],
+          makerTitle: "App Maker (.ypkg)",
+          makerSub: "Створи HTML5 або PyQt6 пакет, протестуй YP postMessage API та експортуй .ypkg.",
+          runPreview: "Запустити прев'ю",
+          dlYpkg: "Скачати .ypkg",
+          copyStore: "Копіювати store.json",
+          lblName: "Назва",
+          lblKey: "ID пакету",
+          lblVer: "Версія",
+          lblType: "Тип",
+          lblDesc: "Опис",
+          lblColor: "Колір іконки:",
+          lblCode: "Вихідний код",
+          lblPrevTitle: "Прев'ю в пісочниці",
+          lblPrevSub: "Симулятор YP postMessage",
+          storeTitle: "Програми (YuriStore)",
+          storeSub: "Пакети з Igor12joke/YuriUI-Repo/store.json",
+          searchPh: "Пошук...",
+          downloadBtn: "Скачати .ypkg",
+          guidesTitle: "Гайди та CLI",
+          guidesSub: "Збірка ОС, QEMU, YuriUI OTA, BytesFree-Go та YP API.",
+          guideTabs: { os: "Збірка ОС", qemu: "QEMU та GL", yurui: "YuriUI та OTA", dev: "Dev і BytesFree" },
+          copied: "Скопійовано",
+          ypkgDone: ".ypkg збережено"
+        },
+        ru: {
+          hdrSub: "Arch Linux ARM64 + YuriUI",
+          nav: { overview: "Обзор", preview: "Visual Preview", maker: "App Maker", store: "Программы", guides: "Гайды" },
+          heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
+          heroTitle: "YuriOS & YuriUI — минимальная ARM64 система с оболочкой на PyQt6",
+          heroDesc: "Загружается напрямую в полноэкранный YuriUI поверх Xorg и Openbox. Включает пакетный менеджер .ypkg (YuriStore), изолированную ФС YFS, локальный кошелёк YP, OTA-обновления и облачный стриминг BytesFree.",
+          ctaMaker: "App Maker",
+          ctaGuides: "Гайды и CLI",
+          features: [
+            ["Прямой старт без GRUB", "Скрытое меню загрузчика (timeout=0) и тихий запуск сразу в систему."],
+            ["Plymouth Splash", "Конвертирует любой *.png или *.jpg из корня или assets/ в заставку initramfs."],
+            ["Полноэкранный YuriUI v4.1.2", "Определяет /etc/yurios-release, YURIOS=1 или --yurios и занимает весь экран."],
+            ["QEMU virgl 3D", "Поддержка virtio-gpu-gl-pci и SDL2 GL для плавной работы под Wayland / Hyprland."],
+            ["BytesFree-Go сервер", "Открытый Go-бэкенд для облачного гейминга (:8080 API, :1488 Hyprland стрим)."],
+            ["App Maker в браузере", "Редактор HTML5/PyQt6 программ с тестом YP API и экспортом готового .ypkg."]
+          ],
+          makerTitle: "App Maker (.ypkg)",
+          makerSub: "Создай HTML5 или PyQt6 пакет, протестируй YP postMessage API и экспортируй .ypkg.",
+          runPreview: "Запустить превью",
+          dlYpkg: "Скачать .ypkg",
+          copyStore: "Копировать store.json",
+          lblName: "Название",
+          lblKey: "ID пакета",
+          lblVer: "Версия",
+          lblType: "Тип",
+          lblDesc: "Описание",
+          lblColor: "Цвет иконки:",
+          lblCode: "Исходный код",
+          lblPrevTitle: "Превью в песочнице",
+          lblPrevSub: "Симулятор YP postMessage",
+          storeTitle: "Программы (YuriStore)",
+          storeSub: "Пакеты из Igor12joke/YuriUI-Repo/store.json",
+          searchPh: "Поиск...",
+          downloadBtn: "Скачать .ypkg",
+          guidesTitle: "Гайды и CLI",
+          guidesSub: "Сборка ОС, QEMU, YuriUI OTA, BytesFree-Go и YP API.",
+          guideTabs: { os: "Сборка ОС", qemu: "QEMU и GL", yurui: "YuriUI и OTA", dev: "Dev и BytesFree" },
+          copied: "Скопійовано",
+          ypkgDone: ".ypkg скачан"
+        },
+        en: {
+          hdrSub: "Arch Linux ARM64 + YuriUI",
+          nav: { overview: "Overview", preview: "Visual Preview", maker: "App Maker", store: "Programs", guides: "Guides" },
+          heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
+          heroTitle: "YuriOS & YuriUI — minimal ARM64 OS with a PyQt6 shell",
+          heroDesc: "Boots straight into fullscreen YuriUI over Xorg and Openbox. Includes the .ypkg package manager (YuriStore), isolated YFS storage, local YP wallet, OTA updates, and BytesFree cloud streaming.",
+          ctaMaker: "App Maker",
+          ctaGuides: "Guides & CLI",
+          features: [
+            ["Direct Boot (No GRUB)", "Hidden bootloader menu (timeout=0) with quiet splash into userspace."],
+            ["Plymouth Splash", "Converts any *.png or *.jpg in root or assets/ into the initramfs splash."],
+            ["Fullscreen YuriUI v4.1.2", "Detects /etc/yurios-release, YURIOS=1, or --yurios to fill the display."],
+            ["QEMU virgl 3D", "Uses virtio-gpu-gl-pci and SDL2 GL for smooth rendering on Wayland / Hyprland."],
+            ["BytesFree-Go Server", "Open-source Go cloud-gaming backend (:8080 API, :1488 Hyprland stream)."],
+            ["Browser App Maker", "HTML5/PyQt6 editor with YP API simulator and direct .ypkg ZIP export."]
+          ],
+          makerTitle: "App Maker (.ypkg)",
+          makerSub: "Build HTML5 or PyQt6 packages, test the YP postMessage API, and export .ypkg.",
+          runPreview: "Run Preview",
+          dlYpkg: "Download .ypkg",
+          copyStore: "Copy store.json",
+          lblName: "Name",
+          lblKey: "Package ID",
+          lblVer: "Version",
+          lblType: "Runtime",
+          lblDesc: "Description",
+          lblColor: "Icon Accent:",
+          lblCode: "Source Code",
+          lblPrevTitle: "Sandbox Preview",
+          lblPrevSub: "YP postMessage simulator",
+          storeTitle: "Programs (YuriStore)",
+          storeSub: "Packages from Igor12joke/YuriUI-Repo/store.json",
+          searchPh: "Search...",
+          downloadBtn: "Download .ypkg",
+          guidesTitle: "Guides & CLI",
+          guidesSub: "OS Builder, QEMU, YuriUI OTA, BytesFree-Go, and YP API.",
+          guideTabs: { os: "OS Builder", qemu: "QEMU & GL", yurui: "YuriUI & OTA", dev: "Dev & BytesFree" },
+          copied: "Copied",
+          ypkgDone: ".ypkg downloaded"
+        }
+      };
+
+      const GUIDES_DATA = {
+        os: {
+          uk: [
+            { title: "1. Залежності хоста (Arch Linux x86_64)", desc: "Пакети для ARM64 chroot, роботи з дисками та virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
+            { title: "2. Збірка образу YuriOS ARM64", desc: "Поклади картинку *.png або *.jpg у папку YuriOS для Plymouth. Повторний запуск використовує кеш rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
+            { title: "3. Стандартні логіни", desc: "Автологін на tty1, безпарольний sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
+          ],
+          ru: [
+            { title: "1. Зависимости хоста (Arch Linux x86_64)", desc: "Пакеты для ARM64 chroot, работы с дисками и virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
+            { title: "2. Сборка образа YuriOS ARM64", desc: "Положи картинку *.png или *.jpg рядом со скриптом для Plymouth. Обычный запуск переиспользует rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
+            { title: "3. Стандартные логины", desc: "Автологин на tty1, беспарольный sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
+          ],
+          en: [
+            { title: "1. Host Dependencies (Arch Linux x86_64)", desc: "Required for ARM64 chroot, disk images, and virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
+            { title: "2. Build YuriOS ARM64 Image", desc: "Place any *.png or *.jpg in root or assets/ for Plymouth. Re-runs reuse rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
+            { title: "3. Default Credentials", desc: "Automatic login on tty1 with passwordless sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
+          ]
+        },
+        qemu: {
+          uk: [
+            { title: "Запуск із virgl 3D", desc: "Скрипт сам обирає SDL2 GL або X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
+            { title: "Режим без GL", desc: "Програмний рендеринг virtio-gpu-pci.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
+            { title: "Стиснення qcow2 для релізу", desc: "Зменшує розмір образу перед завантаженням.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
+          ],
+          ru: [
+            { title: "Запуск с virgl 3D", desc: "Скрипт сам выбирает SDL2 GL или X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
+            { title: "Режим без GL", desc: "Программный рендеринг virtio-gpu-pci.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
+            { title: "Сжатие qcow2 для релиза", desc: "Уменьшает размер образа перед загрузкой.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
+          ],
+          en: [
+            { title: "Boot with virgl 3D", desc: "Automatically selects SDL2 GL or X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
+            { title: "Software Fallback", desc: "Disable GL acceleration.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
+            { title: "Compress QCOW2", desc: "Shrink disk image for distribution.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
+          ]
+        },
+        yuriui: {
+          uk: [
+            { title: "Залежності для Arch / Termux proot-distro", desc: "Включно з qt6-svg, xcb-util-cursor та tailscale для BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
+            { title: "Екстрене оновлення", desc: "Жорстке скидання до актуального master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
+          ],
+          ru: [
+            { title: "Зависимости для Arch / Termux proot-distro", desc: "Включая qt6-svg, xcb-util-cursor и tailscale для BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
+            { title: "Экстренное обновление", desc: "Жёсткий сброс до актуального master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
+          ],
+          en: [
+            { title: "Dependencies (Arch / Termux proot-distro)", desc: "Includes qt6-svg, xcb-util-cursor, and tailscale for BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
+            { title: "Emergency Update", desc: "Hard reset to upstream master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
+          ]
+        },
+        dev: {
+          uk: [
+            { title: "Сервер BytesFree-Go", desc: "Клонування та запуск бекенду хмарного геймінгу.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
+            { title: "YP Wallet postMessage API", desc: "Виклики з HTML5 .ypkg додатків.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
+          ],
+          ru: [
+            { title: "Сервер BytesFree-Go", desc: "Клонирование и запуск бэкенда облачного гейминга.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
+            { title: "YP Wallet postMessage API", desc: "Вызовы из HTML5 .ypkg приложений.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
+          ],
+          en: [
+            { title: "BytesFree-Go Server", desc: "Clone and run the open-source cloud-gaming backend.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
+            { title: "YP Wallet postMessage API", desc: "Calls from HTML5 .ypkg apps.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
+          ]
+        }
+      };
+
+      const HTML_TEMPLATE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#0b0d10; color:#e5e7eb; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; box-sizing:border-box; }
+  .card { width:100%; max-width:290px; background:#11141a; border:1px solid #222732; border-radius:12px; padding:18px; text-align:center; }
+  h2 { margin:0 0 6px; font-size:18px; color:#fff; }
+  p { margin:0 0 14px; color:#9ca3af; font-size:12px; }
+  button { width:100%; border:none; border-radius:8px; padding:10px; font-weight:600; font-size:13px; cursor:pointer; margin-bottom:8px; }
+  .earn { background:#e5e7eb; color:#0b0d10; }
+  .spend { background:#1f2430; color:#e5e7eb; border:1px solid #2d3340; }
+  #msg { font-family:monospace; font-size:11px; color:#9ca3af; min-height:16px; margin-top:4px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>YP Clicker</h2>
+    <p>YuriUI postMessage bridge test</p>
+    <button class="earn" onclick="window.parent.postMessage('send.money(15)','*')">+15 YP</button>
+    <button class="spend" onclick="window.parent.postMessage('rem.money(10)','*')">-10 YP</button>
+    <div id="msg">ready</div>
+  </div>
+  <script>
+    window.addEventListener('message', function(ev) {
+      var el = document.getElementById('msg');
+      if (ev.data === 'success') el.textContent = 'status: success';
+      else if (ev.data === 'notenough') el.textContent = 'status: notenough';
+    });
+  <\/script>
+</body>
+</html>`;
+
+      const PY_TEMPLATE = `from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+
+
+class YuriApp(QWidget):
+    def __init__(self, yuri_api, parent=None):
+        super().__init__(parent)
+        self.api = yuri_api
+        lay = QVBoxLayout(self)
+        lay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        lay.setSpacing(12)
+
+        lbl = QLabel("Hello from YuriApp")
+        lbl.setFont(QFont("Sans", 16, QFont.Weight.Bold))
+        lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        btn = QPushButton("+10 YP")
+        btn.setFixedHeight(40)
+        btn.setStyleSheet("background:#e5e7eb;color:#0b0d10;border-radius:8px;font-weight:bold;padding:0 16px;")
+        btn.clicked.connect(lambda: self.api.add_yp(10) if hasattr(self.api, "add_yp") else None)
+
+        lay.addWidget(lbl)
+        lay.addWidget(btn)
+`;
+
+      let state = {
+        lang: "uk",
+        tab: "overview",
+        guide: "os",
+        yp: 100,
+        apps: DEFAULT_STORE_APPS.slice()
+      };
+
+      try {
+        const savedLang = localStorage.getItem("yurios_site_lang");
+        if (savedLang && I18N[savedLang]) state.lang = savedLang;
+      } catch (e) {}
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.remove("translate-y-4", "opacity-0");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add("translate-y-4", "opacity-0"), 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang].copied)).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(I18N[state.lang].copied); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function buildIconSvg(preset, color) {
+        let inner = '<path d="M70 30L46 68h18l-6 30 24-38H64l6-30z" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" fill="none"/>';
+        if (preset === "gamepad") {
+          inner = '<rect x="28" y="44" width="72" height="40" rx="16" stroke="#ffffff" stroke-width="7" fill="none"/><circle cx="48" cy="64" r="5" fill="#ffffff"/><circle cx="80" cy="60" r="4" fill="#ffffff"/><circle cx="80" cy="70" r="4" fill="#ffffff"/>';
+        } else if (preset === "terminal") {
+          inner = '<rect x="26" y="32" width="76" height="64" rx="12" stroke="#ffffff" stroke-width="7" fill="none"/><path d="M42 54l12 10-12 10M62 74h22" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+        } else if (preset === "music") {
+          inner = '<path d="M52 84V40l36-8v44" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="44" cy="84" r="9" fill="#ffffff"/><circle cx="80" cy="76" r="9" fill="#ffffff"/>';
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none"><rect x="0" y="0" width="128" height="128" rx="24" fill="#11141a"/><rect x="7" y="7" width="114" height="114" rx="18" stroke="${color}" stroke-width="10"/>${inner}</svg>`;
+      }
+
+      function renderIconPreview() {
+        const svg = buildIconSvg($("app-icon-preset").value, $("app-color").value);
+        $("icon-preview-box").innerHTML = `<div class="h-8 w-8 overflow-hidden rounded border border-[#222732]">${svg}</div>`;
+      }
+
+      const CRC_TABLE = (() => {
+        const t = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        let c = -1;
+        for (let i = 0; i < bytes.length; i++) {
+          c = (c >>> 8) ^ CRC_TABLE[(c ^ bytes[i]) & 0xff];
+        }
+        return (c ^ -1) >>> 0;
+      }
+
+      function createZipBlob(entries) {
+        const enc = new TextEncoder();
+        const locals = [];
+        const centrals = [];
+        let offset = 0;
+        for (const [name, content] of entries) {
+          const nb = enc.encode(name);
+          const db = enc.encode(content);
+          const crc = crc32(db);
+
+          const lh = new Uint8Array(30 + nb.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, db.length, true);
+          lv.setUint32(22, db.length, true);
+          lv.setUint16(26, nb.length, true);
+          lh.set(nb, 30);
+          locals.push(lh, db);
+
+          const ch = new Uint8Array(46 + nb.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, db.length, true);
+          cv.setUint32(24, db.length, true);
+          cv.setUint16(28, nb.length, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nb, 46);
+          centrals.push(ch);
+
+          offset += lh.length + db.length;
+        }
+        let cdSize = 0;
+        centrals.forEach(c => cdSize += c.length);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        return new Blob([...locals, ...centrals, eocd], { type: "application/zip" });
+      }
+
+      let protoUnlocked = false;
+      let protoCcOpen = false;
+      let juggleTimer = null;
+      let yosBootTimers = [];
+
+      function updateProtoClock() {
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        if ($("proto-clock")) $("proto-clock").textContent = t;
+        if ($("proto-lock-time")) $("proto-lock-time").textContent = t;
+      }
+
+      function setProtoLog(msg) {
+        if ($("proto-state-log")) $("proto-state-log").textContent = "state: " + msg;
+      }
+
+      function toggleControlCenter(force) {
+        protoCcOpen = typeof force === "boolean" ? force : !protoCcOpen;
+        const cc = $("proto-cc");
+        if (!cc) return;
+        cc.style.pointerEvents = protoCcOpen ? "auto" : "none";
+        cc.style.opacity = protoCcOpen ? "1" : "0";
+        cc.style.transform = protoCcOpen ? "translateY(0%)" : "translateY(-100%)";
+        if (protoCcOpen) setProtoLog("control center");
+      }
+
+      function protoUnlock() {
+        protoUnlocked = true;
+        const lock = $("proto-lock");
+        if (lock) lock.style.transform = "translateY(-100%)";
+        setProtoLog("home");
+      }
+
+      function protoLock() {
+        protoUnlocked = false;
+        toggleControlCenter(false);
+        protoOpen("home");
+        const lock = $("proto-lock");
+        if (lock) lock.style.transform = "translateY(0%)";
+        setProtoLog("lockscreen");
+      }
+
+      function protoOpen(target) {
+        if (!protoUnlocked && target !== "home") protoUnlock();
+        toggleControlCenter(false);
+        const setWin = $("proto-settings");
+        const notesWin = $("proto-notes");
+        const home = $("proto-home");
+        if (!setWin || !notesWin || !home) return;
+
+        const hideWin = (el) => {
+          el.style.pointerEvents = "none";
+          el.style.opacity = "0";
+          el.style.transform = "scale(0.25)";
+        };
+        const showWin = (el) => {
+          el.style.pointerEvents = "auto";
+          el.style.opacity = "1";
+          el.style.transform = "scale(1)";
+        };
+
+        if (target === "settings") {
+          showWin(setWin);
+          hideWin(notesWin);
+          home.style.transform = "scale(0.92)";
+          home.style.opacity = "0.4";
+          setProtoLog("settings -> about system (YuriUI __PROTO)");
+        } else if (target === "notes") {
+          showWin(notesWin);
+          hideWin(setWin);
+          home.style.transform = "scale(0.92)";
+          home.style.opacity = "0.4";
+          setProtoLog("notes (YFS)");
+        } else {
+          hideWin(setWin);
+          hideWin(notesWin);
+          home.style.transform = "scale(1)";
+          home.style.opacity = "1";
+          if (protoUnlocked) setProtoLog("home");
+        }
+      }
+
+      function protoJuggle() {
+        if (juggleTimer) clearTimeout(juggleTimer);
+        protoUnlock();
+        protoOpen("settings");
+        juggleTimer = setTimeout(() => {
+          protoOpen("notes");
+          juggleTimer = setTimeout(() => {
+            protoOpen("home");
+            juggleTimer = setTimeout(() => protoOpen("settings"), 260);
+          }, 250);
+        }, 250);
+      }
+
+      function switchVpOs(osName) {
+        document.querySelectorAll("[data-vp-os]").forEach(b => b.classList.toggle("active", b.dataset.vpOs === osName));
+        if ($("vp-panel-yuriui")) $("vp-panel-yuriui").classList.toggle("hidden", osName !== "yuriui");
+        if ($("vp-panel-yurios")) $("vp-panel-yurios").classList.toggle("hidden", osName !== "yurios");
+      }
+
+      function runYosReboot() {
+        yosBootTimers.forEach(clearTimeout);
+        yosBootTimers = [];
+        const grub = $("yos-stage-grub");
+        const ply = $("yos-stage-plymouth");
+        const bar = $("yos-plymouth-bar");
+        if (!grub || !ply || !bar) return;
+        grub.classList.remove("hidden");
+        grub.classList.add("flex");
+        ply.classList.add("hidden");
+        ply.classList.remove("flex");
+        bar.style.width = "0%";
+
+        yosBootTimers.push(setTimeout(() => {
+          grub.classList.add("hidden");
+          grub.classList.remove("flex");
+          ply.classList.remove("hidden");
+          ply.classList.add("flex");
+          yosBootTimers.push(setTimeout(() => { bar.style.width = "100%"; }, 60));
+          yosBootTimers.push(setTimeout(() => {
+            ply.classList.add("hidden");
+            ply.classList.remove("flex");
+          }, 1150));
+        }, 900));
+      }
+
+      function runYosCmd(cmd) {
+        const out = $("yos-term-out");
+        if (!out) return;
+        if (cmd === "clear") {
+          out.innerHTML = "";
+          return;
+        }
+        let resp = "";
+        if (cmd === "neofetch") {
+          resp = "OS: YuriOS ARM64 (Arch Linux aarch64) | WM: Openbox + YuriUI 4.1.2 | GPU: virtio-gpu-gl";
+        } else if (cmd === "cat /etc/yurios-release") {
+          resp = "YURIOS_NAME=YuriOS | ARCH=aarch64 | SHELL=YuriUI";
+        } else if (cmd === "ls /opt/yuriui") {
+          resp = "main.py  ota.json  store_apps/  assets/  yfs/";
+        }
+        out.innerHTML += `<div class="text-sky-400">yuri@yurios:~$ ${cmd}</div><div>${resp}</div>`;
+        out.scrollTop = out.scrollHeight;
+      }
+
+      function runPreview() {
+        const type = $("app-type").value;
+        const frame = $("preview-frame");
+        if (type === "html") {
+          frame.srcdoc = $("app-code").value;
+          $("yp-log").textContent = "bridge: html5 sandbox active";
+        } else {
+          frame.srcdoc = `<html><body style="margin:0;background:#0b0d10;color:#9ca3af;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px;"><div><div style="color:#fff;font-weight:700;margin-bottom:6px;">PyQt6 Package</div><div style="font-size:12px;">Runs natively in YuriUI. Use Download .ypkg to export main.py.</div></div></body></html>`;
+          $("yp-log").textContent = "bridge: pyqt6 export mode";
+        }
+      }
+
+      function renderOverview() {
+        const t = I18N[state.lang];
+        $("hero-badge").textContent = t.heroBadge;
+        $("hero-title").textContent = t.heroTitle;
+        $("hero-desc").textContent = t.heroDesc;
+        $("cta-maker").textContent = t.ctaMaker;
+        $("cta-guides").textContent = t.ctaGuides;
+        $("features-grid").innerHTML = t.features.map(([title, desc]) => `
+          <div class="panel rounded-lg p-4 space-y-1.5">
+            <h3 class="text-sm font-semibold text-white">${title}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">${desc}</p>
+          </div>
+        `).join("");
+      }
+
+      function parseVerParts(v) {
+        const m = String(v || "").match(/(\d+(?:\.\d+)*)/);
+        return m ? m[1].split(".").map(Number) : null;
+      }
+
+      function cmpVer(a, b) {
+        const pa = parseVerParts(a), pb = parseVerParts(b);
+        if (!pa || !pb) return 0;
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+          const da = pa[i] || 0, db = pb[i] || 0;
+          if (da !== db) return da - db;
+        }
+        return 0;
+      }
+
+      function normalizeCompat(app) {
+        let minV = app.min_yuriui || "";
+        let maxV = app.max_yuriui || "";
+        let rangeStr = app.supported_yuriui || app.supported_yuriui_versioms || "";
+        if (!minV && !maxV && rangeStr) {
+          if (rangeStr.includes("~")) {
+            const parts = rangeStr.split("~").map(s => s.trim());
+            minV = parts[0] || "";
+            maxV = parts[1] || "";
+          } else {
+            minV = rangeStr.trim();
+            maxV = rangeStr.trim();
+          }
+        }
+        if (!rangeStr && (minV || maxV)) {
+          rangeStr = (minV && maxV && minV !== maxV) ? `${minV} ~ ${maxV}` : (minV || maxV);
+        }
+        const devs = Array.isArray(app.supported_devices)
+          ? app.supported_devices.map(d => String(d).trim().toLowerCase()).filter(Boolean)
+          : String(app.supported_devices || "").split(",").map(d => d.trim().toLowerCase()).filter(Boolean);
+        return { minV, maxV, rangeStr, devs };
+      }
+
+      function isCompatibleWithOS(app, osFilter) {
+        if (!osFilter || osFilter === "all") return true;
+        const { minV, maxV } = normalizeCompat(app);
+        if (!minV && !maxV) return true;
+        if (osFilter === "legacy") {
+          return !minV || cmpVer(minV, "26.0") < 0;
+        }
+        if (minV && cmpVer(osFilter, minV) < 0) return false;
+        if (maxV && cmpVer(osFilter, maxV) > 0) return false;
+        return true;
+      }
+
+      function renderStore() {
+        const t = I18N[state.lang];
+        $("store-title").textContent = t.storeTitle;
+        $("store-sub").textContent = t.storeSub;
+        $("store-search").placeholder = t.searchPh;
+        const q = $("store-search").value.trim().toLowerCase();
+        const osSel = $("store-os-filter") ? $("store-os-filter").value : "all";
+        const devSel = $("store-device-filter") ? $("store-device-filter").value : "all";
+        const latestVer = state.latestYuriUI || "26.2";
+
+        const localized = state.apps.map(a => ({ ...a, ...localizeApp(a) }));
+        const filtered = localized.filter(a => {
+          const textOk = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+          if (!textOk) return false;
+          if (!isCompatibleWithOS(a, osSel)) return false;
+          const { devs } = normalizeCompat(a);
+          if (devSel !== "all" && devs.length && !devs.includes(devSel)) return false;
+          return true;
+        });
+
+        $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages` + (osSel !== "all" ? ` · YuriUI ${osSel}` : "");
+        $("store-grid").innerHTML = filtered.map(a => {
+          const { rangeStr, devs } = normalizeCompat(a);
+          const checkVer = osSel === "all" ? latestVer : (osSel === "legacy" ? "25.0" : osSel);
+          const compatOk = isCompatibleWithOS(a, checkVer);
+          const compatBadge = rangeStr
+            ? `<span class="rounded border ${compatOk ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-amber-500/30 bg-amber-500/10 text-amber-300"} px-1.5 py-0.5 font-mono text-[10px]">OS ${rangeStr}</span>`
+            : `<span class="rounded border border-zinc-700 bg-zinc-800/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">OS unverified</span>`;
+          const devBadges = devs.length
+            ? `<div class="flex flex-wrap gap-1 pt-1">${devs.map(d => `<span class="rounded bg-[#161a22] border border-[#242a36] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">${d}</span>`).join("")}</div>`
+            : "";
+          return `
+          <div class="panel rounded-lg p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-semibold text-white">${a.name}</h3>
+                <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
+                  ${compatBadge}
+                  <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400">${a.desc}</p>
+              ${devBadges}
+            </div>
+            <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white hover:text-zinc-950">${t.downloadBtn}</a>
+          </div>
+        `;
+        }).join("");
+      }
+
+      function renderGuides() {
+        const t = I18N[state.lang];
+        $("guides-title").textContent = t.guidesTitle;
+        $("guides-sub").textContent = t.guidesSub;
+        document.querySelectorAll("[data-guide]").forEach(btn => {
+          const key = btn.dataset.guide;
+          btn.textContent = t.guideTabs[key === "yuriui" ? "yurui" : key];
+          btn.classList.toggle("active", key === state.guide);
+        });
+        const items = (GUIDES_DATA[state.guide] && GUIDES_DATA[state.guide][state.lang]) || [];
+        $("guides-content").innerHTML = items.map((item, idx) => `
+          <div class="panel rounded-lg p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-white">${item.title}</h3>
+              <button type="button" data-copy-idx="${idx}" class="rounded border border-[#2d3340] bg-[#161a22] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white">copy</button>
+            </div>
+            <p class="text-xs text-zinc-400">${item.desc}</p>
+            <pre class="panel-inset overflow-x-auto rounded-md p-3 text-xs text-zinc-200">${item.cmd.replace(/</g, "&lt;")}</pre>
+          </div>
+        `).join("");
+        $("guides-content").querySelectorAll("[data-copy-idx]").forEach(btn => {
+          btn.addEventListener("click", () => copyText(items[Number(btn.dataset.copyIdx)].cmd));
+        });
+      }
+
+      function applyLanguage() {
+        const t = I18N[state.lang];
+        $("hdr-sub").textContent = t.hdrSub;
+        $("nav-overview").textContent = t.nav.overview;
+        $("nav-preview").textContent = t.nav.preview;
+        $("nav-maker").textContent = t.nav.maker;
+        $("nav-store").textContent = t.nav.store;
+        $("nav-guides").textContent = t.nav.guides;
+
+        $("maker-title").textContent = t.makerTitle;
+        $("maker-sub").textContent = t.makerSub;
+        $("btn-run-preview").textContent = t.runPreview;
+        $("btn-download-ypkg").textContent = t.dlYpkg;
+        $("btn-copy-store").textContent = t.copyStore;
+        $("lbl-app-name").textContent = t.lblName;
+        $("lbl-app-key").textContent = t.lblKey;
+        $("lbl-app-ver").textContent = t.lblVer;
+        $("lbl-app-type").textContent = t.lblType;
+        $("lbl-app-desc").textContent = t.lblDesc;
+        $("lbl-icon-color").textContent = t.lblColor;
+        $("lbl-code-editor").textContent = t.lblCode;
+        $("lbl-preview-title").textContent = t.lblPrevTitle;
+        $("lbl-preview-sub").textContent = t.lblPrevSub;
+
+        document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+        if ($("vp-title")) $("vp-title").textContent = "Visual Preview";
+        if ($("vp-sub")) $("vp-sub").textContent = state.lang === "uk"
+          ? "Урізані інтерактивні прев'ю YuriUI та YuriOS, які можна поклацати прямо в браузері."
+          : (state.lang === "ru"
+            ? "Урезанные интерактивные превью YuriUI и YuriOS, которые можно потыкать прямо в браузере."
+            : "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.");
+        if ($("vp-ui-h")) $("vp-ui-h").textContent = state.lang === "uk" ? "Мобільна оболонка YuriUI" : (state.lang === "ru" ? "Мобильная оболочка YuriUI" : "Mobile Shell Preview");
+        if ($("vp-ui-d")) $("vp-ui-d").textContent = state.lang === "uk"
+          ? "Урізано до базових жестів: локскрін, 2 іконки, Налаштування (Про систему) з плашкою YuriUI __PROTO, Центр керування та жонглювання анімаціями."
+          : (state.lang === "ru"
+            ? "Урезано до базовых жестов: локскрин, 2 иконки, Настройки (О системе) с плашкой YuriUI __PROTO, Центр управления и жонглирование анимациями."
+            : "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.");
+        if ($("vp-os-h")) $("vp-os-h").textContent = state.lang === "uk" ? "Завантаження та Xorg-оболонка" : (state.lang === "ru" ? "Загрузка и Xorg-оболочка" : "Boot Sequence & Xorg Shell");
+        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
+        if ($("proto-notes-title")) $("proto-notes-title").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
+        if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
+        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
+        if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : (state.lang === "ru" ? "О системе" : "About System");
+        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = state.lang === "uk" ? "Натисніть щоб розблокувати" : (state.lang === "ru" ? "Нажмите для разблокировки" : "Tap to unlock");
+        renderOverview();
+        renderStore();
+        renderGuides();
+      }
+
+      function switchTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
+      }
+
+      function parseManifestIni(text) {
+        const out = {};
+        for (const rawLine of String(text || "").split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+          const idx = line.indexOf(":");
+          const eqIdx = line.indexOf("=");
+          const sep = (idx !== -1 && (eqIdx === -1 || idx < eqIdx)) ? idx : eqIdx;
+          if (sep === -1) continue;
+          const k = line.slice(0, sep).trim().toLowerCase();
+          const v = line.slice(sep + 1).trim().replace(/^["']|["']$/g, "");
+          out[k] = v;
+        }
+        const rangeRaw = out.supported_yuriui_versioms || out.supported_yuriui_versions || "";
+        let minV = "", maxV = "";
+        if (rangeRaw.includes("~")) {
+          const parts = rangeRaw.split("~").map(s => s.trim());
+          minV = parts[0] || "";
+          maxV = parts[1] || "";
+        } else if (rangeRaw) {
+          minV = rangeRaw;
+          maxV = rangeRaw;
+        }
+        const devs = (out.supported_devices || "")
+          .split(",")
+          .map(s => s.trim().toLowerCase())
+          .filter(Boolean);
+        return {
+          version: out.ver_of_app || "",
+          supported_yuriui: rangeRaw,
+          min_yuriui: minV,
+          max_yuriui: maxV,
+          supported_devices: devs
+        };
+      }
+
+      async function extractManifestFromYpkg(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const buf = await res.arrayBuffer();
+        const view = new DataView(buf);
+        const bytes = new Uint8Array(buf);
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd === -1) return null;
+        const cdOffset = view.getUint32(eocd + 16, true);
+        const totalEntries = view.getUint16(eocd + 10, true);
+        const dec = new TextDecoder("utf-8");
+        let ptr = cdOffset;
+        for (let i = 0; i < totalEntries; i++) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const method = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nameLen = view.getUint16(ptr + 28, true);
+          const extraLen = view.getUint16(ptr + 30, true);
+          const commentLen = view.getUint16(ptr + 32, true);
+          const lfhOffset = view.getUint32(ptr + 42, true);
+          const fname = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+          if (fname === "manifest.ini" || fname.endsWith("/manifest.ini")) {
+            const lfhNameLen = view.getUint16(lfhOffset + 26, true);
+            const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
+            const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+            const compData = bytes.subarray(dataStart, dataStart + compSize);
+            if (method === 0) {
+              return parseManifestIni(dec.decode(compData));
+            } else if (method === 8 && typeof DecompressionStream !== "undefined") {
+              const ds = new DecompressionStream("deflate-raw");
+              const stream = new Blob([compData]).stream().pipeThrough(ds);
+              const text = await new Response(stream).text();
+              return parseManifestIni(text);
+            }
+          }
+          ptr += 46 + nameLen + extraLen + commentLen;
+        }
+        return null;
+      }
+
+      async function fetchLatestYuriUIVersion() {
+        const badgeText = $("yuriui-live-text");
+        try {
+          const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/main.py?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          const m = text.match(/YURIUI_VERSION\s*=\s*["']([^"']+)["']/);
+          if (m && m[1]) {
+            state.latestYuriUI = m[1].trim();
+            if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
+            const sel = $("store-os-filter");
+            if (sel && !Array.from(sel.options).some(o => o.value === state.latestYuriUI)) {
+              const opt = document.createElement("option");
+              opt.value = state.latestYuriUI;
+              opt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
+              sel.insertBefore(opt, sel.options[1] || null);
+            } else if (sel) {
+              const matchOpt = Array.from(sel.options).find(o => o.value === state.latestYuriUI);
+              if (matchOpt) matchOpt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
+            }
+            renderStore();
+            return;
+          }
+        } catch (e) {}
+        try {
+          const r2 = await fetch("https://api.github.com/repos/Igor12joke/YuriUI-Repo/tags?per_page=1");
+          if (r2.ok) {
+            const tags = await r2.json();
+            if (Array.isArray(tags) && tags[0] && tags[0].name) {
+              state.latestYuriUI = tags[0].name.replace(/^v/i, "");
+              if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
+              renderStore();
+              return;
+            }
+          }
+        } catch (e) {}
+        if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI || "26.2"}`;
+      }
+
+      async function scanAllPackageManifests() {
+        const hint = $("store-compat-hint");
+        if (hint) hint.textContent = "scanning .ypkg...";
+        let updated = 0;
+        const cache = (() => {
+          try { return JSON.parse(localStorage.getItem("yurios_manifest_cache") || "{}"); } catch (e) { return {}; }
+        })();
+        for (let i = 0; i < state.apps.length; i++) {
+          const app = state.apps[i];
+          if (!app.ypkg_url || app.ypkg_url === "#") continue;
+          const cacheKey = app.ypkg_url + "@" + (app.version || "");
+          try {
+            let meta = cache[cacheKey];
+            if (!meta) {
+              meta = await extractManifestFromYpkg(app.ypkg_url);
+              if (meta) cache[cacheKey] = meta;
+            }
+            if (meta && (meta.supported_yuriui || meta.supported_devices.length)) {
+              state.apps[i] = {
+                ...app,
+                version: meta.version || app.version,
+                supported_yuriui: meta.supported_yuriui || app.supported_yuriui,
+                min_yuriui: meta.min_yuriui || app.min_yuriui,
+                max_yuriui: meta.max_yuriui || app.max_yuriui,
+                supported_devices: meta.supported_devices.length ? meta.supported_devices : app.supported_devices
+              };
+              updated++;
+            }
+          } catch (e) {}
+        }
+        try { localStorage.setItem("yurios_manifest_cache", JSON.stringify(cache)); } catch (e) {}
+        if (hint) hint.textContent = `manifests: ${updated}/${state.apps.length}`;
+        renderStore();
+      }
+
+      async function syncStoreFromGitHub() {
+        try {
+          const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store.json?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            state.apps = data;
+            renderStore();
+            showToast("synced (" + data.length + ")");
+            const needsScan = data.some(a => !a.supported_yuriui && !a.min_yuriui);
+            if (needsScan) scanAllPackageManifests();
+          }
+        } catch (e) {
+          showToast("offline catalog");
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      $("cta-preview").addEventListener("click", () => switchTab("preview"));
+      $("cta-maker").addEventListener("click", () => switchTab("maker"));
+      $("cta-guides").addEventListener("click", () => switchTab("guides"));
+      if ($("store-os-filter")) $("store-os-filter").addEventListener("change", renderStore);
+      if ($("store-device-filter")) $("store-device-filter").addEventListener("change", renderStore);
+      if ($("btn-scan-manifests")) $("btn-scan-manifests").addEventListener("click", scanAllPackageManifests);
+      fetchLatestYuriUIVersion();
+      document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+        state.lang = b.dataset.lang;
+        try { localStorage.setItem("yurios_site_lang", state.lang); } catch (e) {}
+        applyLanguage();
+      }));
+      document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => {
+        state.guide = b.dataset.guide;
+        renderGuides();
+      }));
+
+      $("app-code").value = HTML_TEMPLATE;
+      $("app-type").addEventListener("change", () => {
+        $("app-code").value = $("app-type").value === "html" ? HTML_TEMPLATE : PY_TEMPLATE;
+        runPreview();
+      });
+      $("btn-reset-tpl").addEventListener("click", () => {
+        $("app-code").value = $("app-type").value === "html" ? HTML_TEMPLATE : PY_TEMPLATE;
+        runPreview();
+      });
+      $("app-color").addEventListener("input", renderIconPreview);
+      $("app-icon-preset").addEventListener("change", renderIconPreview);
+      $("btn-run-preview").addEventListener("click", () => runPreview());
+      $("proto-lock").addEventListener("click", protoUnlock);
+      $("proto-lock-btn").addEventListener("click", protoLock);
+      $("proto-home-btn").addEventListener("click", () => protoOpen("home"));
+      $("proto-juggle-btn").addEventListener("click", protoJuggle);
+      $("proto-cc-btn").addEventListener("click", () => toggleControlCenter());
+      $("icon-settings").addEventListener("click", () => protoOpen("settings"));
+      $("icon-notes").addEventListener("click", () => protoOpen("notes"));
+      $("proto-pill").addEventListener("click", () => protoOpen("home"));
+      $("cc-wifi").addEventListener("click", () => {
+        const el = $("cc-wifi");
+        const on = el.textContent.includes("ON");
+        el.textContent = on ? "Wi-Fi: OFF" : "Wi-Fi: ON";
+        el.className = on
+          ? "rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300"
+          : "rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-2 text-left font-medium text-white";
+      });
+      $("cc-ts").addEventListener("click", () => {
+        const el = $("cc-ts");
+        const on = el.textContent.includes("ON");
+        el.textContent = on ? "Tailscale: OFF" : "Tailscale: ON";
+        el.className = on
+          ? "rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left font-medium text-zinc-300"
+          : "rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-3 py-2 text-left font-medium text-white";
+      });
+      $("cc-bright").addEventListener("input", () => {
+        const v = $("cc-bright").value;
+        $("cc-bright-val").textContent = v + "%";
+        $("proto-screen").style.filter = `brightness(${v}%)`;
+      });
+      document.querySelectorAll("[data-vp-os]").forEach(b => b.addEventListener("click", () => switchVpOs(b.dataset.vpOs)));
+      $("yos-reboot-btn").addEventListener("click", runYosReboot);
+      $("yos-term-btn").addEventListener("click", () => $("yos-terminal").classList.toggle("hidden"));
+      document.querySelectorAll("[data-yos-cmd]").forEach(b => b.addEventListener("click", () => runYosCmd(b.dataset.yosCmd)));
+      updateProtoClock();
+      setInterval(updateProtoClock, 15000);
+
+      $("btn-download-ypkg").addEventListener("click", () => {
+        const name = $("app-name").value.trim() || "YuriApp";
+        const slug = ($("app-key").value.trim() || "yuri_app").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const entryFile = $("app-type").value === "html" ? "index.html" : "main.py";
+        const svg = buildIconSvg($("app-icon-preset").value, $("app-color").value);
+        const blob = createZipBlob([
+          ["name.txt", name],
+          ["icon.svg", svg],
+          [entryFile, $("app-code").value]
+        ]);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${slug}.ypkg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(I18N[state.lang].ypkgDone);
+      });
+
+      $("btn-copy-store").addEventListener("click", () => {
+        const slug = ($("app-key").value.trim() || "yuri_app").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const snippet = JSON.stringify({
+          name: $("app-name").value.trim() || "YuriApp",
+          desc: $("app-desc").value.trim() || "Custom YuriUI app",
+          ypkg_url: `https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/${slug}.ypkg`,
+          version: $("app-ver").value.trim() || "1.0.0"
+        }, null, 2);
+        copyText(snippet);
+      });
+
+      $("store-search").addEventListener("input", renderStore);
+      $("btn-sync-store").addEventListener("click", syncStoreFromGitHub);
+
+      window.addEventListener("message", (ev) => {
+        if (typeof ev.data !== "string") return;
+        const mSend = ev.data.match(/^send\.money\((\d+)\)$/);
+        const mRem = ev.data.match(/^rem\.money\((\d+)\)$/);
+        const frame = $("preview-frame");
+        if (mSend) {
+          const amt = Number(mSend[1]);
+          state.yp += amt;
+          $("sim-yp-balance").textContent = String(state.yp);
+          $("yp-log").textContent = `bridge: +${amt} YP -> success (balance: ${state.yp})`;
+          if (frame && frame.contentWindow) frame.contentWindow.postMessage("success", "*");
+        } else if (mRem) {
+          const amt = Number(mRem[1]);
+          if (state.yp >= amt) {
+            state.yp -= amt;
+            $("sim-yp-balance").textContent = String(state.yp);
+            $("yp-log").textContent = `bridge: -${amt} YP -> success (balance: ${state.yp})`;
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage("success", "*");
+          } else {
+            $("yp-log").textContent = `bridge: -${amt} YP -> notenough (balance: ${state.yp})`;
+            if (frame && frame.contentWindow) frame.contentWindow.postMessage("notenough", "*");
+          }
+        }
+      });
+
+      renderIconPreview();
+      applyLanguage();
+      runPreview();
+      syncStoreFromGitHub();
+    })();
+  </script>
+</body>
+</html>
