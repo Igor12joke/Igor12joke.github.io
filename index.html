@@ -76,12 +76,6 @@
             <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-300">v4.1.2</span>
           </div>
           <p id="hdr-sub" class="text-[11px] text-zinc-500">Arch Linux ARM64 + YuriUI</p>
-          <div class="mt-1 flex flex-wrap items-center gap-2">
-            <a id="yuriui-live-badge" href="https://github.com/Igor12joke/YuriUI-Repo/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-300 transition hover:border-sky-400/60 hover:text-sky-200">
-              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-              <span id="yuriui-live-text">YuriUI v26.3 (checking...)</span>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -95,7 +89,6 @@
 
       <div class="flex items-center rounded-md border border-[#222732] bg-[#11141a] p-0.5">
         <button type="button" data-lang="uk" class="lang-btn active rounded px-2 py-1 text-[11px] transition">UK</button>
-        <button type="button" data-lang="ru" class="lang-btn rounded px-2 py-1 text-[11px] transition">RU</button>
         <button type="button" data-lang="en" class="lang-btn rounded px-2 py-1 text-[11px] transition">EN</button>
       </div>
     </div>
@@ -149,7 +142,7 @@
           <p id="vp-sub" class="text-xs sm:text-sm text-zinc-400">Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.</p>
         </div>
         <div class="flex items-center gap-1 rounded-md border border-[#222732] bg-[#12151b] p-1">
-          <button type="button" data-vp-os="yuriui" class="subtab-btn active rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriUI __PROTO</button>
+          <button type="button" data-vp-os="yuriui" class="subtab-btn active rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriUI v26.3</button>
           <button type="button" data-vp-os="yurios" class="subtab-btn rounded px-3 py-1.5 font-mono text-xs font-medium transition">YuriOS ARM64</button>
         </div>
       </div>
@@ -158,10 +151,10 @@
       <div id="vp-panel-yuriui" class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
         <div class="lg:col-span-5 panel rounded-xl p-5 space-y-4">
           <div class="space-y-1">
-            <div class="font-mono text-xs text-sky-400">YuriUI __PROTO</div>
+            <div class="font-mono text-xs text-sky-400">YuriUI v26.3</div>
             <h3 id="vp-ui-h" class="text-base font-semibold text-white">Mobile Shell Preview</h3>
             <p id="vp-ui-d" class="text-xs text-zinc-400 leading-relaxed">
-              Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.
+              Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI v26.3 plaque, Control Center brightness, and interruptible animation juggling.
             </p>
           </div>
 
@@ -185,7 +178,7 @@
               <!-- Status Bar -->
               <div class="relative z-30 flex items-center justify-between px-3.5 py-2 font-mono text-[10px] text-zinc-300">
                 <span id="proto-clock">20:49</span>
-                <span>YuriUI __PROTO</span>
+                <span>YuriUI v26.3</span>
                 <span>100%</span>
               </div>
 
@@ -218,7 +211,7 @@
                 </div>
               </div>
 
-              <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI __PROTO) -->
+              <!-- Settings Window (trimmed: 1 tab About System, 1 plaque YuriUI v26.3) -->
               <div id="proto-settings" class="pointer-events-none absolute inset-0 z-20 flex flex-col bg-[#0d1016] pt-9 pb-8 opacity-0" style="transform: scale(0.25); transform-origin: 20% 22%; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;">
                 <div class="px-4 pb-2 border-b border-white/10 flex items-center justify-between">
                   <span class="text-sm font-bold text-white" id="proto-set-title">Settings</span>
@@ -240,7 +233,7 @@
                   <span class="font-mono text-[10px] text-zinc-400">YFS</span>
                 </div>
                 <div class="flex-1 p-3">
-                  <textarea id="proto-notes-input" class="h-full w-full resize-none rounded-xl border border-white/10 bg-[#12161f] p-3 text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none">YuriUI __PROTO scratchpad&#10;- Interruptible open/close&#10;- Gesture pill home</textarea>
+                  <textarea id="proto-notes-input" class="h-full w-full resize-none rounded-xl border border-white/10 bg-[#12161f] p-3 text-xs text-zinc-200 focus:border-sky-400/50 focus:outline-none">YuriUI v26.3 scratchpad&#10;- Interruptible open/close&#10;- Gesture pill home</textarea>
                 </div>
               </div>
 
@@ -335,7 +328,7 @@
                       <span class="text-emerald-400">fullscreen</span>
                     </div>
                     <div class="my-auto text-center space-y-1 py-2">
-                      <div class="text-lg font-bold text-white">YuriUI __PROTO</div>
+                      <div class="text-lg font-bold text-white">YuriUI v26.3</div>
                       <div class="font-mono text-[11px] text-sky-300">FramelessWindowHint active</div>
                     </div>
                     <div class="font-mono text-[10px] text-zinc-500 text-center">xsetroot -cursor_name left_ptr</div>
@@ -398,15 +391,31 @@
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-type">Runtime</label>
                 <select id="app-type" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none">
-                  <option value="html">HTML5 (index.html)</option>
-                  <option value="python">Python PyQt6 (main.py)</option>
+                  <option value="html">HTML5 (runme.script)</option>
+                  <option value="python">Python PyQt6 (runme.script)</option>
                 </select>
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-desc">Description</label>
-              <input id="app-desc" type="text" value="Minimal YuriUI app with YP wallet bridge" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              <input id="app-desc" type="text" value="Minimal YuriUI 26.3 app with YP wallet bridge" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-minver">Min YuriUI Version</label>
+                <input id="app-minver" type="text" value="26.3" class="panel-inset w-full rounded-md px-3 py-2 font-mono text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              </div>
+              <div>
+                <span class="block text-xs font-medium text-zinc-400 mb-1">supported_devices</span>
+                <div class="flex flex-wrap gap-2 pt-1 text-xs text-zinc-200">
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" class="dev-chk" value="tablet" checked /> tablet</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" class="dev-chk" value="pc" checked /> pc</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" class="dev-chk" value="mobile" checked /> mobile</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" class="dev-chk" value="handheld" checked /> handheld</label>
+                </div>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -472,30 +481,6 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#222732] bg-[#12161f] px-3 py-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="store-os-filter" class="font-mono text-[11px] text-zinc-400">OS Version:</label>
-          <select id="store-os-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
-            <option value="all">All YuriUI versions</option>
-            <option value="26.3">YuriUI 26.2 (Latest)</option>
-            <option value="26.1">YuriUI 26.1</option>
-            <option value="26.0">YuriUI 26.0</option>
-            <option value="legacy">Legacy (&lt; 26.0)</option>
-          </select>
-          <label for="store-device-filter" class="ml-1 font-mono text-[11px] text-zinc-400">Device:</label>
-          <select id="store-device-filter" class="panel-inset rounded-md px-2.5 py-1 font-mono text-xs text-white focus:border-zinc-500 focus:outline-none">
-            <option value="all">All devices</option>
-            <option value="pc">pc</option>
-            <option value="mobile">mobile</option>
-            <option value="tablet">tablet</option>
-            <option value="handheld">handheld</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="store-compat-hint" class="font-mono text-[11px] text-zinc-500"></span>
-          <button type="button" id="btn-scan-manifests" class="rounded-md border border-[#2d3340] bg-[#161a22] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:bg-[#1f2430] hover:text-white">Scan .ypkg</button>
-        </div>
-      </div>
       <div id="store-status" class="font-mono text-xs text-zinc-500"></div>
       <div id="store-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
@@ -526,122 +511,98 @@
       const STORE_I18N = {
         yp_catcher: {
           uk: ["YP Catcher", "Неонова аркада із заробітком YP"],
-          ru: ["YP Catcher", "Неоновая аркада с заработком YP"],
           en: ["YP Catcher", "Neon arcade game with YP rewards"]
         },
         bytesfree: {
           uk: ["BytesFree", "Клієнт хмарного геймінгу з вбудованим Tailscale"],
-          ru: ["BytesFree", "Облачный гейминг клиент с встроенным Tailscale"],
           en: ["BytesFree", "Cloud gaming client with built-in Tailscale"]
         },
         telegram: {
           uk: ["Telegram", "Нативний клієнт Telegram на PyQt6 (фото, відео, голос)"],
-          ru: ["Telegram", "Нативный клиент Telegram на PyQt6 (фото, видео, голос)"],
           en: ["Telegram", "Native PyQt6 Telegram client (photo, video, voice)"]
         },
         music: {
           uk: ["Музика", "Аудіоплеєр із YFS/Music з фоновим відтворенням"],
-          ru: ["Музыка", "Аудиоплеер из YFS/Music с фоновым воспроизведением"],
           en: ["Music", "Audio player for YFS/Music with background playback"]
         },
         weather: {
-          uk: ["Погода", "Живий прогноз погоди на 3 дні з пошуком міста"],
-          ru: ["Погода", "Живой прогноз погоды на 3 дня с поиском по городу"],
+          uk: ["Weather", "Живий прогноз погоди на 3 дні з пошуком міста"],
           en: ["Weather", "Live 3-day weather forecast with city search"]
         },
         terminal: {
           uk: ["Термінал", "Консоль YuriOS в ізольованій файловій системі YFS"],
-          ru: ["Терминал", "Консоль YuriOS в изолированной файловой системе YFS"],
           en: ["Terminal", "YuriOS console inside isolated YFS storage"]
         },
         paint: {
           uk: ["Малювалка", "Полотно для малювання з пензлями та збереженням у PNG"],
-          ru: ["Рисовалка", "Скетч-холст с кистями, палитрой и сохранением в PNG"],
           en: ["Paint", "Sketch canvas with brushes, palette, and PNG export"]
         },
         sysmon: {
           uk: ["Монітор", "Живі графіки CPU, RAM, диска та аптайму"],
-          ru: ["Монитор", "Живые графики CPU, RAM, диска и аптайма"],
           en: ["System Monitor", "Live CPU, RAM, disk, and uptime charts"]
         },
         game2048: {
           uk: ["2048 YP", "Аркада 2048 зі свайпами та нагородами YP"],
-          ru: ["2048 YP", "Аркада 2048 со свайпами и наградами YP в кошелёк"],
           en: ["2048 YP", "2048 swipe puzzle with YP wallet rewards"]
         },
         camera: {
-          uk: ["Камера", "Фотозйомка зі збереженням у YFS/Pictures"],
-          ru: ["Камера", "Фотосъёмка с сохранением в YFS/Pictures"],
+          uk: ["Camera", "Фотозйомка зі збереженням у YFS/Pictures"],
           en: ["Camera", "Photo capture saved directly to YFS/Pictures"]
         },
         recorder: {
           uk: ["Диктофон", "Запис голосу з мікрофона та прослуховування"],
-          ru: ["Диктофон", "Запись голоса с микрофона и прослушивание"],
           en: ["Recorder", "Voice recording and playback from microphone"]
         },
         calendar: {
           uk: ["Календар", "Місячний календар із локальними нотатками та подіями"],
-          ru: ["Календарь", "Месячный календарь с локальными заметками и событиями"],
           en: ["Calendar", "Monthly calendar with local notes and events"]
         },
         gallery: {
           uk: ["Галерея", "Переглядач фотографій із YFS/Pictures"],
-          ru: ["Галерея", "Просмотрщик фотографий из YFS/Pictures"],
           en: ["Gallery", "Photo viewer for YFS/Pictures"]
         },
         algebra: {
-          uk: ["Алгебра", "Формули, прогресії та розв'язувач квадратних рівнянь"],
-          ru: ["Алгебра", "Формулы, прогрессии и решатель квадратных уравнений"],
+          uk: ["Algebra", "Формули, прогресії та розв'язувач квадратних рівнянь"],
           en: ["Algebra", "Formulas, progressions, and quadratic equation solver"]
         },
         geometry: {
           uk: ["Геометрія", "Довідник площ, об'ємів та тригонометрії"],
-          ru: ["Геометрия", "Справочник площадей, объёмов и тригонометрии"],
           en: ["Geometry", "Areas, volumes, and trigonometry reference"]
         },
         physics: {
           uk: ["Фізика", "Механіка, оптика та електрика з калькулятором"],
-          ru: ["Физика", "Механика, оптика и электричество с калькулятором"],
           en: ["Physics", "Mechanics, optics, and electricity calculator"]
         },
         finlit: {
           uk: ["Фін. Грамотність", "Бюджет, складний відсоток та фінансові цілі"],
-          ru: ["Фин. Грамотность", "Бюджет, сложный процент и финансовые цели"],
           en: ["Fin. Literacy", "Budgeting, compound interest, and savings goals"]
         },
         pdf_reader: {
           uk: ["PDF Рідер", "Перегляд PDF-документів із YFS"],
-          ru: ["PDF Ридер", "Просмотр PDF-документов из YFS"],
           en: ["PDF Reader", "View PDF documents from YFS"]
         },
         converter: {
           uk: ["Конвертер", "Конвертер довжини, ваги, температури, даних і швидкості"],
-          ru: ["Конвертер", "Конвертер длины, веса, температуры, данных и скорости"],
           en: ["Converter", "Length, weight, temperature, data, and speed converter"]
         },
         tasks: {
           uk: ["Завдання", "Список справ із прогресом і бонусом +2 YP за завдання"],
-          ru: ["Задачи", "Список дел с прогрессом и бонусом +2 YP за задачу"],
           en: ["Tasks", "To-do list with progress tracking and +2 YP per task"]
         },
         snake: {
           uk: ["Змійка YP", "Класична змійка з рекордами та бонусом +5 YP"],
-          ru: ["Змейка YP", "Классическая змейка с рекордами и бонусом +5 YP"],
           en: ["Snake YP", "Classic snake game with high scores and +5 YP reward"]
         },
         passwords: {
           uk: ["Паролі", "Генератор надійних паролів із налаштуванням довжини"],
-          ru: ["Пароли", "Генератор надежных паролей с настройкой длины"],
           en: ["Passwords", "Strong password generator with custom length"]
         },
         yandere3d: {
           uk: ["Yandere 3D", "2-поверхова школа в 3D (поворот 90°), кабінети, сходи, ліхтарик і +15 YP"],
-          ru: ["Yandere 3D", "2-этажная школа в 3D (поворот 90°), кабинеты, лестница, фонарик и +15 YP"],
           en: ["Yandere 3D", "2-floor 3D school (90-deg turns), classrooms, stairs, flashlight, and +15 YP"]
         },
         qemu: {
           uk: ["QEMU", "Headless QEMU віртуальна машина (x86_64 / ARM64) з VNC-екраном, тачпадом і клавіатурою"],
-          ru: ["QEMU", "Headless QEMU виртуальная машина (x86_64 / ARM64) с VNC-экраном, тачпадом и клавиатурой"],
           en: ["QEMU", "Headless QEMU virtual machine (x86_64 / ARM64) with VNC display, touchpad, and keyboard"]
         }
       };
@@ -693,24 +654,23 @@
       }
 
       const DEFAULT_STORE_APPS = [
-        { name: "Saiko no Sutoka Lite", desc: "2.5D хоррор-выживание на PyQt6 с текстурами и звуком", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/saiko_no_sutoka_lite.ypkg", version: "1.0.0", supported_yuriui: "26.0 ~ 26.2", min_yuriui: "26.0", max_yuriui: "26.3", supported_devices: ["pc", "tablet", "mobile", "handheld"] },
         { name: "YP Catcher", desc: "Неоновая аркада с заработком YP", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
-        { name: "BytesFree", desc: "Облачный гейминг клиент с встроенным Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
-        { name: "Telegram", desc: "Нативный клиент Telegram на PyQt6 (фото, видео, голос)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
-        { name: "Музыка", desc: "Аудиоплеер из YFS/Music с фоновым воспроизведением", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/music.ypkg", version: "1.1.0" },
-        { name: "Погода", desc: "Живой прогноз погоды на 3 дня с поиском по городу", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/weather.ypkg", version: "1.0.0" },
+        { name: "BytesFree", desc: "Cloud gaming client with built-in Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
+        { name: "Telegram", desc: "Native Telegram client on PyQt6 (photos, video, voice)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
+        { name: "Music", desc: "Audio player from YFS/Music with background playback", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/music.ypkg", version: "1.1.0" },
+        { name: "Weather", desc: "Live 3-day weather forecast with city search", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/weather.ypkg", version: "1.0.0" },
         { name: "Терминал", desc: "Консоль YuriOS в изолированной файловой системе YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/terminal.ypkg", version: "1.1.0" },
         { name: "Рисовалка", desc: "Скетч-холст с кистями, палитрой и сохранением в PNG", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/paint.ypkg", version: "1.0.0" },
-        { name: "Монитор", desc: "Живые графики CPU, RAM, диска и аптайма", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/sysmon.ypkg", version: "1.0.0" },
-        { name: "2048 YP", desc: "Аркада 2048 со свайпами и наградами YP в кошелёк", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/game2048.ypkg", version: "1.0.0" },
-        { name: "Камера", desc: "Фотосъёмка с сохранением в YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/camera.ypkg", version: "1.2.0" },
+        { name: "Monitor", desc: "Live CPU, RAM, disk, and uptime charts", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/sysmon.ypkg", version: "1.0.0" },
+        { name: "2048 YP", desc: "2048 arcade with swipes and YP wallet rewards", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/game2048.ypkg", version: "1.0.0" },
+        { name: "Camera", desc: "Photo capture saved to YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/camera.ypkg", version: "1.2.0" },
         { name: "Диктофон", desc: "Запись голоса с микрофона и прослушивание", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/recorder.ypkg", version: "1.0.0" },
-        { name: "Календарь", desc: "Месячный календарь с локальными заметками и событиями", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/calendar.ypkg", version: "1.0.0" },
+        { name: "Calendar", desc: "Monthly calendar with local notes and events", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/calendar.ypkg", version: "1.0.0" },
         { name: "Галерея", desc: "Просмотрщик фотографий из YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/gallery.ypkg", version: "1.0.0" },
-        { name: "Алгебра", desc: "Формулы, прогрессии и решатель квадратных уравнений", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/algebra.ypkg", version: "1.0.0" },
-        { name: "Геометрия", desc: "Справочник площадей, объёмов и тригонометрии", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/geometry.ypkg", version: "1.0.0" },
-        { name: "Физика", desc: "Механика, оптика и электричество с калькулятором", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/physics.ypkg", version: "1.0.0" },
-        { name: "Фин. Грамотность", desc: "Бюджет, сложный процент и финансовые цели", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/finlit.ypkg", version: "1.0.0" },
+        { name: "Algebra", desc: "Formulas, progressions, and quadratic solver", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/algebra.ypkg", version: "1.0.0" },
+        { name: "Geometry", desc: "Reference for areas, volumes, and trigonometry", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/geometry.ypkg", version: "1.0.0" },
+        { name: "Physics", desc: "Mechanics, optics, and electricity with calculator", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/physics.ypkg", version: "1.0.0" },
+        { name: "Financial Literacy", desc: "Budgeting, compound interest, and savings goals", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/finlit.ypkg", version: "1.0.0" },
         { name: "PDF Ридер", desc: "Просмотр PDF-документов из YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/pdf_reader.ypkg", version: "1.0.0" }
       ];
 
@@ -754,46 +714,6 @@
           guideTabs: { os: "Збірка ОС", qemu: "QEMU та GL", yurui: "YuriUI та OTA", dev: "Dev і BytesFree" },
           copied: "Скопійовано",
           ypkgDone: ".ypkg збережено"
-        },
-        ru: {
-          hdrSub: "Arch Linux ARM64 + YuriUI",
-          nav: { overview: "Обзор", preview: "Visual Preview", maker: "App Maker", store: "Программы", guides: "Гайды" },
-          heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
-          heroTitle: "YuriOS & YuriUI — минимальная ARM64 система с оболочкой на PyQt6",
-          heroDesc: "Загружается напрямую в полноэкранный YuriUI поверх Xorg и Openbox. Включает пакетный менеджер .ypkg (YuriStore), изолированную ФС YFS, локальный кошелёк YP, OTA-обновления и облачный стриминг BytesFree.",
-          ctaMaker: "App Maker",
-          ctaGuides: "Гайды и CLI",
-          features: [
-            ["Прямой старт без GRUB", "Скрытое меню загрузчика (timeout=0) и тихий запуск сразу в систему."],
-            ["Plymouth Splash", "Конвертирует любой *.png или *.jpg из корня или assets/ в заставку initramfs."],
-            ["Полноэкранный YuriUI v4.1.2", "Определяет /etc/yurios-release, YURIOS=1 или --yurios и занимает весь экран."],
-            ["QEMU virgl 3D", "Поддержка virtio-gpu-gl-pci и SDL2 GL для плавной работы под Wayland / Hyprland."],
-            ["BytesFree-Go сервер", "Открытый Go-бэкенд для облачного гейминга (:8080 API, :1488 Hyprland стрим)."],
-            ["App Maker в браузере", "Редактор HTML5/PyQt6 программ с тестом YP API и экспортом готового .ypkg."]
-          ],
-          makerTitle: "App Maker (.ypkg)",
-          makerSub: "Создай HTML5 или PyQt6 пакет, протестируй YP postMessage API и экспортируй .ypkg.",
-          runPreview: "Запустить превью",
-          dlYpkg: "Скачать .ypkg",
-          copyStore: "Копировать store.json",
-          lblName: "Название",
-          lblKey: "ID пакета",
-          lblVer: "Версия",
-          lblType: "Тип",
-          lblDesc: "Описание",
-          lblColor: "Цвет иконки:",
-          lblCode: "Исходный код",
-          lblPrevTitle: "Превью в песочнице",
-          lblPrevSub: "Симулятор YP postMessage",
-          storeTitle: "Программы (YuriStore)",
-          storeSub: "Пакеты из Igor12joke/YuriUI-Repo/store.json",
-          searchPh: "Поиск...",
-          downloadBtn: "Скачать .ypkg",
-          guidesTitle: "Гайды и CLI",
-          guidesSub: "Сборка ОС, QEMU, YuriUI OTA, BytesFree-Go и YP API.",
-          guideTabs: { os: "Сборка ОС", qemu: "QEMU и GL", yurui: "YuriUI и OTA", dev: "Dev и BytesFree" },
-          copied: "Скопійовано",
-          ypkgDone: ".ypkg скачан"
         },
         en: {
           hdrSub: "Arch Linux ARM64 + YuriUI",
@@ -844,11 +764,6 @@
             { title: "2. Збірка образу YuriOS ARM64", desc: "Поклади картинку *.png або *.jpg у папку YuriOS для Plymouth. Повторний запуск використовує кеш rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
             { title: "3. Стандартні логіни", desc: "Автологін на tty1, безпарольний sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
           ],
-          ru: [
-            { title: "1. Зависимости хоста (Arch Linux x86_64)", desc: "Пакеты для ARM64 chroot, работы с дисками и virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
-            { title: "2. Сборка образа YuriOS ARM64", desc: "Положи картинку *.png или *.jpg рядом со скриптом для Plymouth. Обычный запуск переиспользует rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
-            { title: "3. Стандартные логины", desc: "Автологин на tty1, беспарольный sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
-          ],
           en: [
             { title: "1. Host Dependencies (Arch Linux x86_64)", desc: "Required for ARM64 chroot, disk images, and virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
             { title: "2. Build YuriOS ARM64 Image", desc: "Place any *.png or *.jpg in root or assets/ for Plymouth. Re-runs reuse rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
@@ -861,11 +776,6 @@
             { title: "Режим без GL", desc: "Програмний рендеринг virtio-gpu-pci.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
             { title: "Стиснення qcow2 для релізу", desc: "Зменшує розмір образу перед завантаженням.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
           ],
-          ru: [
-            { title: "Запуск с virgl 3D", desc: "Скрипт сам выбирает SDL2 GL или X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
-            { title: "Режим без GL", desc: "Программный рендеринг virtio-gpu-pci.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
-            { title: "Сжатие qcow2 для релиза", desc: "Уменьшает размер образа перед загрузкой.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
-          ],
           en: [
             { title: "Boot with virgl 3D", desc: "Automatically selects SDL2 GL or X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
             { title: "Software Fallback", desc: "Disable GL acceleration.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
@@ -877,10 +787,6 @@
             { title: "Залежності для Arch / Termux proot-distro", desc: "Включно з qt6-svg, xcb-util-cursor та tailscale для BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
             { title: "Екстрене оновлення", desc: "Жорстке скидання до актуального master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
           ],
-          ru: [
-            { title: "Зависимости для Arch / Termux proot-distro", desc: "Включая qt6-svg, xcb-util-cursor и tailscale для BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
-            { title: "Экстренное обновление", desc: "Жёсткий сброс до актуального master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
-          ],
           en: [
             { title: "Dependencies (Arch / Termux proot-distro)", desc: "Includes qt6-svg, xcb-util-cursor, and tailscale for BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
             { title: "Emergency Update", desc: "Hard reset to upstream master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
@@ -890,10 +796,6 @@
           uk: [
             { title: "Сервер BytesFree-Go", desc: "Клонування та запуск бекенду хмарного геймінгу.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
             { title: "YP Wallet postMessage API", desc: "Виклики з HTML5 .ypkg додатків.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
-          ],
-          ru: [
-            { title: "Сервер BytesFree-Go", desc: "Клонирование и запуск бэкенда облачного гейминга.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
-            { title: "YP Wallet postMessage API", desc: "Вызовы из HTML5 .ypkg приложений.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
           ],
           en: [
             { title: "BytesFree-Go Server", desc: "Clone and run the open-source cloud-gaming backend.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
@@ -987,7 +889,7 @@ class YuriApp(QWidget):
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang].copied)).catch(() => fallbackCopy(text));
+          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang === "uk" ? "uk" : "en"].copied)).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
@@ -1000,7 +902,7 @@ class YuriApp(QWidget):
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); showToast(I18N[state.lang].copied); } catch (e) {}
+        try { document.execCommand("copy"); showToast(I18N[state.lang === "uk" ? "uk" : "en"].copied); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -1153,7 +1055,7 @@ class YuriApp(QWidget):
           hideWin(notesWin);
           home.style.transform = "scale(0.92)";
           home.style.opacity = "0.4";
-          setProtoLog("settings -> about system (YuriUI __PROTO)");
+          setProtoLog("settings -> about system (YuriUI v26.3)");
         } else if (target === "notes") {
           showWin(notesWin);
           hideWin(setWin);
@@ -1246,7 +1148,7 @@ class YuriApp(QWidget):
       }
 
       function renderOverview() {
-        const t = I18N[state.lang];
+        const t = I18N[state.lang === "uk" ? "uk" : "en"];
         $("hero-badge").textContent = t.heroBadge;
         $("hero-title").textContent = t.heroTitle;
         $("hero-desc").textContent = t.heroDesc;
@@ -1260,109 +1162,31 @@ class YuriApp(QWidget):
         `).join("");
       }
 
-      function parseVerParts(v) {
-        const m = String(v || "").match(/(\d+(?:\.\d+)*)/);
-        return m ? m[1].split(".").map(Number) : null;
-      }
-
-      function cmpVer(a, b) {
-        const pa = parseVerParts(a), pb = parseVerParts(b);
-        if (!pa || !pb) return 0;
-        const len = Math.max(pa.length, pb.length);
-        for (let i = 0; i < len; i++) {
-          const da = pa[i] || 0, db = pb[i] || 0;
-          if (da !== db) return da - db;
-        }
-        return 0;
-      }
-
-      function normalizeCompat(app) {
-        let minV = app.min_yuriui || "";
-        let maxV = app.max_yuriui || "";
-        let rangeStr = app.supported_yuriui || app.supported_yuriui_versioms || "";
-        if (!minV && !maxV && rangeStr) {
-          if (rangeStr.includes("~")) {
-            const parts = rangeStr.split("~").map(s => s.trim());
-            minV = parts[0] || "";
-            maxV = parts[1] || "";
-          } else {
-            minV = rangeStr.trim();
-            maxV = rangeStr.trim();
-          }
-        }
-        if (!rangeStr && (minV || maxV)) {
-          rangeStr = (minV && maxV && minV !== maxV) ? `${minV} ~ ${maxV}` : (minV || maxV);
-        }
-        const devs = Array.isArray(app.supported_devices)
-          ? app.supported_devices.map(d => String(d).trim().toLowerCase()).filter(Boolean)
-          : String(app.supported_devices || "").split(",").map(d => d.trim().toLowerCase()).filter(Boolean);
-        return { minV, maxV, rangeStr, devs };
-      }
-
-      function isCompatibleWithOS(app, osFilter) {
-        if (!osFilter || osFilter === "all") return true;
-        const { minV, maxV } = normalizeCompat(app);
-        if (!minV && !maxV) return true;
-        if (osFilter === "legacy") {
-          return !minV || cmpVer(minV, "26.0") < 0;
-        }
-        if (minV && cmpVer(osFilter, minV) < 0) return false;
-        if (maxV && cmpVer(osFilter, maxV) > 0) return false;
-        return true;
-      }
-
       function renderStore() {
-        const t = I18N[state.lang];
+        const t = I18N[state.lang === "uk" ? "uk" : "en"];
         $("store-title").textContent = t.storeTitle;
         $("store-sub").textContent = t.storeSub;
         $("store-search").placeholder = t.searchPh;
         const q = $("store-search").value.trim().toLowerCase();
-        const osSel = $("store-os-filter") ? $("store-os-filter").value : "all";
-        const devSel = $("store-device-filter") ? $("store-device-filter").value : "all";
-        const latestVer = state.latestYuriUI || "26.3";
-
-        const localized = state.apps.map(a => ({ ...a, ...localizeApp(a) }));
-        const filtered = localized.filter(a => {
-          const textOk = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
-          if (!textOk) return false;
-          if (!isCompatibleWithOS(a, osSel)) return false;
-          const { devs } = normalizeCompat(a);
-          if (devSel !== "all" && devs.length && !devs.includes(devSel)) return false;
-          return true;
-        });
-
-        $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages` + (osSel !== "all" ? ` · YuriUI ${osSel}` : "");
-        $("store-grid").innerHTML = filtered.map(a => {
-          const { rangeStr, devs } = normalizeCompat(a);
-          const checkVer = osSel === "all" ? latestVer : (osSel === "legacy" ? "25.0" : osSel);
-          const compatOk = isCompatibleWithOS(a, checkVer);
-          const compatBadge = rangeStr
-            ? `<span class="rounded border ${compatOk ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300" : "border-amber-500/30 bg-amber-500/10 text-amber-300"} px-1.5 py-0.5 font-mono text-[10px]">OS ${rangeStr}</span>`
-            : `<span class="rounded border border-zinc-700 bg-zinc-800/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">OS unverified</span>`;
-          const devBadges = devs.length
-            ? `<div class="flex flex-wrap gap-1 pt-1">${devs.map(d => `<span class="rounded bg-[#161a22] border border-[#242a36] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">${d}</span>`).join("")}</div>`
-            : "";
-          return `
+        const localized = state.apps.map(localizeApp);
+        const filtered = localized.filter(a => !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+        $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages`;
+        $("store-grid").innerHTML = filtered.map(a => `
           <div class="panel rounded-lg p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
                 <h3 class="text-sm font-semibold text-white">${a.name}</h3>
-                <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
-                  ${compatBadge}
-                  <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
-                </div>
+                <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
               </div>
               <p class="text-xs text-zinc-400">${a.desc}</p>
-              ${devBadges}
             </div>
             <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white hover:text-zinc-950">${t.downloadBtn}</a>
           </div>
-        `;
-        }).join("");
+        `).join("");
       }
 
       function renderGuides() {
-        const t = I18N[state.lang];
+        const t = I18N[state.lang === "uk" ? "uk" : "en"];
         $("guides-title").textContent = t.guidesTitle;
         $("guides-sub").textContent = t.guidesSub;
         document.querySelectorAll("[data-guide]").forEach(btn => {
@@ -1387,7 +1211,7 @@ class YuriApp(QWidget):
       }
 
       function applyLanguage() {
-        const t = I18N[state.lang];
+        const t = I18N[state.lang === "uk" ? "uk" : "en"];
         $("hdr-sub").textContent = t.hdrSub;
         $("nav-overview").textContent = t.nav.overview;
         $("nav-preview").textContent = t.nav.preview;
@@ -1414,22 +1238,18 @@ class YuriApp(QWidget):
         if ($("vp-title")) $("vp-title").textContent = "Visual Preview";
         if ($("vp-sub")) $("vp-sub").textContent = state.lang === "uk"
           ? "Урізані інтерактивні прев'ю YuriUI та YuriOS, які можна поклацати прямо в браузері."
-          : (state.lang === "ru"
-            ? "Урезанные интерактивные превью YuriUI и YuriOS, которые можно потыкать прямо в браузере."
-            : "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.");
-        if ($("vp-ui-h")) $("vp-ui-h").textContent = state.lang === "uk" ? "Мобільна оболонка YuriUI" : (state.lang === "ru" ? "Мобильная оболочка YuriUI" : "Mobile Shell Preview");
+          : "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.";
+        if ($("vp-ui-h")) $("vp-ui-h").textContent = state.lang === "uk" ? "Мобільна оболонка YuriUI" : "Mobile Shell Preview";
         if ($("vp-ui-d")) $("vp-ui-d").textContent = state.lang === "uk"
-          ? "Урізано до базових жестів: локскрін, 2 іконки, Налаштування (Про систему) з плашкою YuriUI __PROTO, Центр керування та жонглювання анімаціями."
-          : (state.lang === "ru"
-            ? "Урезано до базовых жестов: локскрин, 2 иконки, Настройки (О системе) с плашкой YuriUI __PROTO, Центр управления и жонглирование анимациями."
-            : "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI __PROTO plaque, Control Center brightness, and interruptible animation juggling.");
-        if ($("vp-os-h")) $("vp-os-h").textContent = state.lang === "uk" ? "Завантаження та Xorg-оболонка" : (state.lang === "ru" ? "Загрузка и Xorg-оболочка" : "Boot Sequence & Xorg Shell");
-        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
-        if ($("proto-notes-title")) $("proto-notes-title").textContent = state.lang === "uk" ? "Нотатки" : (state.lang === "ru" ? "Заметки" : "Notes");
-        if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
-        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : (state.lang === "ru" ? "Настройки" : "Settings");
-        if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : (state.lang === "ru" ? "О системе" : "About System");
-        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = state.lang === "uk" ? "Натисніть щоб розблокувати" : (state.lang === "ru" ? "Нажмите для разблокировки" : "Tap to unlock");
+          ? "Урізано до базових жестів: локскрін, 2 іконки, Налаштування (Про систему) з плашкою YuriUI v26.3, Центр керування та жонглювання анімаціями."
+          : "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI v26.3 plaque, Control Center brightness, and interruptible animation juggling.";
+        if ($("vp-os-h")) $("vp-os-h").textContent = state.lang === "uk" ? "Завантаження та Xorg-оболонка" : "Boot Sequence & Xorg Shell";
+        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = state.lang === "uk" ? "Нотатки" : "Notes";
+        if ($("proto-notes-title")) $("proto-notes-title").textContent = state.lang === "uk" ? "Нотатки" : "Notes";
+        if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : "Settings";
+        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : "Settings";
+        if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : "About System";
+        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = state.lang === "uk" ? "Натисніть щоб розблокувати" : "Tap to unlock";
         renderOverview();
         renderStore();
         renderGuides();
@@ -1441,159 +1261,6 @@ class YuriApp(QWidget):
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
       }
 
-      function parseManifestIni(text) {
-        const out = {};
-        for (const rawLine of String(text || "").split(/\r?\n/)) {
-          const line = rawLine.trim();
-          if (!line || line.startsWith("#") || line.startsWith(";")) continue;
-          const idx = line.indexOf(":");
-          const eqIdx = line.indexOf("=");
-          const sep = (idx !== -1 && (eqIdx === -1 || idx < eqIdx)) ? idx : eqIdx;
-          if (sep === -1) continue;
-          const k = line.slice(0, sep).trim().toLowerCase();
-          const v = line.slice(sep + 1).trim().replace(/^["']|["']$/g, "");
-          out[k] = v;
-        }
-        const rangeRaw = out.supported_yuriui_versioms || out.supported_yuriui_versions || "";
-        let minV = "", maxV = "";
-        if (rangeRaw.includes("~")) {
-          const parts = rangeRaw.split("~").map(s => s.trim());
-          minV = parts[0] || "";
-          maxV = parts[1] || "";
-        } else if (rangeRaw) {
-          minV = rangeRaw;
-          maxV = rangeRaw;
-        }
-        const devs = (out.supported_devices || "")
-          .split(",")
-          .map(s => s.trim().toLowerCase())
-          .filter(Boolean);
-        return {
-          version: out.ver_of_app || "",
-          supported_yuriui: rangeRaw,
-          min_yuriui: minV,
-          max_yuriui: maxV,
-          supported_devices: devs
-        };
-      }
-
-      async function extractManifestFromYpkg(url) {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const buf = await res.arrayBuffer();
-        const view = new DataView(buf);
-        const bytes = new Uint8Array(buf);
-        let eocd = -1;
-        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-        }
-        if (eocd === -1) return null;
-        const cdOffset = view.getUint32(eocd + 16, true);
-        const totalEntries = view.getUint16(eocd + 10, true);
-        const dec = new TextDecoder("utf-8");
-        let ptr = cdOffset;
-        for (let i = 0; i < totalEntries; i++) {
-          if (view.getUint32(ptr, true) !== 0x02014b50) break;
-          const method = view.getUint16(ptr + 10, true);
-          const compSize = view.getUint32(ptr + 20, true);
-          const nameLen = view.getUint16(ptr + 28, true);
-          const extraLen = view.getUint16(ptr + 30, true);
-          const commentLen = view.getUint16(ptr + 32, true);
-          const lfhOffset = view.getUint32(ptr + 42, true);
-          const fname = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-          if (fname === "manifest.ini" || fname.endsWith("/manifest.ini")) {
-            const lfhNameLen = view.getUint16(lfhOffset + 26, true);
-            const lfhExtraLen = view.getUint16(lfhOffset + 28, true);
-            const dataStart = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
-            const compData = bytes.subarray(dataStart, dataStart + compSize);
-            if (method === 0) {
-              return parseManifestIni(dec.decode(compData));
-            } else if (method === 8 && typeof DecompressionStream !== "undefined") {
-              const ds = new DecompressionStream("deflate-raw");
-              const stream = new Blob([compData]).stream().pipeThrough(ds);
-              const text = await new Response(stream).text();
-              return parseManifestIni(text);
-            }
-          }
-          ptr += 46 + nameLen + extraLen + commentLen;
-        }
-        return null;
-      }
-
-      async function fetchLatestYuriUIVersion() {
-        const badgeText = $("yuriui-live-text");
-        try {
-          const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/main.py?t=" + Date.now());
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const text = await res.text();
-          const m = text.match(/YURIUI_VERSION\s*=\s*["']([^"']+)["']/);
-          if (m && m[1]) {
-            state.latestYuriUI = m[1].trim();
-            if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
-            const sel = $("store-os-filter");
-            if (sel && !Array.from(sel.options).some(o => o.value === state.latestYuriUI)) {
-              const opt = document.createElement("option");
-              opt.value = state.latestYuriUI;
-              opt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
-              sel.insertBefore(opt, sel.options[1] || null);
-            } else if (sel) {
-              const matchOpt = Array.from(sel.options).find(o => o.value === state.latestYuriUI);
-              if (matchOpt) matchOpt.textContent = `YuriUI ${state.latestYuriUI} (Latest)`;
-            }
-            renderStore();
-            return;
-          }
-        } catch (e) {}
-        try {
-          const r2 = await fetch("https://api.github.com/repos/Igor12joke/YuriUI-Repo/tags?per_page=1");
-          if (r2.ok) {
-            const tags = await r2.json();
-            if (Array.isArray(tags) && tags[0] && tags[0].name) {
-              state.latestYuriUI = tags[0].name.replace(/^v/i, "");
-              if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI} (latest)`;
-              renderStore();
-              return;
-            }
-          }
-        } catch (e) {}
-        if (badgeText) badgeText.textContent = `YuriUI v${state.latestYuriUI || "26.3"}`;
-      }
-
-      async function scanAllPackageManifests() {
-        const hint = $("store-compat-hint");
-        if (hint) hint.textContent = "scanning .ypkg...";
-        let updated = 0;
-        const cache = (() => {
-          try { return JSON.parse(localStorage.getItem("yurios_manifest_cache") || "{}"); } catch (e) { return {}; }
-        })();
-        for (let i = 0; i < state.apps.length; i++) {
-          const app = state.apps[i];
-          if (!app.ypkg_url || app.ypkg_url === "#") continue;
-          const cacheKey = app.ypkg_url + "@" + (app.version || "");
-          try {
-            let meta = cache[cacheKey];
-            if (!meta) {
-              meta = await extractManifestFromYpkg(app.ypkg_url);
-              if (meta) cache[cacheKey] = meta;
-            }
-            if (meta && (meta.supported_yuriui || meta.supported_devices.length)) {
-              state.apps[i] = {
-                ...app,
-                version: meta.version || app.version,
-                supported_yuriui: meta.supported_yuriui || app.supported_yuriui,
-                min_yuriui: meta.min_yuriui || app.min_yuriui,
-                max_yuriui: meta.max_yuriui || app.max_yuriui,
-                supported_devices: meta.supported_devices.length ? meta.supported_devices : app.supported_devices
-              };
-              updated++;
-            }
-          } catch (e) {}
-        }
-        try { localStorage.setItem("yurios_manifest_cache", JSON.stringify(cache)); } catch (e) {}
-        if (hint) hint.textContent = `manifests: ${updated}/${state.apps.length}`;
-        renderStore();
-      }
-
       async function syncStoreFromGitHub() {
         try {
           const res = await fetch("https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store.json?t=" + Date.now());
@@ -1603,8 +1270,6 @@ class YuriApp(QWidget):
             state.apps = data;
             renderStore();
             showToast("synced (" + data.length + ")");
-            const needsScan = data.some(a => !a.supported_yuriui && !a.min_yuriui);
-            if (needsScan) scanAllPackageManifests();
           }
         } catch (e) {
           showToast("offline catalog");
@@ -1615,10 +1280,6 @@ class YuriApp(QWidget):
       $("cta-preview").addEventListener("click", () => switchTab("preview"));
       $("cta-maker").addEventListener("click", () => switchTab("maker"));
       $("cta-guides").addEventListener("click", () => switchTab("guides"));
-      if ($("store-os-filter")) $("store-os-filter").addEventListener("change", renderStore);
-      if ($("store-device-filter")) $("store-device-filter").addEventListener("change", renderStore);
-      if ($("btn-scan-manifests")) $("btn-scan-manifests").addEventListener("click", scanAllPackageManifests);
-      fetchLatestYuriUIVersion();
       document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
         state.lang = b.dataset.lang;
         try { localStorage.setItem("yurios_site_lang", state.lang); } catch (e) {}
@@ -1677,15 +1338,35 @@ class YuriApp(QWidget):
       updateProtoClock();
       setInterval(updateProtoClock, 15000);
 
+      let _idManual = false;
+      $("app-key").addEventListener("input", () => { _idManual = true; });
+      $("app-name").addEventListener("input", () => {
+        if (!_idManual) {
+          const sl = $("app-name").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
+          $("app-key").value = sl;
+        }
+      });
+
       $("btn-download-ypkg").addEventListener("click", () => {
         const name = $("app-name").value.trim() || "YuriApp";
-        const slug = ($("app-key").value.trim() || "yuri_app").replace(/[^a-zA-Z0-9_-]/g, "_");
-        const entryFile = $("app-type").value === "html" ? "index.html" : "main.py";
+        const slug = ($("app-key").value.trim() || name).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
+        $("app-key").value = slug;
+        const ver = $("app-ver").value.trim() || "1.0.0";
+        const minVer = ($("app-minver") && $("app-minver").value.trim()) || "26.3";
+        const devs = Array.from(document.querySelectorAll(".dev-chk:checked")).map(c => c.value);
+        const devStr = devs.length ? devs.join(", ") : "tablet, pc, mobile, handheld";
+        const manifest =
+          `package_id : ${slug}\n` +
+          `supported_devices : "${devStr}"\n` +
+          `ver_of_app : ${ver}\n` +
+          `supported_yuriui_versioms : ${minVer} ~ 26.3\n`;
         const svg = buildIconSvg($("app-icon-preset").value, $("app-color").value);
         const blob = createZipBlob([
-          ["name.txt", name],
-          ["icon.svg", svg],
-          [entryFile, $("app-code").value]
+          ["name.txt", name + "\n"],
+          ["manifest.ini", manifest],
+          ["runme.script", $("app-code").value],
+          ["Assests/icon.svg", svg],
+          ["Libs/__init__.py", "# App libraries\n"]
         ]);
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -1695,16 +1376,18 @@ class YuriApp(QWidget):
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(I18N[state.lang].ypkgDone);
+        showToast(I18N[state.lang === "uk" ? "uk" : "en"].ypkgDone);
       });
 
       $("btn-copy-store").addEventListener("click", () => {
-        const slug = ($("app-key").value.trim() || "yuri_app").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const slug = ($("app-key").value.trim() || "yuri_app").toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
         const snippet = JSON.stringify({
+          package_id: slug,
           name: $("app-name").value.trim() || "YuriApp",
-          desc: $("app-desc").value.trim() || "Custom YuriUI app",
+          desc: $("app-desc").value.trim() || "Custom YuriUI 26.3 app",
           ypkg_url: `https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/${slug}.ypkg`,
-          version: $("app-ver").value.trim() || "1.0.0"
+          version: $("app-ver").value.trim() || "1.0.0",
+          min_yuriui: ($("app-minver") && $("app-minver").value.trim()) || "26.3"
         }, null, 2);
         copyText(snippet);
       });
@@ -1742,33 +1425,6 @@ class YuriApp(QWidget):
       runPreview();
       syncStoreFromGitHub();
     })();
-  
-      /* === YURI_ANIM_CONFIG_26_3_START === */
-      window.YURI_ANIMATION_CONFIG = {
-        "time_allTmp": 0.31,
-        "valScaleApp": 90,
-        "valScaleWallpaper": 128,
-        "cubic_ratioParam": "cubic-bezier(0.00,0.75,1.00,1.00)",
-        "cubic_allParam": "cubic-bezier(0.00,0.48,1.00,1.00)",
-        "timeHidingIconAppTmp": 0.3,
-        "delayHidingIconAppTmp": 0,
-        "positionIconOpening": "top",
-        "sizeIconOpening": "100%",
-        "valTimeTransform": 0.4,
-        "valDampingTransform": 0,
-        "timeScale": 0.4,
-        "valDampingScale": 0,
-        "valEasing": 0,
-        "timeShowingIconAppTmp": 0.31,
-        "delayShowingIconAppTmp": 0.17,
-        "sensitivityNavBarValue": 0.11,
-        "maxDragNavValue": 100.0,
-        "easingForUnlockAnimation": 0.25,
-        "speedForUnlockAnimation": 0.6,
-        "animationGroupForUnlockAnimation": 1,
-        "animationForUnlockAnimation": 1
-};
-      /* === YURI_ANIM_CONFIG_26_3_END === */
-</script>
+  </script>
 </body>
 </html>
