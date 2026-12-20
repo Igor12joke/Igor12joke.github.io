@@ -540,6 +540,18 @@
               </div>
             </div>
 
+            <div id="banner-drop-box" class="panel-inset rounded-xl p-3 space-y-2 border border-dashed border-cyan-400/40">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="app-banner-input" class="text-xs font-semibold text-cyan-300">App Banner (800x730, required) *</label>
+                <span id="banner-status" class="font-mono text-[11px] text-amber-300">Missing banner</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="app-banner-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="text-xs text-zinc-300 file:mr-2 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-white/20" />
+                <button type="button" id="btn-fit-banner" class="hidden rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/25">Auto-fit 800x730</button>
+              </div>
+              <img id="app-banner-preview" alt="Banner preview 800x730" class="hidden w-full max-w-[260px] aspect-[800/730] rounded-lg object-cover border border-white/15" />
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-medium text-zinc-400" id="lbl-icon-color">Icon Accent:</span>
@@ -1313,16 +1325,55 @@ class YuriApp(QWidget):
         const localized = state.apps.map(localizeApp);
         const filtered = localized.filter(a => !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
         $("store-status").textContent = `${filtered.length} / ${state.apps.length} packages`;
+        const slugMap = {
+          "algebra": "algebra",
+          "bytesfree": "bytesfree",
+          "calendar": "calendar",
+          "camera": "camera",
+          "converter": "converter",
+          "fin. literacy": "fin_literacy",
+          "fin literacy": "fin_literacy",
+          "gallery": "gallery",
+          "2048 yp": "2048_yp",
+          "geometry": "geometry",
+          "music": "music",
+          "paint": "paint",
+          "password gen": "password_gen",
+          "pdf reader": "pdf_reader",
+          "physics": "physics",
+          "qemu": "qemu",
+          "recorder": "recorder",
+          "saiko no sutoka lite": "saiko_no_sutoka_lite",
+          "snake yp": "snake_yp",
+          "system monitor": "system_monitor",
+          "monitor": "system_monitor",
+          "tasks": "tasks",
+          "telegram": "telegram",
+          "terminal": "terminal",
+          "weather": "weather",
+          "yandere 3d": "yandere_3d",
+          "yp catcher": "yp_catcher"
+        };
+        const getBannerUrl = (app) => {
+          if (app.banner) return app.banner;
+          const k = String(app.name || "").trim().toLowerCase();
+          if (slugMap[k]) return `assets/banners/${slugMap[k]}.svg`;
+          const fb = k.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+          return `assets/banners/${fb}.svg`;
+        };
         $("store-grid").innerHTML = filtered.map(a => `
-          <div class="panel rounded-lg p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold text-white">${a.name}</h3>
-                <span class="rounded border border-[#2a303c] bg-[#161a22] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">v${a.version}</span>
-              </div>
-              <p class="text-xs text-zinc-400">${a.desc}</p>
+          <div class="panel rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div class="relative aspect-[800/730] w-full overflow-hidden bg-slate-900/70">
+              <img src="${getBannerUrl(a)}" alt="${a.name} preview" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute right-2.5 top-2.5 rounded-full border border-white/20 bg-slate-950/70 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-200 backdrop-blur-md">v${a.version}</span>
             </div>
-            <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white hover:text-zinc-950">${t.downloadBtn}</a>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div class="space-y-1">
+                <h3 class="text-sm font-bold text-white">${a.name}</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">${a.desc}</p>
+              </div>
+              <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-glass inline-flex items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold">${t.downloadBtn}</a>
+            </div>
           </div>
         `).join("");
       }
@@ -1489,6 +1540,68 @@ class YuriApp(QWidget):
         }
       });
 
+      let _bannerBytes = null;
+      let _bannerExt = "png";
+      let _bannerValid = false;
+      let _bannerRawImg = null;
+      const _updateBannerUI = (msg, ok, showFit = false) => {
+        if ($("banner-status")) {
+          $("banner-status").textContent = msg;
+          $("banner-status").className = ok ? "font-mono text-[11px] text-emerald-300" : "font-mono text-[11px] text-amber-300";
+        }
+        if ($("btn-fit-banner")) $("btn-fit-banner").classList.toggle("hidden", !showFit);
+      };
+      if ($("app-banner-input")) {
+        $("app-banner-input").addEventListener("change", (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const url = reader.result;
+            const img = new Image();
+            img.onload = () => {
+              _bannerRawImg = img;
+              $("app-banner-preview").src = url;
+              $("app-banner-preview").classList.remove("hidden");
+              _bannerExt = (f.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+              f.arrayBuffer().then(buf => { _bannerBytes = new Uint8Array(buf); });
+              if (img.naturalWidth === 800 && img.naturalHeight === 730) {
+                _bannerValid = true;
+                _updateBannerUI("OK: 800x730", true, false);
+              } else {
+                _bannerValid = false;
+                _updateBannerUI(`${img.naturalWidth}x${img.naturalHeight} (need 800x730)`, false, true);
+              }
+            };
+            img.src = url;
+          };
+          reader.readAsDataURL(f);
+        });
+      }
+      if ($("btn-fit-banner")) {
+        $("btn-fit-banner").addEventListener("click", () => {
+          if (!_bannerRawImg) return;
+          const cv = document.createElement("canvas");
+          cv.width = 800; cv.height = 730;
+          const ctx = cv.getContext("2d");
+          const scale = Math.max(800 / _bannerRawImg.naturalWidth, 730 / _bannerRawImg.naturalHeight);
+          const sw = _bannerRawImg.naturalWidth * scale;
+          const sh = _bannerRawImg.naturalHeight * scale;
+          ctx.drawImage(_bannerRawImg, (800 - sw) / 2, (730 - sh) / 2, sw, sh);
+          cv.toBlob(blob => {
+            if (!blob) return;
+            blob.arrayBuffer().then(buf => {
+              _bannerBytes = new Uint8Array(buf);
+              _bannerExt = "png";
+              _bannerValid = true;
+              $("app-banner-preview").src = cv.toDataURL("image/png");
+              _updateBannerUI("OK: 800x730 (fitted)", true, false);
+              showToast("Banner fitted to 800x730");
+            });
+          }, "image/png");
+        });
+      }
+
       $("btn-download-ypkg").addEventListener("click", () => {
         const name = $("app-name").value.trim() || "YuriApp";
         const slug = ($("app-key").value.trim() || name).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
@@ -1502,12 +1615,18 @@ class YuriApp(QWidget):
           `supported_devices : "${devStr}"\n` +
           `ver_of_app : ${ver}\n` +
           `supported_yuriui_versioms : ${minVer} ~ 26.3\n`;
+        if (!_bannerValid || !_bannerBytes) {
+          showToast("Upload a 800x730 app banner first!");
+          if ($("banner-drop-box")) $("banner-drop-box").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         const svg = buildIconSvg($("app-icon-preset").value, $("app-color").value);
         const blob = createZipBlob([
           ["name.txt", name + "\n"],
           ["manifest.ini", manifest],
           ["runme.script", $("app-code").value],
           ["Assests/icon.svg", svg],
+          [`Assests/banner.${_bannerExt}`, _bannerBytes],
           ["Libs/__init__.py", "# App libraries\n"]
         ]);
         const url = URL.createObjectURL(blob);

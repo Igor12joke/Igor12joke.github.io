@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 730" width="800" height="730" fill="none">
+  <defs>
+    <linearGradient id="g_qemu" x1="0" y1="0" x2="800" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="r_qemu" cx="0.75" cy="0.2" r="0.65">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="730" fill="url(#g_qemu)"/>
+  <rect width="800" height="730" fill="url(#r_qemu)"/>
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="2">
+    <path d="M0 146H800M0 292H800M0 438H800M0 584H800"/>
+    <path d="M160 0V730M320 0V730M480 0V730M640 0V730"/>
+  </g>
+  <rect x="190" y="195" width="420" height="250" rx="22" fill="#030712" stroke="#fb923c" stroke-width="6"/><rect x="220" y="230" width="360" height="180" rx="10" fill="rgba(249,115,22,0.14)"/><text x="242" y="280" fill="#fdba74" font-family="monospace" font-size="22">$ qemu-system-x86_64</text><text x="242" y="318" fill="#86efac" font-family="monospace" font-size="20">VNC :5900  READY</text><text x="242" y="356" fill="#94a3b8" font-family="monospace" font-size="18">ARM64 / x86_64 KVM</text>
+  <rect x="44" y="54" width="220" height="44" rx="22" fill="rgba(0,0,0,0.42)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="154" y="83" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="18" font-weight="700">VIRTUALIZATION</text>
+  <rect x="0" y="575" width="800" height="155" fill="rgba(6,9,17,0.72)"/>
+  <text x="48" y="652" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="800">QEMU</text>
+  <text x="48" y="694" fill="rgba(226,232,240,0.82)" font-family="monospace" font-size="22">YuriUI v26.3  ·  .ypkg</text>
+</svg>

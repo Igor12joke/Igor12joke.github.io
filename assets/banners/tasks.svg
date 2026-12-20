@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 730" width="800" height="730" fill="none">
+  <defs>
+    <linearGradient id="g_tasks" x1="0" y1="0" x2="800" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="r_tasks" cx="0.75" cy="0.2" r="0.65">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="730" fill="url(#g_tasks)"/>
+  <rect width="800" height="730" fill="url(#r_tasks)"/>
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="2">
+    <path d="M0 146H800M0 292H800M0 438H800M0 584H800"/>
+    <path d="M160 0V730M320 0V730M480 0V730M640 0V730"/>
+  </g>
+  <rect x="235" y="190" width="330" height="270" rx="26" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.3)" stroke-width="4"/><path d="M285 275l22 22 42-46M285 350l22 22 42-46" fill="none" stroke="#38e2c7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="375" y="270" width="150" height="16" rx="8" fill="#fff"/><rect x="375" y="345" width="125" height="16" rx="8" fill="#bae6fd"/>
+  <rect x="44" y="54" width="220" height="44" rx="22" fill="rgba(0,0,0,0.42)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="154" y="83" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="18" font-weight="700">PRODUCTIVITY +2 YP</text>
+  <rect x="0" y="575" width="800" height="155" fill="rgba(6,9,17,0.72)"/>
+  <text x="48" y="652" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="800">Tasks</text>
+  <text x="48" y="694" fill="rgba(226,232,240,0.82)" font-family="monospace" font-size="22">YuriUI v26.3  ·  .ypkg</text>
+</svg>
