@@ -1,59 +1,131 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YuriOS — ARM64 OS, YuriUI &amp; BytesFree</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
     :root {
       color-scheme: dark;
+      --accent-a: #4c66f5;
+      --accent-b: #38e2c7;
+      --accent-c: #a855f7;
+      --glass-bg: rgba(15, 20, 34, 0.72);
+      --glass-bg-hover: rgba(20, 27, 46, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-border-strong: rgba(56, 226, 199, 0.34);
     }
+    * { box-sizing: border-box; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #0b0d10;
-      color: #e5e7eb;
+      background-color: #070a12;
+      background-image:
+        radial-gradient(ellipse 68% 48% at 14% 8%, rgba(76, 102, 245, 0.24), transparent 62%),
+        radial-gradient(ellipse 56% 44% at 86% 12%, rgba(56, 226, 199, 0.18), transparent 60%),
+        radial-gradient(ellipse 58% 48% at 52% 96%, rgba(168, 85, 247, 0.14), transparent 65%);
+      background-attachment: fixed;
+      color: #f1f5f9;
       min-height: 100vh;
     }
+    header {
+      background: rgba(8, 11, 20, 0.78) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    }
     .panel {
-      background-color: #11141a;
-      border: 1px solid #222732;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+        0 18px 46px -22px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+    #features-grid > div:hover,
+    #store-grid > div:hover {
+      border-color: var(--glass-border-strong) !important;
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
     }
     .panel-inset {
-      background-color: #090b0e;
-      border: 1px solid #1d222b;
+      background: rgba(6, 9, 17, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .panel-inset:focus {
+      border-color: rgba(56, 226, 199, 0.55) !important;
+      box-shadow: 0 0 0 3px rgba(56, 226, 199, 0.14);
+    }
+    .brand-orb {
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      box-shadow: 0 6px 20px -6px rgba(56, 226, 199, 0.65);
+    }
+    .btn-primary-glass {
+      background: linear-gradient(135deg, var(--accent-a), #22c5c5);
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px -10px rgba(56, 226, 199, 0.65);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary-glass:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -10px rgba(76, 102, 245, 0.75);
+    }
+    .hero-glow {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(520px circle at 88% 12%, rgba(56, 226, 199, 0.14), transparent 55%),
+                  radial-gradient(480px circle at 8% 85%, rgba(76, 102, 245, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(10px);
     }
     .tab-btn {
-      color: #9ca3af;
+      color: #94a3b8;
       border-bottom: 2px solid transparent;
+      position: relative;
     }
     .tab-btn:hover {
-      color: #f3f4f6;
+      color: #f8fafc;
     }
     .tab-btn.active {
       color: #ffffff;
-      border-bottom-color: #e5e7eb;
+      border-bottom-color: var(--accent-b);
+      text-shadow: 0 0 18px rgba(56, 226, 199, 0.45);
     }
     .subtab-btn {
-      color: #9ca3af;
+      color: #94a3b8;
       background-color: transparent;
-      border: 1px solid #222732;
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
     .subtab-btn:hover {
-      color: #f3f4f6;
-      border-color: #374151;
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.24);
     }
     .subtab-btn.active {
-      color: #0b0d10;
-      background-color: #e5e7eb;
-      border-color: #e5e7eb;
+      color: #071018;
+      background: linear-gradient(135deg, #e2f9f5, #c7d2fe);
+      border-color: transparent;
+      font-weight: 600;
     }
     .lang-btn {
-      color: #9ca3af;
+      color: #94a3b8;
     }
     .lang-btn.active {
-      background-color: #222732;
+      background: linear-gradient(135deg, rgba(76, 102, 245, 0.45), rgba(56, 226, 199, 0.35));
       color: #ffffff;
       font-weight: 600;
     }
@@ -67,7 +139,7 @@
   <header class="sticky top-0 z-40 border-b border-[#222732] bg-[#0b0d10]/95 backdrop-blur-sm">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
       <div class="flex items-center gap-3 py-3">
-        <div class="flex h-8 w-8 items-center justify-center rounded-md border border-[#2d3340] bg-[#161a22] text-xs font-bold tracking-tight text-white">
+        <div class="brand-orb flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold tracking-tight text-white">
           YU
         </div>
         <div class="leading-tight">
@@ -88,8 +160,8 @@
       </nav>
 
       <div class="flex items-center rounded-md border border-[#222732] bg-[#11141a] p-0.5">
-        <button type="button" data-lang="uk" class="lang-btn active rounded px-2 py-1 text-[11px] transition">UK</button>
-        <button type="button" data-lang="en" class="lang-btn rounded px-2 py-1 text-[11px] transition">EN</button>
+        <button type="button" data-lang="en" class="lang-btn active rounded px-2 py-1 text-[11px] transition">EN</button>
+        <button type="button" data-lang="uk" class="lang-btn rounded px-2 py-1 text-[11px] transition">UK</button>
       </div>
     </div>
   </header>
@@ -97,8 +169,8 @@
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel space-y-8">
-      <div class="panel rounded-xl p-6 sm:p-8">
-        <div class="max-w-3xl space-y-4">
+      <div class="panel hero-glow rounded-2xl p-6 sm:p-10">
+        <div class="relative z-10 max-w-3xl space-y-4">
           <div id="hero-badge" class="inline-block rounded border border-[#2a303c] bg-[#161a22] px-2.5 py-1 font-mono text-xs text-zinc-400">
             aarch64 · Arch Linux ARM · PyQt6
           </div>
@@ -109,7 +181,7 @@
             Завантажується безпосередньо в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-2">
-            <button type="button" id="cta-preview" class="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+            <button type="button" id="cta-preview" class="btn-primary-glass rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold">
               Visual Preview
             </button>
             <button type="button" id="cta-maker" class="rounded-md border border-[#2d3340] bg-[#161a22] px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-200 transition hover:bg-[#1e232e]">
@@ -128,6 +200,25 @@
               github/bytesfree-go
             </a>
           </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="stat-pill rounded-xl px-4 py-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-300">YuriUI Shell</div>
+          <div class="mt-0.5 text-base font-bold text-white">v26.3</div>
+        </div>
+        <div class="stat-pill rounded-xl px-4 py-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-300">Animations</div>
+          <div class="mt-0.5 text-base font-bold text-white">OriginOS Engine</div>
+        </div>
+        <div class="stat-pill rounded-xl px-4 py-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300">Localization</div>
+          <div class="mt-0.5 text-base font-bold text-white">EN Core + Packs</div>
+        </div>
+        <div class="stat-pill rounded-xl px-4 py-3">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-purple-300">Package Format</div>
+          <div class="mt-0.5 text-base font-bold text-white">.ypkg 26.3</div>
         </div>
       </div>
 
@@ -367,7 +458,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btn-run-preview" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1f2430]">Run Preview</button>
-          <button type="button" id="btn-download-ypkg" class="rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200">Download .ypkg</button>
+          <button type="button" id="btn-download-ypkg" class="btn-primary-glass rounded-lg px-4 py-2 text-xs font-semibold">Download .ypkg</button>
           <button type="button" id="btn-copy-store" class="rounded-md border border-[#222732] px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">Copy store.json</button>
         </div>
       </div>
@@ -503,6 +594,22 @@
       <div id="guides-content" class="space-y-3"></div>
     </section>
   </main>
+
+  <footer class="mt-10 border-t border-white/10 bg-[#070a12]/60 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-400 sm:px-6">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-white">YuriOS &amp; YuriUI v26.3</span>
+        <span class="text-slate-600">|</span>
+        <span>Liquid Glass · ARM64 &amp; PC Edition</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <a href="https://github.com/Igor12joke/YuriOS" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">YuriOS</a>
+        <a href="https://github.com/Igor12joke/YuriUI-Repo" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">YuriUI-Repo</a>
+        <a href="https://github.com/Igor12joke/bytesfree-go" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">bytesfree-go</a>
+      </div>
+    </div>
+  </footer>
+
 
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 rounded-md border border-[#2d3340] bg-[#161a22] px-3.5 py-2 font-mono text-xs text-zinc-200 shadow-lg transition-all duration-200"></div>
 
