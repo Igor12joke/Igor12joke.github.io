@@ -524,10 +524,14 @@
               <input id="app-desc" type="text" value="Minimal YuriUI 26.3 app with YP wallet bridge" class="panel-inset w-full rounded-md px-3 py-2 text-sm text-white focus:border-zinc-500 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-minver">Min YuriUI Version</label>
                 <input id="app-minver" type="text" value="26.3" class="panel-inset w-full rounded-md px-3 py-2 font-mono text-sm text-white focus:border-zinc-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1" id="lbl-app-price">Price (YP, 0 = Free)</label>
+                <input id="app-price" type="number" min="0" step="1" value="0" class="panel-inset w-full rounded-md px-3 py-2 font-mono text-sm text-white focus:border-zinc-500 focus:outline-none" />
               </div>
               <div>
                 <span class="block text-xs font-medium text-zinc-400 mb-1">supported_devices</span>
@@ -799,11 +803,18 @@
         const nameKey = STORE_NAME_ALIASES[String(app.name || "").trim().toLowerCase()];
         const key = (STORE_I18N[slug] ? slug : nameKey) || "";
         const tr = STORE_I18N[key] && STORE_I18N[key][state.lang];
+        const rawPrice = app.price_yp != null ? Number(app.price_yp) : (app.price != null ? Number(app.price) : 0);
+        let priceYp = Number.isFinite(rawPrice) && rawPrice > 0 ? Math.floor(rawPrice) : 0;
+        const nLow = String(app.name || "").toLowerCase();
+        if (priceYp <= 0 && nLow.includes("saiko") && nLow.includes("sutoka")) {
+          priceYp = 550;
+        }
         return {
           name: tr ? tr[0] : (app.name || ""),
           desc: tr ? tr[1] : (app.desc || ""),
           version: app.version || "1.0.0",
-          ypkg_url: app.ypkg_url || "#"
+          ypkg_url: priceYp > 0 ? "" : (app.ypkg_url || "#"),
+          price_yp: priceYp
         };
       }
 
@@ -1361,10 +1372,12 @@ class YuriApp(QWidget):
           const fb = k.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
           return `assets/banners/${fb}.svg`;
         };
+        const inOsLabel = state.lang === "uk" ? "Лише в YuriStore" : "In-OS Store Only";
         $("store-grid").innerHTML = filtered.map(a => `
           <div class="panel rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div class="relative aspect-[800/730] w-full overflow-hidden bg-slate-900/70">
               <img src="${getBannerUrl(a)}" alt="${a.name} preview" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              ${a.price_yp > 0 ? `<span class="absolute left-2.5 top-2.5 rounded-full border border-amber-300/40 bg-amber-500/25 px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-200 backdrop-blur-md">${a.price_yp} YP</span>` : ""}
               <span class="absolute right-2.5 top-2.5 rounded-full border border-white/20 bg-slate-950/70 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-200 backdrop-blur-md">v${a.version}</span>
             </div>
             <div class="p-4 flex flex-col flex-1 justify-between gap-3">
@@ -1372,7 +1385,10 @@ class YuriApp(QWidget):
                 <h3 class="text-sm font-bold text-white">${a.name}</h3>
                 <p class="text-xs text-slate-400 leading-relaxed">${a.desc}</p>
               </div>
-              <a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-glass inline-flex items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold">${t.downloadBtn}</a>
+              ${a.price_yp > 0
+                ? `<div class="inline-flex items-center justify-center rounded-xl border border-amber-400/35 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 cursor-not-allowed select-none">${a.price_yp} YP - ${inOsLabel}</div>`
+                : `<a href="${a.ypkg_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-glass inline-flex items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold">${t.downloadBtn}</a>`
+              }
             </div>
           </div>
         `).join("");
@@ -1602,26 +1618,92 @@ class YuriApp(QWidget):
         });
       }
 
-      $("btn-download-ypkg").addEventListener("click", () => {
+      const YPKG_ENC_PASSWORD = "YPKG800AENCC";
+      const YPKG_ENC_ITERATIONS = 200000;
+
+      async function ypkgEncryptBytes(zipBytes, password = YPKG_ENC_PASSWORD) {
+        const enc = new TextEncoder();
+        const magic = enc.encode("YPKGENC1");
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const nonce = crypto.getRandomValues(new Uint8Array(16));
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+        const derivedBuf = await crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt, iterations: YPKG_ENC_ITERATIONS, hash: "SHA-256" },
+          baseKey,
+          512
+        );
+        const derived = new Uint8Array(derivedBuf);
+        const encKey = derived.slice(0, 32);
+        const macKeyRaw = derived.slice(32, 64);
+
+        const header = new Uint8Array(45);
+        header.set(magic, 0);
+        header[8] = 1;
+        const hv = new DataView(header.buffer);
+        hv.setUint32(9, YPKG_ENC_ITERATIONS, false);
+        header.set(salt, 13);
+        header.set(nonce, 29);
+
+        const ciphertext = new Uint8Array(zipBytes.length);
+        const ctrBuf = new ArrayBuffer(8);
+        const ctrView = new DataView(ctrBuf);
+        const ctrBytes = new Uint8Array(ctrBuf);
+        let offset = 0;
+        let counter = 0n;
+        const blockIn = new Uint8Array(32 + 16 + 8);
+        blockIn.set(encKey, 0);
+        blockIn.set(nonce, 32);
+
+        while (offset < zipBytes.length) {
+          ctrView.setBigUint64(0, counter, false);
+          blockIn.set(ctrBytes, 48);
+          const ksBuf = await crypto.subtle.digest("SHA-256", blockIn);
+          const ks = new Uint8Array(ksBuf);
+          const lim = Math.min(32, zipBytes.length - offset);
+          for (let i = 0; i < lim; i++) {
+            ciphertext[offset + i] = zipBytes[offset + i] ^ ks[i];
+          }
+          offset += lim;
+          counter += 1n;
+        }
+
+        const hmacKey = await crypto.subtle.importKey("raw", macKeyRaw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        const macInput = new Uint8Array(header.length + ciphertext.length);
+        macInput.set(header, 0);
+        macInput.set(ciphertext, header.length);
+        const tagBuf = await crypto.subtle.sign("HMAC", hmacKey, macInput);
+        const tag = new Uint8Array(tagBuf);
+
+        const out = new Uint8Array(header.length + ciphertext.length + tag.length);
+        out.set(header, 0);
+        out.set(ciphertext, header.length);
+        out.set(tag, header.length + ciphertext.length);
+        return out;
+      }
+
+      $("btn-download-ypkg").addEventListener("click", async () => {
         const name = $("app-name").value.trim() || "YuriApp";
         const slug = ($("app-key").value.trim() || name).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
         $("app-key").value = slug;
         const ver = $("app-ver").value.trim() || "1.0.0";
         const minVer = ($("app-minver") && $("app-minver").value.trim()) || "26.3";
+        const priceYp = Math.max(0, parseInt(($("app-price") && $("app-price").value) || "0", 10) || 0);
         const devs = Array.from(document.querySelectorAll(".dev-chk:checked")).map(c => c.value);
         const devStr = devs.length ? devs.join(", ") : "tablet, pc, mobile, handheld";
         const manifest =
           `package_id : ${slug}\n` +
           `supported_devices : "${devStr}"\n` +
           `ver_of_app : ${ver}\n` +
-          `supported_yuriui_versioms : ${minVer} ~ 26.3\n`;
+          `price_yp : ${priceYp}\n` +
+          `supported_yuriui_versioms : ${minVer} ~ 26.3\n` +
+          `encryption : YPKGENC1\n`;
         if (!_bannerValid || !_bannerBytes) {
           showToast("Upload a 800x730 app banner first!");
           if ($("banner-drop-box")) $("banner-drop-box").scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
         const svg = buildIconSvg($("app-icon-preset").value, $("app-color").value);
-        const blob = createZipBlob([
+        const zipBlob = createZipBlob([
           ["name.txt", name + "\n"],
           ["manifest.ini", manifest],
           ["runme.script", $("app-code").value],
@@ -1629,7 +1711,10 @@ class YuriApp(QWidget):
           [`Assests/banner.${_bannerExt}`, _bannerBytes],
           ["Libs/__init__.py", "# App libraries\n"]
         ]);
-        const url = URL.createObjectURL(blob);
+        const zipBytes = new Uint8Array(await zipBlob.arrayBuffer());
+        const encBytes = await ypkgEncryptBytes(zipBytes, YPKG_ENC_PASSWORD);
+        const encBlob = new Blob([encBytes], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(encBlob);
         const a = document.createElement("a");
         a.href = url;
         a.download = `${slug}.ypkg`;
@@ -1637,17 +1722,19 @@ class YuriApp(QWidget):
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(I18N[state.lang === "uk" ? "uk" : "en"].ypkgDone);
+        showToast(I18N[state.lang === "uk" ? "uk" : "en"].ypkgDone + " (YPKGENC1)");
       });
 
       $("btn-copy-store").addEventListener("click", () => {
         const slug = ($("app-key").value.trim() || "yuri_app").toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "yuri_app";
+        const priceYp = Math.max(0, parseInt(($("app-price") && $("app-price").value) || "0", 10) || 0);
         const snippet = JSON.stringify({
           package_id: slug,
           name: $("app-name").value.trim() || "YuriApp",
           desc: $("app-desc").value.trim() || "Custom YuriUI 26.3 app",
           ypkg_url: `https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/${slug}.ypkg`,
           version: $("app-ver").value.trim() || "1.0.0",
+          price_yp: priceYp,
           min_yuriui: ($("app-minver") && $("app-minver").value.trim()) || "26.3"
         }, null, 2);
         copyText(snippet);
