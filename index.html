@@ -186,9 +186,7 @@
       </nav>
 
       <div class="flex items-center rounded-md border border-[#222732] bg-[#11141a] p-0.5">
-        <button type="button" data-lang="en" class="lang-btn active rounded px-2 py-1 text-[11px] transition">EN</button>
-        <button type="button" data-lang="uk" class="lang-btn rounded px-2 py-1 text-[11px] transition">UK</button>
-      </div>
+</div>
     </div>
   </header>
 
@@ -202,10 +200,10 @@
             aarch64 · Arch Linux ARM · PyQt6
           </div>
           <h1 id="hero-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
-            YuriOS &amp; YuriUI — мінімальна ARM64 система з оболонкою на PyQt6
+            YuriOS &amp; YuriUI - Minimal ARM64 system with PyQt6 shell
           </h1>
           <p id="hero-desc" class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Завантажується безпосередньо в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.
+            Boots straight into fullscreen YuriUI over Xorg and Openbox. Includes the .ypkg package manager (YuriStore), built-in YP economy, and encrypted paid packages.
           </p>
           <div class="flex flex-wrap gap-2.5 pt-2">
             <button type="button" id="cta-preview" class="btn-primary-glass rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold">
@@ -668,114 +666,83 @@
     (function () {
       const STORE_I18N = {
         yp_catcher: {
-          uk: ["YP Catcher", "Неонова аркада із заробітком YP"],
           en: ["YP Catcher", "Neon arcade game with YP rewards"]
         },
         bytesfree: {
-          uk: ["BytesFree", "Клієнт хмарного геймінгу з вбудованим Tailscale"],
           en: ["BytesFree", "Cloud gaming client with built-in Tailscale"]
         },
         telegram: {
-          uk: ["Telegram", "Нативний клієнт Telegram на PyQt6 (фото, відео, голос)"],
           en: ["Telegram", "Native PyQt6 Telegram client (photo, video, voice)"]
         },
         music: {
-          uk: ["Музика", "Аудіоплеєр із YFS/Music з фоновим відтворенням"],
           en: ["Music", "Audio player for YFS/Music with background playback"]
         },
         weather: {
-          uk: ["Weather", "Живий прогноз погоди на 3 дні з пошуком міста"],
           en: ["Weather", "Live 3-day weather forecast with city search"]
         },
         terminal: {
-          uk: ["Термінал", "Консоль YuriOS в ізольованій файловій системі YFS"],
           en: ["Terminal", "YuriOS console inside isolated YFS storage"]
         },
         paint: {
-          uk: ["Малювалка", "Полотно для малювання з пензлями та збереженням у PNG"],
           en: ["Paint", "Sketch canvas with brushes, palette, and PNG export"]
         },
         sysmon: {
-          uk: ["Монітор", "Живі графіки CPU, RAM, диска та аптайму"],
           en: ["System Monitor", "Live CPU, RAM, disk, and uptime charts"]
         },
         game2048: {
-          uk: ["2048 YP", "Аркада 2048 зі свайпами та нагородами YP"],
           en: ["2048 YP", "2048 swipe puzzle with YP wallet rewards"]
         },
         camera: {
-          uk: ["Camera", "Фотозйомка зі збереженням у YFS/Pictures"],
           en: ["Camera", "Photo capture saved directly to YFS/Pictures"]
         },
         recorder: {
-          uk: ["Диктофон", "Запис голосу з мікрофона та прослуховування"],
           en: ["Recorder", "Voice recording and playback from microphone"]
         },
         calendar: {
-          uk: ["Календар", "Місячний календар із локальними нотатками та подіями"],
           en: ["Calendar", "Monthly calendar with local notes and events"]
         },
         gallery: {
-          uk: ["Галерея", "Переглядач фотографій із YFS/Pictures"],
           en: ["Gallery", "Photo viewer for YFS/Pictures"]
         },
         algebra: {
-          uk: ["Algebra", "Формули, прогресії та розв'язувач квадратних рівнянь"],
           en: ["Algebra", "Formulas, progressions, and quadratic equation solver"]
         },
         geometry: {
-          uk: ["Геометрія", "Довідник площ, об'ємів та тригонометрії"],
           en: ["Geometry", "Areas, volumes, and trigonometry reference"]
         },
         physics: {
-          uk: ["Фізика", "Механіка, оптика та електрика з калькулятором"],
           en: ["Physics", "Mechanics, optics, and electricity calculator"]
         },
         finlit: {
-          uk: ["Фін. Грамотність", "Бюджет, складний відсоток та фінансові цілі"],
           en: ["Fin. Literacy", "Budgeting, compound interest, and savings goals"]
         },
         pdf_reader: {
-          uk: ["PDF Рідер", "Перегляд PDF-документів із YFS"],
           en: ["PDF Reader", "View PDF documents from YFS"]
         },
         converter: {
-          uk: ["Конвертер", "Конвертер довжини, ваги, температури, даних і швидкості"],
           en: ["Converter", "Length, weight, temperature, data, and speed converter"]
         },
         tasks: {
-          uk: ["Завдання", "Список справ із прогресом і бонусом +2 YP за завдання"],
           en: ["Tasks", "To-do list with progress tracking and +2 YP per task"]
         },
         snake: {
-          uk: ["Змійка YP", "Класична змійка з рекордами та бонусом +5 YP"],
           en: ["Snake YP", "Classic snake game with high scores and +5 YP reward"]
         },
         passwords: {
-          uk: ["Паролі", "Генератор надійних паролів із налаштуванням довжини"],
           en: ["Passwords", "Strong password generator with custom length"]
         },
         yandere3d: {
-          uk: ["Yandere 3D", "2-поверхова школа в 3D (поворот 90°), кабінети, сходи, ліхтарик і +15 YP"],
           en: ["Yandere 3D", "2-floor 3D school (90-deg turns), classrooms, stairs, flashlight, and +15 YP"]
         },
         qemu: {
-          uk: ["QEMU", "Headless QEMU віртуальна машина (x86_64 / ARM64) з VNC-екраном, тачпадом і клавіатурою"],
           en: ["QEMU", "Headless QEMU virtual machine (x86_64 / ARM64) with VNC display, touchpad, and keyboard"]
         }
       };
 
       const STORE_NAME_ALIASES = {
-        "конвертер": "converter",
         "converter": "converter",
-        "задачи": "tasks",
-        "завдання": "tasks",
         "tasks": "tasks",
-        "змейка yp": "snake",
-        "змійка yp": "snake",
         "snake yp": "snake",
-        "пароли": "passwords",
-        "паролі": "passwords",
         "passwords": "passwords",
         "yandere 3d": "yandere3d",
         "qemu": "qemu"
@@ -819,67 +786,27 @@
       }
 
       const DEFAULT_STORE_APPS = [
-        { name: "YP Catcher", desc: "Неоновая аркада с заработком YP", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
+        { name: "YP Catcher", desc: "Neon arcade game with YP rewards", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/yp_catcher.ypkg", version: "1.1.0" },
         { name: "BytesFree", desc: "Cloud gaming client with built-in Tailscale", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/bytesfree.ypkg", version: "1.2.0" },
         { name: "Telegram", desc: "Native Telegram client on PyQt6 (photos, video, voice)", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/telegram.ypkg", version: "1.0.0" },
         { name: "Music", desc: "Audio player from YFS/Music with background playback", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/music.ypkg", version: "1.1.0" },
         { name: "Weather", desc: "Live 3-day weather forecast with city search", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/weather.ypkg", version: "1.0.0" },
-        { name: "Терминал", desc: "Консоль YuriOS в изолированной файловой системе YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/terminal.ypkg", version: "1.1.0" },
-        { name: "Рисовалка", desc: "Скетч-холст с кистями, палитрой и сохранением в PNG", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/paint.ypkg", version: "1.0.0" },
+        { name: "Terminal", desc: "YuriOS console inside isolated YFS storage", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/terminal.ypkg", version: "1.1.0" },
+        { name: "Paint", desc: "Sketch canvas with brushes, palette, and PNG export", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/paint.ypkg", version: "1.0.0" },
         { name: "Monitor", desc: "Live CPU, RAM, disk, and uptime charts", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/sysmon.ypkg", version: "1.0.0" },
         { name: "2048 YP", desc: "2048 arcade with swipes and YP wallet rewards", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/game2048.ypkg", version: "1.0.0" },
         { name: "Camera", desc: "Photo capture saved to YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/camera.ypkg", version: "1.2.0" },
-        { name: "Диктофон", desc: "Запись голоса с микрофона и прослушивание", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/recorder.ypkg", version: "1.0.0" },
+        { name: "Recorder", desc: "Voice recording and playback from microphone", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/recorder.ypkg", version: "1.0.0" },
         { name: "Calendar", desc: "Monthly calendar with local notes and events", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/calendar.ypkg", version: "1.0.0" },
-        { name: "Галерея", desc: "Просмотрщик фотографий из YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/gallery.ypkg", version: "1.0.0" },
+        { name: "Gallery", desc: "Photo viewer for YFS/Pictures", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/gallery.ypkg", version: "1.0.0" },
         { name: "Algebra", desc: "Formulas, progressions, and quadratic solver", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/algebra.ypkg", version: "1.0.0" },
         { name: "Geometry", desc: "Reference for areas, volumes, and trigonometry", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/geometry.ypkg", version: "1.0.0" },
         { name: "Physics", desc: "Mechanics, optics, and electricity with calculator", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/physics.ypkg", version: "1.0.0" },
         { name: "Financial Literacy", desc: "Budgeting, compound interest, and savings goals", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/finlit.ypkg", version: "1.0.0" },
-        { name: "PDF Ридер", desc: "Просмотр PDF-документов из YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/pdf_reader.ypkg", version: "1.0.0" }
+        { name: "PDF Reader", desc: "View PDF documents from YFS", ypkg_url: "https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/pdf_reader.ypkg", version: "1.0.0" }
       ];
 
       const I18N = {
-        uk: {
-          hdrSub: "Arch Linux ARM64 + YuriUI",
-          nav: { overview: "Огляд", preview: "Visual Preview", maker: "App Maker", store: "Програми", guides: "Гайди" },
-          heroBadge: "aarch64 · Arch Linux ARM · PyQt6",
-          heroTitle: "YuriOS & YuriUI — мінімальна ARM64 система з оболонкою на PyQt6",
-          heroDesc: "Завантажується напряму в повноекранний YuriUI поверх Xorg та Openbox. Включає менеджер пакетів .ypkg (YuriStore), ізольовану ФС YFS, локальний гаманець YP, OTA-оновлення та хмарний стрімінг BytesFree.",
-          ctaMaker: "App Maker",
-          ctaGuides: "Гайди та CLI",
-          features: [
-            ["Прямий старт без GRUB", "Приховане меню завантажувача (timeout=0) та тихий запуск у систему."],
-            ["Plymouth Splash", "Конвертує будь-який *.png або *.jpg із кореня чи assets/ у заставку initramfs."],
-            ["Повноекранний YuriUI v4.1.2", "Визначає /etc/yurios-release, YURIOS=1 або --yurios і займає весь екран."],
-            ["QEMU virgl 3D", "Підтримка virtio-gpu-gl-pci та SDL2 GL для плавної роботи під Wayland / Hyprland."],
-            ["BytesFree-Go сервер", "Відкритий Go-бекенд для хмарного геймінгу (:8080 API, :1488 Hyprland стрім)."],
-            ["App Maker у браузері", "Редактор HTML5/PyQt6 програм із тестом YP API та експортом готового .ypkg."]
-          ],
-          makerTitle: "App Maker (.ypkg)",
-          makerSub: "Створи HTML5 або PyQt6 пакет, протестуй YP postMessage API та експортуй .ypkg.",
-          runPreview: "Запустити прев'ю",
-          dlYpkg: "Скачати .ypkg",
-          copyStore: "Копіювати store.json",
-          lblName: "Назва",
-          lblKey: "ID пакету",
-          lblVer: "Версія",
-          lblType: "Тип",
-          lblDesc: "Опис",
-          lblColor: "Колір іконки:",
-          lblCode: "Вихідний код",
-          lblPrevTitle: "Прев'ю в пісочниці",
-          lblPrevSub: "Симулятор YP postMessage",
-          storeTitle: "Програми (YuriStore)",
-          storeSub: "Пакети з Igor12joke/YuriUI-Repo/store.json",
-          searchPh: "Пошук...",
-          downloadBtn: "Скачати .ypkg",
-          guidesTitle: "Гайди та CLI",
-          guidesSub: "Збірка ОС, QEMU, YuriUI OTA, BytesFree-Go та YP API.",
-          guideTabs: { os: "Збірка ОС", qemu: "QEMU та GL", yurui: "YuriUI та OTA", dev: "Dev і BytesFree" },
-          copied: "Скопійовано",
-          ypkgDone: ".ypkg збережено"
-        },
         en: {
           hdrSub: "Arch Linux ARM64 + YuriUI",
           nav: { overview: "Overview", preview: "Visual Preview", maker: "App Maker", store: "Programs", guides: "Guides" },
@@ -924,11 +851,6 @@
 
       const GUIDES_DATA = {
         os: {
-          uk: [
-            { title: "1. Залежності хоста (Arch Linux x86_64)", desc: "Пакети для ARM64 chroot, роботи з дисками та virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
-            { title: "2. Збірка образу YuriOS ARM64", desc: "Поклади картинку *.png або *.jpg у папку YuriOS для Plymouth. Повторний запуск використовує кеш rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
-            { title: "3. Стандартні логіни", desc: "Автологін на tty1, безпарольний sudo.", cmd: "User: yuri | Password: yuri\nRoot: root | Password: yuri" }
-          ],
           en: [
             { title: "1. Host Dependencies (Arch Linux x86_64)", desc: "Required for ARM64 chroot, disk images, and virgl 3D.", cmd: "sudo pacman -S --needed arch-install-scripts qemu-user-static qemu-user-static-binfmt qemu-system-aarch64 qemu-hw-display-virtio-gpu-gl virglrenderer edk2-aarch64 dosfstools e2fsprogs parted libarchive curl qemu-img" },
             { title: "2. Build YuriOS ARM64 Image", desc: "Place any *.png or *.jpg in root or assets/ for Plymouth. Re-runs reuse rootfs.", cmd: "git clone https://github.com/Igor12joke/YuriOS.git && cd YuriOS\nchmod +x *.sh\nsudo ./build_yurios_arm64.sh --clean" },
@@ -936,11 +858,6 @@
           ]
         },
         qemu: {
-          uk: [
-            { title: "Запуск із virgl 3D", desc: "Скрипт сам обирає SDL2 GL або X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
-            { title: "Режим без GL", desc: "Програмний рендеринг virtio-gpu-pci.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
-            { title: "Стиснення qcow2 для релізу", desc: "Зменшує розмір образу перед завантаженням.", cmd: "qemu-img convert -c -f qcow2 -O qcow2 yurios-arm64.qcow2 yurios-arm64-release.qcow2" }
-          ],
           en: [
             { title: "Boot with virgl 3D", desc: "Automatically selects SDL2 GL or X11 GTK GL.", cmd: "./run_yurios_qemu.sh" },
             { title: "Software Fallback", desc: "Disable GL acceleration.", cmd: "./run_yurios_qemu.sh yurios-arm64.qcow2 --nogl" },
@@ -948,20 +865,12 @@
           ]
         },
         yuriui: {
-          uk: [
-            { title: "Залежності для Arch / Termux proot-distro", desc: "Включно з qt6-svg, xcb-util-cursor та tailscale для BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
-            { title: "Екстрене оновлення", desc: "Жорстке скидання до актуального master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
-          ],
           en: [
             { title: "Dependencies (Arch / Termux proot-distro)", desc: "Includes qt6-svg, xcb-util-cursor, and tailscale for BytesFree.", cmd: "pacman -Syu --noconfirm git python python-pip python-pyqt6 qt6-svg xcb-util-cursor python-pillow tailscale" },
             { title: "Emergency Update", desc: "Hard reset to upstream master.", cmd: "pkill -f main.py || true\ngit fetch origin && git reset --hard origin/master\npython3 main.py --yurios" }
           ]
         },
         dev: {
-          uk: [
-            { title: "Сервер BytesFree-Go", desc: "Клонування та запуск бекенду хмарного геймінгу.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
-            { title: "YP Wallet postMessage API", desc: "Виклики з HTML5 .ypkg додатків.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
-          ],
           en: [
             { title: "BytesFree-Go Server", desc: "Clone and run the open-source cloud-gaming backend.", cmd: "git clone https://github.com/Igor12joke/bytesfree-go.git && cd bytesfree-go\ngo run ./cmd/bytesfree\ngo run ./cmd/streamserver" },
             { title: "YP Wallet postMessage API", desc: "Calls from HTML5 .ypkg apps.", cmd: "window.parent.postMessage('send.money(25)', '*');\nwindow.parent.postMessage('rem.money(10)', '*');\nwindow.addEventListener('message', (e) => console.log(e.data));" }
@@ -1030,7 +939,7 @@ class YuriApp(QWidget):
 `;
 
       let state = {
-        lang: "uk",
+        lang: "en",
         tab: "overview",
         guide: "os",
         yp: 100,
@@ -1039,7 +948,6 @@ class YuriApp(QWidget):
 
       try {
         const savedLang = localStorage.getItem("yurios_site_lang");
-        if (savedLang && I18N[savedLang]) state.lang = savedLang;
       } catch (e) {}
 
       const $ = (id) => document.getElementById(id);
@@ -1054,7 +962,7 @@ class YuriApp(QWidget):
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang === "uk" ? "uk" : "en"].copied)).catch(() => fallbackCopy(text));
+          navigator.clipboard.writeText(text).then(() => showToast(I18N.en.copied)).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
@@ -1067,7 +975,7 @@ class YuriApp(QWidget):
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); showToast(I18N[state.lang === "uk" ? "uk" : "en"].copied); } catch (e) {}
+        try { document.execCommand("copy"); showToast(I18N.en.copied); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -1313,7 +1221,7 @@ class YuriApp(QWidget):
       }
 
       function renderOverview() {
-        const t = I18N[state.lang === "uk" ? "uk" : "en"];
+        const t = I18N.en;
         $("hero-badge").textContent = t.heroBadge;
         $("hero-title").textContent = t.heroTitle;
         $("hero-desc").textContent = t.heroDesc;
@@ -1328,7 +1236,7 @@ class YuriApp(QWidget):
       }
 
       function renderStore() {
-        const t = I18N[state.lang === "uk" ? "uk" : "en"];
+        const t = I18N.en;
         $("store-title").textContent = t.storeTitle;
         $("store-sub").textContent = t.storeSub;
         $("store-search").placeholder = t.searchPh;
@@ -1372,7 +1280,7 @@ class YuriApp(QWidget):
           const fb = k.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
           return `assets/banners/${fb}.svg`;
         };
-        const inOsLabel = state.lang === "uk" ? "Лише в YuriStore" : "In-OS Store Only";
+        const inOsLabel = "In-OS Store Only";
         $("store-grid").innerHTML = filtered.map(a => `
           <div class="panel rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div class="relative aspect-[800/730] w-full overflow-hidden bg-slate-900/70">
@@ -1395,7 +1303,7 @@ class YuriApp(QWidget):
       }
 
       function renderGuides() {
-        const t = I18N[state.lang === "uk" ? "uk" : "en"];
+        const t = I18N.en;
         $("guides-title").textContent = t.guidesTitle;
         $("guides-sub").textContent = t.guidesSub;
         document.querySelectorAll("[data-guide]").forEach(btn => {
@@ -1420,7 +1328,7 @@ class YuriApp(QWidget):
       }
 
       function applyLanguage() {
-        const t = I18N[state.lang === "uk" ? "uk" : "en"];
+        const t = I18N.en;
         $("hdr-sub").textContent = t.hdrSub;
         $("nav-overview").textContent = t.nav.overview;
         $("nav-preview").textContent = t.nav.preview;
@@ -1442,23 +1350,17 @@ class YuriApp(QWidget):
         $("lbl-code-editor").textContent = t.lblCode;
         $("lbl-preview-title").textContent = t.lblPrevTitle;
         $("lbl-preview-sub").textContent = t.lblPrevSub;
-
-        document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
         if ($("vp-title")) $("vp-title").textContent = "Visual Preview";
-        if ($("vp-sub")) $("vp-sub").textContent = state.lang === "uk"
-          ? "Урізані інтерактивні прев'ю YuriUI та YuriOS, які можна поклацати прямо в браузері."
-          : "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.";
-        if ($("vp-ui-h")) $("vp-ui-h").textContent = state.lang === "uk" ? "Мобільна оболонка YuriUI" : "Mobile Shell Preview";
-        if ($("vp-ui-d")) $("vp-ui-d").textContent = state.lang === "uk"
-          ? "Урізано до базових жестів: локскрін, 2 іконки, Налаштування (Про систему) з плашкою YuriUI v26.3, Центр керування та жонглювання анімаціями."
-          : "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI v26.3 plaque, Control Center brightness, and interruptible animation juggling.";
-        if ($("vp-os-h")) $("vp-os-h").textContent = state.lang === "uk" ? "Завантаження та Xorg-оболонка" : "Boot Sequence & Xorg Shell";
-        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = state.lang === "uk" ? "Нотатки" : "Notes";
-        if ($("proto-notes-title")) $("proto-notes-title").textContent = state.lang === "uk" ? "Нотатки" : "Notes";
-        if ($("proto-set-title")) $("proto-set-title").textContent = state.lang === "uk" ? "Налаштування" : "Settings";
-        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = state.lang === "uk" ? "Налаштування" : "Settings";
-        if ($("proto-set-tab")) $("proto-set-tab").textContent = state.lang === "uk" ? "Про систему" : "About System";
-        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = state.lang === "uk" ? "Натисніть щоб розблокувати" : "Tap to unlock";
+        if ($("vp-sub")) $("vp-sub").textContent = "Trimmed interactive builds of YuriUI and YuriOS you can test right in the browser.";
+        if ($("vp-ui-h")) $("vp-ui-h").textContent = "Mobile Shell Preview";
+        if ($("vp-ui-d")) $("vp-ui-d").textContent = "Trimmed to the core gesture engine: lockscreen unlock, 2-icon Home, 1-tab Settings (About System) with the YuriUI v26.3 plaque, Control Center brightness, and interruptible animation juggling.";
+        if ($("vp-os-h")) $("vp-os-h").textContent = "Boot Sequence & Xorg Shell";
+        if ($("lbl-proto-notes")) $("lbl-proto-notes").textContent = "Notes";
+        if ($("proto-notes-title")) $("proto-notes-title").textContent = "Notes";
+        if ($("proto-set-title")) $("proto-set-title").textContent = "Settings";
+        if ($("lbl-proto-set")) $("lbl-proto-set").textContent = "Settings";
+        if ($("proto-set-tab")) $("proto-set-tab").textContent = "About System";
+        if ($("proto-unlock-hint")) $("proto-unlock-hint").textContent = "Click to unlock";
         renderOverview();
         renderStore();
         renderGuides();
@@ -1489,11 +1391,6 @@ class YuriApp(QWidget):
       $("cta-preview").addEventListener("click", () => switchTab("preview"));
       $("cta-maker").addEventListener("click", () => switchTab("maker"));
       $("cta-guides").addEventListener("click", () => switchTab("guides"));
-      document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
-        state.lang = b.dataset.lang;
-        try { localStorage.setItem("yurios_site_lang", state.lang); } catch (e) {}
-        applyLanguage();
-      }));
       document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => {
         state.guide = b.dataset.guide;
         renderGuides();
@@ -1722,7 +1619,7 @@ class YuriApp(QWidget):
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(I18N[state.lang === "uk" ? "uk" : "en"].ypkgDone + " (YPKGENC1)");
+        showToast(I18N.en.ypkgDone + " (YPKGENC1)");
       });
 
       $("btn-copy-store").addEventListener("click", () => {
