@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" fill="none">
+  <defs>
+    <linearGradient id="ab" x1="0" y1="0" x2="960" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1526"/>
+      <stop offset="100%" stop-color="#101d28"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="170" rx="20" fill="url(#ab)" stroke="rgba(255,255,255,0.12)"/>
+  <g font-family="monospace" font-size="12">
+    <rect x="36" y="48" width="160" height="74" rx="14" fill="rgba(76,102,245,0.16)" stroke="rgba(76,102,245,0.45)"/>
+    <text x="116" y="78" text-anchor="middle" fill="#a5b4fc">LAYER 01</text>
+    <text x="116" y="102" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14">Arch ARM64 / PC</text>
+
+    <path d="M196 85H226" stroke="#38e2c7" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <rect x="226" y="48" width="160" height="74" rx="14" fill="rgba(56,226,199,0.14)" stroke="rgba(56,226,199,0.45)"/>
+    <text x="306" y="78" text-anchor="middle" fill="#5eead4">LAYER 02</text>
+    <text x="306" y="102" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14">Xorg / Wayland</text>
+
+    <path d="M386 85H416" stroke="#38e2c7" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <rect x="416" y="48" width="160" height="74" rx="14" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.45)"/>
+    <text x="496" y="78" text-anchor="middle" fill="#d8b4fe">LAYER 03</text>
+    <text x="496" y="102" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14">YuriUI v26.3</text>
+
+    <path d="M576 85H606" stroke="#38e2c7" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <rect x="606" y="48" width="160" height="74" rx="14" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)"/>
+    <text x="686" y="78" text-anchor="middle" fill="#7dd3fc">LAYER 04</text>
+    <text x="686" y="102" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14">.ypkg &amp; YFS</text>
+
+    <path d="M766 85H796" stroke="#38e2c7" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <rect x="796" y="48" width="128" height="74" rx="14" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)"/>
+    <text x="860" y="78" text-anchor="middle" fill="#6ee7b7">CLOUD</text>
+    <text x="860" y="102" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14">BytesFree</text>
+  </g>
+</svg>

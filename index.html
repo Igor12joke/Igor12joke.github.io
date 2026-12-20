@@ -132,6 +132,32 @@
     pre, code, textarea {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .hero-art {
+      animation: floatSlow 6s ease-in-out infinite;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.55));
+    }
+    .tab-panel {
+      animation: fadeTab 0.28s ease;
+    }
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1.25rem;
+      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.78);
+    }
+    #guides-list > div {
+      border-left: 3px solid rgba(56, 226, 199, 0.55) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-zinc-700 selection:text-white">
@@ -170,7 +196,8 @@
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel space-y-8">
       <div class="panel hero-glow rounded-2xl p-6 sm:p-10">
-        <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-4">
           <div id="hero-badge" class="inline-block rounded border border-[#2a303c] bg-[#161a22] px-2.5 py-1 font-mono text-xs text-zinc-400">
             aarch64 · Arch Linux ARM · PyQt6
           </div>
@@ -200,6 +227,10 @@
               github/bytesfree-go
             </a>
           </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="assets/hero-showcase.svg" alt="YuriUI v26.3 Desktop and Mobile Preview" class="hero-art w-full rounded-2xl" />
+        </div>
         </div>
       </div>
 
@@ -566,6 +597,8 @@
           <h2 id="store-title" class="text-xl sm:text-2xl font-bold text-white">Programs (YuriStore)</h2>
           <p id="store-sub" class="text-xs sm:text-sm text-zinc-400">Packages from Igor12joke/YuriUI-Repo/store.json</p>
         </div>
+      <img src="assets/store-banner.svg" alt="YuriStore Ecosystem" class="banner-img" />
+
         <div class="flex items-center gap-2 w-full sm:w-auto">
           <input id="store-search" type="search" placeholder="Search..." class="panel-inset w-full sm:w-64 rounded-md px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
           <button type="button" id="btn-sync-store" class="rounded-md border border-[#2d3340] bg-[#161a22] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-[#1f2430]">Sync</button>
@@ -583,6 +616,8 @@
           <h2 id="guides-title" class="text-xl sm:text-2xl font-bold text-white">Guides &amp; CLI</h2>
           <p id="guides-sub" class="text-xs sm:text-sm text-zinc-400">YuriOS Builder, QEMU, YuriUI OTA, BytesFree-Go, and YP API.</p>
         </div>
+      <img src="assets/arch-preview.svg" alt="YuriOS Architecture Stack" class="banner-img" />
+
         <div class="flex flex-wrap gap-2">
           <button type="button" data-guide="os" class="subtab-btn active rounded-md px-3 py-1.5 text-xs font-medium transition">OS Builder</button>
           <button type="button" data-guide="qemu" class="subtab-btn rounded-md px-3 py-1.5 text-xs font-medium transition">QEMU &amp; GL</button>
@@ -600,7 +635,7 @@
       <div class="flex items-center gap-2">
         <span class="font-semibold text-white">YuriOS &amp; YuriUI v26.3</span>
         <span class="text-slate-600">|</span>
-        <span>Liquid Glass · ARM64 &amp; PC Edition</span>
+        <span>ARM64 &amp; PC Edition</span>
       </div>
       <div class="flex flex-wrap items-center gap-4 font-mono">
         <a href="https://github.com/Igor12joke/YuriOS" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">YuriOS</a>
