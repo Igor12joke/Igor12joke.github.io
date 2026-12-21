@@ -1008,7 +1008,7 @@
         let priceYp = Number.isFinite(rawPrice) && rawPrice > 0 ? Math.floor(rawPrice) : 0;
         const nLow = String(app.name || "").toLowerCase();
         if (priceYp <= 0 && nLow.includes("saiko") && nLow.includes("sutoka")) {
-          priceYp = 550;
+          priceYp = nLow.includes("lite") ? 550 : 1770;
         }
         return {
           name: tr ? tr[0] : (app.name || ""),
@@ -1514,6 +1514,7 @@ class YuriApp(QWidget):
         const getBannerUrl = (app) => {
           if (app.banner) return app.banner;
           const k = String(app.name || "").trim().toLowerCase();
+          if (k === "saiko no sutoka" || k === "sns_port_2_2_8") return "assets/banners/saiko_no_sutoka.png";
           if (slugMap[k]) return `assets/banners/${slugMap[k]}.svg`;
           const fb = k.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
           return `assets/banners/${fb}.svg`;
