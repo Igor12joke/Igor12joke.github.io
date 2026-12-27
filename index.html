@@ -1014,7 +1014,7 @@
           name: tr ? tr[0] : (app.name || ""),
           desc: tr ? tr[1] : (app.desc || ""),
           version: app.version || "1.0.0",
-          ypkg_url: priceYp > 0 ? "" : (app.ypkg_url || "#"),
+          ypkg_url: app.ypkg_url || (app.package ? `https://raw.githubusercontent.com/Igor12joke/YuriUI-Repo/master/store_apps/${app.package}` : "#"),
           price_yp: priceYp
         };
       }
@@ -1627,7 +1627,7 @@ class YuriApp(QWidget):
         }
       }
 
-      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.querySelectorAll("nav .tab-btn[data-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
       $("cta-preview").addEventListener("click", () => switchTab("preview"));
       $("cta-maker").addEventListener("click", () => switchTab("maker"));
       $("cta-guides").addEventListener("click", () => switchTab("guides"));
